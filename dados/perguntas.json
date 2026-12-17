@@ -1,0 +1,405 @@
+[
+    {
+        "id": "Q005",
+        "afirmacao": "Costumo perceber mudanças no estado emocional das pessoas, mesmo quando elas não falam sobre o que estão sentindo.",
+        "pesos": {
+            "7": 1,
+            "10": 2,
+            "14": 1
+        }
+    },
+    {
+        "id": "Q017",
+        "afirmacao": "Quando alguém importante para mim passa por uma situação difícil, sinto necessidade de fazer algo para ajudar.",
+        "pesos": {
+            "3": 2,
+            "4": 2,
+            "5": 1,
+            "10": 1,
+            "13": 1,
+            "2": 1,
+            "8": 1
+        }
+    },
+    {
+        "id": "Q018",
+        "afirmacao": "Quando fico ressentido com alguém, esse sentimento costuma passar com facilidade.",
+        "pesos": {
+            "13": -1,
+            "16": -2,
+            "2": -1
+        }
+    },
+    {
+        "id": "Q023",
+        "afirmacao": "Minhas relações afetivas costumam influenciar pouco as escolhas que faço na vida.",
+        "pesos": {
+            "3": -1,
+            "10": -2,
+            "2": -2
+        }
+    },
+    {
+        "id": "Q028",
+        "afirmacao": "A possibilidade de superar alguém pouco influencia meu interesse por uma atividade.",
+        "pesos": {
+            "1": -1,
+            "5": -1,
+            "17": -2
+        }
+    },
+    {
+        "id": "Q030",
+        "afirmacao": "Mesmo diante de obstáculos, continuo tentando alcançar meus objetivos.",
+        "pesos": {
+            "1": 1,
+            "3": 1,
+            "5": 1,
+            "9": 1,
+            "16": 1,
+            "17": 2
+        }
+    },
+    {
+        "id": "Q041",
+        "afirmacao": "Mesmo em competições sem grandes recompensas, vencer costuma ser importante para mim.",
+        "pesos": {
+            "17": 2
+        }
+    },
+    {
+        "id": "Q048",
+        "afirmacao": "Não me incomoda quando outras pessoas subestimam minhas capacidades.",
+        "pesos": {
+            "1": -2,
+            "5": -1,
+            "6": -1,
+            "17": -1
+        }
+    },
+    {
+        "id": "Q079",
+        "afirmacao": "Tenho dificuldade de aceitar quando outras pessoas conduzem uma situação de um jeito diferente do meu.",
+        "pesos": {
+            "1": 2,
+            "5": 1,
+            "6": 1
+        }
+    },
+    {
+        "id": "Q086",
+        "afirmacao": "Valorizo a liberdade de fazer minhas escolhas.",
+        "pesos": {
+            "3": 1,
+            "11": 1,
+            "12": 1,
+            "13": 1,
+            "8": 2
+        }
+    },
+    {
+        "id": "Q087",
+        "afirmacao": "Em atividades em grupo, geralmente prefiro que outra pessoa assuma a liderança.",
+        "pesos": {
+            "1": -2,
+            "5": -1,
+            "6": -1
+        }
+    },
+    {
+        "id": "Q094",
+        "afirmacao": "Costumo pesquisar assuntos que despertam minha curiosidade, mesmo quando não preciso aprender sobre eles.",
+        "pesos": {
+            "6": 2,
+            "20": 1
+        }
+    },
+    {
+        "id": "Q098",
+        "afirmacao": "Quando a solução mais óbvia não funciona, costumo buscar alternativas que outras pessoas ainda não consideraram.",
+        "pesos": {
+            "6": 1,
+            "9": 1,
+            "11": 2,
+            "20": 1
+        }
+    },
+    {
+        "id": "Q099",
+        "afirmacao": "Antes de começar algo importante, gosto de pensar em como cada etapa pode influenciar o resultado.",
+        "pesos": {
+            "6": 2,
+            "9": 1
+        }
+    },
+    {
+        "id": "Q103",
+        "afirmacao": "Às vezes tomo decisões com base em uma impressão que ainda não consigo explicar.",
+        "pesos": {
+            "7": 1,
+            "20": 1
+        }
+    },
+    {
+        "id": "Q107",
+        "afirmacao": "Diante de uma decisão difícil, costumo analisar as consequências antes de agir de acordo com o que sinto.",
+        "pesos": {
+            "6": 2,
+            "16": 1,
+            "20": 1
+        }
+    },
+    {
+        "id": "Q110",
+        "afirmacao": "Sinto satisfação ao resolver por conta própria um problema que exige habilidades práticas.",
+        "pesos": {
+            "9": 2
+        }
+    },
+    {
+        "id": "Q117",
+        "afirmacao": "Quando alguém novo chega a um grupo, procuro fazer com que se sinta à vontade.",
+        "pesos": {
+            "7": 1,
+            "11": 1,
+            "14": 1,
+            "18": 2
+        }
+    },
+    {
+        "id": "Q120",
+        "afirmacao": "Quando duas pessoas discordam, costumo buscar pontos em comum entre suas opiniões.",
+        "pesos": {
+            "14": 2
+        }
+    },
+    {
+        "id": "Q131",
+        "afirmacao": "Costumo compartilhar o que tenho com outras pessoas, mesmo quando tenho pouco.",
+        "pesos": {
+            "4": 1,
+            "18": 2
+        }
+    },
+    {
+        "id": "Q139",
+        "afirmacao": "Quando quero convencer alguém, adapto meus argumentos à maneira como essa pessoa pensa.",
+        "pesos": {
+            "10": 2,
+            "11": 2
+        }
+    },
+    {
+        "id": "Q140",
+        "afirmacao": "Quando percebo que alguém precisa de ajuda, costumo me oferecer para ajudar antes mesmo de receber um pedido.",
+        "pesos": {
+            "4": 1,
+            "7": 1,
+            "18": 2,
+            "8": 1
+        }
+    },
+    {
+        "id": "Q142",
+        "afirmacao": "Raramente uso sarcasmo nas minhas conversas.",
+        "pesos": {
+            "9": -1,
+            "12": -1,
+            "13": -1
+        }
+    },
+    {
+        "id": "Q143",
+        "afirmacao": "Gosto daquela sensação de frio na barriga que antecede uma experiência intensa.",
+        "pesos": {
+            "5": 1,
+            "12": 1,
+            "19": 1
+        }
+    },
+    {
+        "id": "Q148",
+        "afirmacao": "Mesmo quando sinto medo, consigo agir se considero necessário.",
+        "pesos": {
+            "3": 1,
+            "5": 2,
+            "17": 1,
+            "8": 1
+        }
+    },
+    {
+        "id": "Q156",
+        "afirmacao": "A ideia de experimentar algo novo costuma despertar pouco entusiasmo em mim.",
+        "pesos": {
+            "11": -1,
+            "12": -1,
+            "14": -1,
+            "18": -1,
+            "19": -1
+        }
+    },
+    {
+        "id": "Q172",
+        "afirmacao": "Muitas vezes, só penso nas consequências das minhas decisões depois de agir.",
+        "pesos": {
+            "1": 1,
+            "3": 1,
+            "5": 1,
+            "6": -1
+        }
+    },
+    {
+        "id": "Q181",
+        "afirmacao": "Quando me lembro de um sonho, costumo refletir sobre ele.",
+        "pesos": {
+            "7": 1,
+            "15": 2
+        }
+    },
+    {
+        "id": "Q184",
+        "afirmacao": "Não me considero uma pessoa sortuda.",
+        "pesos": {
+            "19": -2
+        }
+    },
+    {
+        "id": "Q187",
+        "afirmacao": "Consigo passar muito tempo longe da natureza sem sentir falta desse contato.",
+        "pesos": {
+            "4": -2,
+            "8": -2
+        }
+    },
+    {
+        "id": "Q210",
+        "afirmacao": "Gosto de expressar o que sinto ou imagino por meio de criações artísticas.",
+        "pesos": {
+            "7": 2,
+            "12": 1,
+            "14": 2
+        }
+    },
+    {
+        "id": "Q222",
+        "afirmacao": "Gosto de mergulhar em histórias e esquecer, por um momento, o mundo ao meu redor.",
+        "pesos": {
+            "7": 1,
+            "12": 1,
+            "15": 1
+        }
+    },
+    {
+        "id": "Q254",
+        "afirmacao": "Quando estou satisfeito com meu círculo de amizades, sinto pouca vontade de conhecer novas pessoas.",
+        "pesos": {
+            "7": -1,
+            "11": -1,
+            "14": -1,
+            "18": -1
+        }
+    },
+    {
+        "id": "Q260",
+        "afirmacao": "Gosto de passar tempo na minha própria companhia.",
+        "pesos": {
+            "13": 1,
+            "15": 1
+        }
+    },
+    {
+        "id": "Q263",
+        "afirmacao": "Tenho dificuldade de ignorar uma injustiça, mesmo quando ela não me afeta pessoalmente.",
+        "pesos": {
+            "3": 1,
+            "16": 2
+        }
+    },
+    {
+        "id": "Q273",
+        "afirmacao": "Um desentendimento com alguém importante para mim raramente é suficiente para que eu deixe de estar ao lado dessa pessoa.",
+        "pesos": {
+            "3": 2,
+            "10": 1,
+            "13": 1,
+            "2": 2,
+            "8": 1
+        }
+    },
+    {
+        "id": "Q349",
+        "afirmacao": "Quando não tenho nada para fazer, prefiro me ocupar com alguma atividade em vez de me perder nos meus pensamentos.",
+        "pesos": {
+            "15": -2
+        }
+    },
+    {
+        "id": "Q350",
+        "afirmacao": "Costumo me interessar mais por aquilo que já compreendo do que por aquilo que ainda não consigo explicar.",
+        "pesos": {
+            "20": -2
+        }
+    },
+    {
+        "id": "Q351",
+        "afirmacao": "Quando preciso fazer uma escolha importante, gosto de imaginar como cada opção poderia mudar minha vida.",
+        "pesos": {
+            "6": 1,
+            "20": 2
+        }
+    },
+    {
+        "id": "Q352",
+        "afirmacao": "Algumas experiências se tornam mais interessantes para mim quando não consigo prever o resultado.",
+        "pesos": {
+            "19": 2
+        }
+    },
+    {
+        "id": "Q353",
+        "afirmacao": "Gosto de explorar oportunidades inesperadas, mesmo quando não fazem parte dos meus planos.",
+        "pesos": {
+            "11": 2,
+            "19": 2
+        }
+    },
+    {
+        "id": "Q354",
+        "afirmacao": "Sinto-me mais à vontade em ambientes onde posso me expressar sem precisar seguir tantas regras sociais.",
+        "pesos": {
+            "12": 2
+        }
+    },
+    {
+        "id": "Q355",
+        "afirmacao": "Quando alguém age de maneira injusta, considero importante que as consequências sejam proporcionais ao que fez.",
+        "pesos": {
+            "16": 2
+        }
+    },
+    {
+        "id": "Q356",
+        "afirmacao": "Sinto satisfação ao acompanhar o desenvolvimento de algo ou alguém de que venho cuidando.",
+        "pesos": {
+            "4": 2,
+            "18": 1,
+            "2": 1
+        }
+    },
+    {
+        "id": "Q357",
+        "afirmacao": "Às vezes imagino situações com tantos detalhes que quase sinto como se estivesse vivendo aquilo.",
+        "pesos": {
+            "15": 1,
+            "7": 1
+        }
+    },
+    {
+        "id": "Q358",
+        "afirmacao": "Sinto satisfação quando consigo transformar minhas próprias ideias em algo concreto que eu mesmo criei.",
+        "pesos": {
+            "6": 2,
+            "9": 2
+        }
+    }
+]

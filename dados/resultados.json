@@ -1,0 +1,107 @@
+{
+    "1": {
+        "nome": "Zeus",
+        "pode_ser_progenitor": true,
+        "descricao": "Divindade associada a céu e trovão."
+    },
+    "2": {
+        "nome": "Hera",
+        "pode_ser_progenitor": false,
+        "descricao": "Divindade associada a casamento e família."
+    },
+    "3": {
+        "nome": "Poseidon",
+        "pode_ser_progenitor": true,
+        "descricao": "Divindade associada a mar e terremotos."
+    },
+    "4": {
+        "nome": "Deméter",
+        "pode_ser_progenitor": true,
+        "descricao": "Divindade associada a agricultura e colheitas."
+    },
+    "5": {
+        "nome": "Ares",
+        "pode_ser_progenitor": true,
+        "descricao": "Divindade associada a guerra."
+    },
+    "6": {
+        "nome": "Atena",
+        "pode_ser_progenitor": true,
+        "descricao": "Divindade associada a sabedoria e estratégia."
+    },
+    "7": {
+        "nome": "Apolo",
+        "pode_ser_progenitor": true,
+        "descricao": "Divindade associada a música, poesia e profecia."
+    },
+    "8": {
+        "nome": "Ártemis",
+        "pode_ser_progenitor": false,
+        "descricao": "Divindade associada a caça e natureza selvagem."
+    },
+    "9": {
+        "nome": "Hefesto",
+        "pode_ser_progenitor": true,
+        "descricao": "Divindade associada a forja e artesanato."
+    },
+    "10": {
+        "nome": "Afrodite",
+        "pode_ser_progenitor": true,
+        "descricao": "Divindade associada a amor e beleza."
+    },
+    "11": {
+        "nome": "Hermes",
+        "pode_ser_progenitor": true,
+        "descricao": "Divindade associada a viagens e mensageiros."
+    },
+    "12": {
+        "nome": "Dionísio",
+        "pode_ser_progenitor": true,
+        "descricao": "Divindade associada a vinho e teatro."
+    },
+    "13": {
+        "nome": "Hades",
+        "pode_ser_progenitor": true,
+        "descricao": "Divindade associada a mundo inferior."
+    },
+    "14": {
+        "nome": "Íris",
+        "pode_ser_progenitor": true,
+        "descricao": "Divindade associada a arco-íris e mensagens."
+    },
+    "15": {
+        "nome": "Hipnos",
+        "pode_ser_progenitor": true,
+        "descricao": "Divindade associada a sono."
+    },
+    "16": {
+        "nome": "Nêmesis",
+        "pode_ser_progenitor": true,
+        "descricao": "Divindade associada a retribuição e equilíbrio."
+    },
+    "17": {
+        "nome": "Nike",
+        "pode_ser_progenitor": true,
+        "descricao": "Divindade associada a vitória."
+    },
+    "18": {
+        "nome": "Hebe",
+        "pode_ser_progenitor": true,
+        "descricao": "Divindade associada a juventude."
+    },
+    "19": {
+        "nome": "Tique",
+        "pode_ser_progenitor": true,
+        "descricao": "Divindade associada a sorte e fortuna."
+    },
+    "20": {
+        "nome": "Hécate",
+        "pode_ser_progenitor": true,
+        "descricao": "Divindade associada a magia e encruzilhadas."
+    },
+    "nao_reclamado": {
+        "nome": "Semideus Não Reclamado",
+        "pode_ser_progenitor": false,
+        "descricao": "Sua herança divina permanece desconhecida. O chalé de Hermes pode acolher você temporariamente."
+    }
+}
