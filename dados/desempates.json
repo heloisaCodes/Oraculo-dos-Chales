@@ -1,0 +1,45 @@
+{
+  "alternativa_recusa": {
+    "id": "0",
+    "texto": "Nenhuma dessas alternativas me representa."
+  },
+  "grupos": [
+    {
+      "id": "D001",
+      "soma_quadrados_pesos": 12,
+      "cenario": "Você participa de uma experiência diferente de tudo aquilo a que está acostumado. Ao longo dela, encontra desafios, conhece pessoas e tem liberdade para explorar novas ideias.",
+      "pergunta": "Ao recordar essa experiência, o que faria você sentir que ela realmente valeu a pena?",
+      "alternativas": {
+        "5": "Ter enfrentado algo que inicialmente me intimidava, sem recuar diante da dificuldade.",
+        "7": "Ter encontrado uma maneira de expressar algo que antes eu não conseguia transmitir.",
+        "9": "Ter conseguido transformar uma ideia em algo concreto por meio do meu próprio esforço.",
+        "14": "Ter vivido conversas em que pude compreender outras pessoas e também me sentir compreendido.",
+        "20": "Ter descoberto possibilidades que antes eu nem imaginava que existissem."
+      }
+    },
+    {
+      "id": "D002",
+      "soma_quadrados_pesos": 14,
+      "cenario": "Imagine que você participou de um projeto com pessoas próximas. Depois de algum tempo, o projeto chegou ao fim e trouxe bons resultados para todos.",
+      "pergunta": "Qual destes resultados lhe proporcionaria maior satisfação?",
+      "alternativas": {
+        "3": "Saber que permaneci ao lado das pessoas importantes para mim, mesmo nos momentos mais difíceis.",
+        "4": "Ver como aquilo de que cuidamos se desenvolveu ao longo do tempo.",
+        "10": "Perceber que os vínculos entre mim e as outras pessoas se tornaram mais profundos.",
+        "16": "Perceber que cada pessoa recebeu o reconhecimento correspondente à sua contribuição.",
+        "17": "Ter alcançado um resultado que superou aquilo que eu acreditava ser capaz de conquistar.",
+        "19": "Ter aproveitado oportunidades inesperadas que tornaram a experiência diferente do que eu havia imaginado."
+      }
+    },
+    {
+      "id": "D003",
+      "soma_quadrados_pesos": 15,
+      "cenario": "Imagine que você participou de uma iniciativa coletiva que, inicialmente, parecia difícil de realizar. Com o tempo, as pessoas encontraram maneiras de contribuir e conseguiram alcançar o objetivo.",
+      "pergunta": "Ao recordar essa experiência, o que mais faria você sentir orgulho da sua participação?",
+      "alternativas": {
+        "1": "Saber que minhas decisões ajudaram a definir o rumo que levou o grupo ao resultado.",
+        "18": "Saber que minha presença ajudou outras pessoas a se sentirem confiantes para contribuir."
+      }
+    }
+  ]
+}
