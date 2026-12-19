@@ -1,0 +1,100 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="305" viewBox="0 0 390 305" preserveAspectRatio="xMidYMax slice">
+  <!--
+    ORÁCULO DOS CHALÉS
+    Cenário de entrada: Colina Meio-Sangue.
+
+    Tons derivados da paleta oficial:
+    #6F4324 — laranja fogueira a 50% sobre verde noturno.
+    #835338 — horizonte alaranjado mais claro.
+    #2C4032 — verde noturno misturado com marfim.
+    #21382C — verde intermediário das colinas.
+    #10221B — verde noturno escurecido.
+    #405044 — verde-acinzentado das faixas.
+    #9E8C58 — dourado celestial dessaturado.
+  -->
+
+  <!-- Colinas distantes iluminadas pelo horizonte. -->
+  <path d="
+      M0 58
+      C46 53 74 46 117 53
+      C160 61 184 65 225 59
+      C277 52 326 38 390 54
+      L390 305
+      L0 305
+      Z
+    " fill="#6F4324"></path>
+
+  <path d="
+      M0 65
+      C53 54 90 57 135 72
+      C186 89 220 93 270 73
+      C316 54 353 45 390 64
+      L390 305
+      L0 305
+      Z
+    " fill="#835338"></path>
+
+  <!-- Colinas intermediárias. -->
+  <path d="
+      M0 100
+      C25 86 48 57 78 64
+      C112 68 142 100 177 100
+      C218 101 248 70 285 65
+      C327 59 359 82 390 93
+      L390 305
+      L0 305
+      Z
+    " fill="#2C4032"></path>
+
+  <path d="
+      M0 143
+      C46 130 81 115 123 118
+      C169 121 203 143 247 134
+      C294 124 345 103 390 116
+      L390 305
+      L0 305
+      Z
+    " fill="#21382C"></path>
+
+  <!-- Faixas de vegetação em verde-acinzentado. -->
+  <path d="
+      M0 178
+      C51 151 96 155 146 169
+      C196 184 247 190 292 169
+      C331 151 362 150 390 160
+      L390 184
+      C349 174 320 179 286 193
+      C235 214 187 205 141 190
+      C92 174 48 176 0 200
+      Z
+    " fill="#405044"></path>
+
+  <!-- Colina em primeiro plano. -->
+  <path d="
+      M0 200
+      C55 175 104 184 157 201
+      C212 219 260 209 307 187
+      C343 171 370 174 390 184
+      L390 305
+      L0 305
+      Z
+    " fill="#172820"></path>
+
+  <!-- Acampamento no vale e pinheiro irregular; #C7A05B: dourado a 85% sobre verde. -->
+<g transform="translate(45 120) scale(1)"><path d="M-9 0 0 -8 9 0 7 0 7 10 -7 10 -7 0Z" fill="#10221B"/></g><g transform="translate(70 124) scale(1)"><path d="M-9 0 0 -8 9 0 7 0 7 10 -7 10 -7 0Z" fill="#10221B"/><rect x="-2" y="3" width="1.5" height="1.5" fill="#C65D28"/></g><g transform="translate(96 128) scale(1)"><path d="M-9 0 0 -8 9 0 7 0 7 10 -7 10 -7 0Z" fill="#10221B"/></g><g transform="translate(124 120) scale(1.4)"><path d="M-9 0 0 -8 9 0 7 0 7 10 -7 10 -7 0Z" fill="#10221B"/><rect x="-2" y="3" width="1.5" height="1.5" fill="#C65D28"/></g><g transform="translate(151 124) scale(1)"><path d="M-9 0 0 -8 9 0 7 0 7 10 -7 10 -7 0Z" fill="#10221B"/></g><g transform="translate(179 128) scale(1)"><path d="M-9 0 0 -8 9 0 7 0 7 10 -7 10 -7 0Z" fill="#10221B"/><rect x="-2" y="3" width="1.5" height="1.5" fill="#C65D28"/></g><g transform="translate(207 120) scale(1)"><path d="M-9 0 0 -8 9 0 7 0 7 10 -7 10 -7 0Z" fill="#10221B"/></g><g transform="translate(323 0)"><g fill="#10221B">
+<path d="M-5 40 L5 40 9 230 -8 230Z"/>
+<path d="M0 0 Q-8 23 -22 39 L-12 37 -35 68 -20 63 -43 96 -26 89 -53 125 -33 115 -60 149 -38 143 -64 175 -42 168 -69 198 -8 183 0 193 56 201 42 179 62 183 34 146 49 151 24 115 40 122 18 85 29 90 10 55 21 61Z"/>
+<path d="M0 91 Q-21 95 -47 88 L-49 94 Q-24 108 0 106Z"/>
+</g><path d="M-39 94v9" stroke="#D9AD63" fill="none"/><path d="M-46 103 Q-39 100 -32 103 L-33 111 Q-30 115 -35 117 Q-34 122 -39 120 Q-43 124 -45 119 Q-49 118 -46 113Z" fill="#C7A05B"/></g>
+  <!-- Vegetação escura na base da paisagem. -->
+  <path d="
+      M0 247
+      C63 222 117 236 172 248
+      C223 259 280 237 327 230
+      C351 226 374 230 390 235
+      L390 305
+      L0 305
+      Z
+    " fill="#14271F"></path>
+</svg>

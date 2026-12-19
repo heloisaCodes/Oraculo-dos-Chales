@@ -1,0 +1,180 @@
+{% extends "base.html" %}
+
+{% block title %}Oráculo dos Chalés · Descubra sua herança divina{% endblock %}
+
+{% block meta_description %}Descubra sua herança divina e encontre seu lugar entre os 18 chalés do Acampamento Meio-Sangue.{% endblock %}
+
+{% block body_class %}pagina-inicio{% endblock %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/componentes.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}">
+{% endblock %}
+
+{% block content %}
+  <div class="inicio">
+
+    <div class="inicio__conteudo">
+
+      {# Identidade visual do Oráculo. #}
+      <header class="identidade">
+        <img
+          class="identidade__selo"
+          src="{{ url_for('static', filename='img/selo-oraculo.png') }}"
+          alt="Selo do Oráculo dos Chalés, com um pégaso de asas abertas"
+          width="96"
+          height="96"
+          decoding="async"
+        >
+
+        <h1 class="identidade__titulo">
+          <span class="identidade__linha-1">Oráculo dos</span>
+          <span class="identidade__linha-2">Chalés</span>
+        </h1>
+      </header>
+
+      {# Abertura narrativa. #}
+      <p class="abertura-narrativa">
+        O destino conhece aquilo que você ainda não descobriu.
+      </p>
+
+      {# Divisor ornamental com estrelas e losango central. #}
+      <div class="divisor-ornamental" aria-hidden="true">
+        <svg viewBox="0 0 160 12" focusable="false">
+          <path
+            d="M5 1 Q6 5 10 6 Q6 7 5 11 Q4 7 0 6 Q4 5 5 1 Z"
+            fill="currentColor"
+          />
+
+          <path
+            d="M17 6 H69 M91 6 H143"
+            fill="none"
+            stroke="currentColor"
+            class="divisor-ornamental__linha"
+          />
+
+          <path
+            d="M80 2 L84 6 L80 10 L76 6 Z"
+            fill="none"
+            stroke="currentColor"
+            class="divisor-ornamental__linha"
+          />
+
+          <path
+            d="M155 1 Q156 5 160 6 Q156 7 155 11 Q154 7 150 6 Q154 5 155 1 Z"
+            fill="currentColor"
+          />
+        </svg>
+      </div>
+
+      {# Apresentação da proposta do quiz. #}
+      <section
+        class="apresentacao"
+        aria-labelledby="apresentacao-titulo"
+      >
+        <h2
+          id="apresentacao-titulo"
+          class="apresentacao__titulo"
+        >
+          Descubra sua herança divina
+        </h2>
+
+        <p class="apresentacao__descricao">
+          Os deuses aguardam sua chegada ao Acampamento Meio-Sangue.
+          Descubra qual dos 18 chalés mais combina com quem <span class="nao-quebra">você é.</span>
+        </p>
+      </section>
+
+    </div>
+
+    <div class="inicio__base">
+      {# Cenário decorativo do Acampamento Meio-Sangue. #}
+      <div class="cenario" aria-hidden="true">
+        <picture>
+          <source media="(min-width: 768px)" srcset="{{ url_for('static', filename='img/cenario-entrada-largo.svg') }}">
+          <img
+          class="cenario__paisagem"
+          src="{{ url_for('static', filename='img/cenario-entrada.svg') }}"
+          alt=""
+          width="390"
+          height="305"
+          >
+        </picture>
+        <div class="cenario__chao"></div>
+        <div class="cenario__nevoa"></div>
+      </div>
+
+
+      {# O POST é recebido e tratado pelo Python na rota /inicio. #}
+      <form
+        class="formulario-inicio"
+        method="post"
+        action="{{ url_for('iniciar_quiz') }}"
+        aria-label="Iniciar o quiz"
+      >
+        {% if csrf_token is defined %}
+          <input
+            type="hidden"
+            name="csrf_token"
+            value="{{ csrf_token() }}"
+          >
+        {% endif %}
+
+        <button type="submit" class="botao botao--primario">
+          Consultar o oráculo
+        </button>
+      </form>
+
+      {# Assinatura dos criadores do projeto. #}
+      <section
+        class="cartao-assinatura"
+        aria-labelledby="assinatura-titulo"
+      >
+        <div
+          class="divisor-ornamental divisor-ornamental--simples"
+          aria-hidden="true"
+        >
+          <svg viewBox="0 0 190 12" focusable="false">
+            <path
+              d="M5 1 Q6 5 10 6 Q6 7 5 11 Q4 7 0 6 Q4 5 5 1 Z"
+              fill="currentColor"
+            />
+
+            <path
+              d="M17 6 H173"
+              fill="none"
+              stroke="currentColor"
+              class="divisor-ornamental__linha"
+            />
+
+            <path
+              d="M185 1 Q186 5 190 6 Q186 7 185 11 Q184 7 180 6 Q184 5 185 1 Z"
+              fill="currentColor"
+            />
+          </svg>
+        </div>
+
+        <h2
+          id="assinatura-titulo"
+          class="cartao-assinatura__titulo"
+        >
+          Por trás da profecia
+        </h2>
+
+        <p class="cartao-assinatura__frase">
+          Criado por semideuses, para semideuses.
+        </p>
+
+        <p class="cartao-assinatura__autores">
+          Heloísa &amp; Dayvid
+        </p>
+
+        <p class="cartao-assinatura__ano">
+          Desde 2026
+        </p>
+      </section>
+      <p class="aviso-fas">Projeto recreativo de fãs, não oficial e sem vínculo com Rick Riordan ou suas editoras.</p>
+
+    </div>
+  </div>
+{% endblock %}

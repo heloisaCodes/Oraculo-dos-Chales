@@ -1,0 +1,331 @@
+/* ==================================================
+   ORÁCULO DOS CHALÉS
+   Página inicial
+   ================================================== */
+
+
+/* ==================================================
+   1. ESTRUTURA DA PÁGINA
+   ================================================== */
+
+.pagina-inicio {
+  background-color: var(--verde-noturno);
+}
+
+.inicio {
+  display: flex;
+  flex-direction: column;
+  isolation: isolate;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--chao);
+}
+
+/* Mantém a classe original e separa o céu da base. */
+.inicio__conteudo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: none;
+  width: 100%;
+  padding: calc(var(--area-segura-topo) + clamp(40px, 6.75dvh, 72px)) 30px clamp(28px, 4.3dvh, 40px);
+  background: linear-gradient(var(--ceu-topo), var(--ceu-horizonte));
+  text-align: center;
+}
+
+.inicio__conteudo > * { max-width: 360px; }
+
+.inicio__base {
+  position: relative;
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 30px calc(32px + var(--area-segura-base));
+  background: var(--ceu-horizonte);
+  text-align: center;
+}
+
+.inicio__base > form,
+.inicio__base > .cartao-assinatura,
+.inicio__base > .aviso-fas {
+  position: relative;
+  z-index: 1;
+  flex: none;
+}
+
+.nao-quebra { white-space: nowrap; }
+
+/* ==================================================
+   2. IDENTIDADE VISUAL
+   ================================================== */
+
+.identidade {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  width: 100%;
+}
+
+.identidade__selo {
+  display: block;
+
+  width: 96px;
+  height: 96px;
+  flex: none;
+  aspect-ratio: 1;
+
+  object-fit: contain;
+}
+
+.identidade__titulo {
+  width: 100%;
+  margin-top: 14px;
+
+  font-family: var(--fonte-logo);
+  font-weight: var(--peso-logo);
+  line-height: 1;
+
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.identidade__linha-1,
+.identidade__linha-2 {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.identidade__linha-1 {
+  font-size: clamp(25px, 8.2vw, 32px);
+  color: var(--dourado-celestial);
+}
+
+.identidade__linha-2 {
+  margin-top: 2px;
+
+  font-size: clamp(42px, 13.85vw, 50px);
+  color: var(--laranja-fogueira);
+}
+
+
+/* ==================================================
+   3. ABERTURA NARRATIVA
+   ================================================== */
+
+.abertura-narrativa {
+  max-width: 320px;
+  margin-top: 30px;
+
+  font-family: var(--fonte-narrativa);
+  font-weight: var(--peso-narrativa);
+  font-style: italic;
+
+  font-size: 22px;
+  line-height: 1.2;
+
+  color: var(--marfim);
+
+  text-align: center;
+  text-wrap: pretty;
+}
+
+.inicio__conteudo > .divisor-ornamental {
+  margin-top: 18px;
+  margin-bottom: 18px;
+}
+
+
+/* ==================================================
+   4. APRESENTAÇÃO
+   ================================================== */
+
+.apresentacao {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  width: 100%;
+}
+
+.apresentacao__titulo {
+  font-family: var(--fonte-titulo);
+  font-weight: var(--peso-titulo);
+  font-size: 16px;
+  line-height: 1.4;
+
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-wrap: pretty;
+
+  color: var(--marfim);
+}
+
+.apresentacao__descricao {
+  max-width: 320px;
+  margin-top: 16px;
+
+  font-family: var(--fonte-interface);
+  font-weight: var(--peso-interface);
+  font-size: 15px;
+  line-height: 1.45;
+
+  color: var(--marfim);
+  text-wrap: pretty;
+}
+
+
+/* ==================================================
+   5. FORMULÁRIO E ASSINATURA
+   ================================================== */
+
+.formulario-inicio {
+  display: flex;
+  justify-content: center;
+
+  width: 100%;
+  max-width: 360px;
+
+  margin-top: 0;
+}
+
+.inicio__base > .cartao-assinatura {
+  margin-top: clamp(24px, 6.4vw, 28px);
+}
+
+
+/* ==================================================
+   6. CENÁRIO
+   ================================================== */
+
+.cenario {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+.cenario picture,
+.cenario__paisagem {
+  display: block;
+  width: 100%;
+  height: auto;
+  flex: none;
+}
+
+.cenario__chao {
+  flex: 1 1 auto;
+  background: var(--chao);
+}
+
+/* Névoa plana e discreta sobre as colinas. */
+
+.cenario__nevoa { display: none; }
+
+/* Ativar só depois de existir um controle de pausa. */
+.cenario--animada .cenario__nevoa {
+  display: block;
+  position: absolute;
+
+  top: 45%;
+  left: -10%;
+
+  width: 120%;
+  height: 16px;
+
+  background-color: var(--marfim);
+  opacity: 0.08;
+
+  clip-path: polygon(
+    0% 45%,
+    15% 25%,
+    30% 35%,
+    45% 15%,
+    60% 40%,
+    75% 20%,
+    90% 30%,
+    100% 45%,
+    100% 75%,
+    80% 85%,
+    60% 65%,
+    40% 90%,
+    20% 70%,
+    0% 85%
+  );
+
+  animation: deslocamento-nevoa 40s linear infinite alternate;
+}
+
+@keyframes deslocamento-nevoa {
+  from {
+    transform: translateX(-6%);
+  }
+
+  to {
+    transform: translateX(6%);
+  }
+}
+
+
+/* ==================================================
+   7. RESPONSIVIDADE
+   ================================================== */
+
+@media (max-width: 359px) {
+  .inicio__conteudo, .inicio__base {
+    padding-inline: 24px;
+  }
+
+
+}
+
+
+/* ==================================================
+   8. ACESSIBILIDADE
+   ================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .cenario--animada .cenario__nevoa {
+    animation: none;
+  }
+}
+.aviso-fas {
+  margin-top: 12px;
+  max-width: 300px;
+  font-size: 11px;
+  line-height: 14px;
+  color: var(--marfim-70);
+}
+
+@media (min-width: 768px) {
+  .inicio__base > .cartao-assinatura {
+    margin-top: clamp(24px, 4.5dvh, 56px);
+  }
+}
+
+@media (min-width: 1024px) {
+  .inicio__conteudo, .inicio__base { padding-inline: 20px; }
+  .inicio__conteudo > * { max-width: 380px; }
+  .identidade__selo { width: 110px; height: 110px; }
+  .identidade__linha-1 { font-size: 37px; }
+  .identidade__linha-2 { font-size: 57px; }
+  .abertura-narrativa { font-size: 25px; max-width: 380px; }
+  .apresentacao__titulo { font-size: 19px; }
+  .apresentacao__descricao { font-size: 16px; max-width: 380px; }
+  .formulario-inicio .botao { min-height: 52px; }
+  .inicio__base > .cartao-assinatura { max-width: 380px; }
+}
+
+@media (min-width: 768px) and (max-height: 799px) {
+  .inicio__conteudo {
+    padding-top: calc(var(--area-segura-topo) + 24px);
+    padding-bottom: 28px;
+  }
+  .abertura-narrativa { margin-top: 16px; }
+}
