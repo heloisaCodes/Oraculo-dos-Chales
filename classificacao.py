@@ -16,7 +16,8 @@ pesos = {}
 for pergunta in perguntas :
     pesos[pergunta["id"]] = pergunta["pesos"] 
 
-resultado_pergunta = {"Q018": -2, "Q041": 1}#acho q a flask entra aqui eu imaginei assim que a resposta vem ai qlq coisa vc fala
+# resultado_pergunta = {"Q018": -2, "Q041": 1}acho q a flask entra aqui eu imaginei assim que a resposta vem ai qlq coisa vc fala
+
 def escolher_pergunta(empatados_ids):
     for grupo in desempates["grupos"]:
         alternativas = {}
@@ -91,14 +92,12 @@ def calcular_ganhador(respostas):
             rel_tol=0, abs_tol=1e-9
         )
         ]
-    top_3 = []
-    mencao = None
-    
 
     ranking = sorted(chales_permitidos.items(), key=lambda par: par[1], reverse=True)
     top_3 = []
     for i in range (3):
         top_3.insert(i,(f"{i + 1}º posição" ,ranking[i][0],chales_pontuacao[ranking[i][0]]))
+
     mencao = False
     if len(empatados) < 3:
         mencao = descobrir_mencao(primeiro_chale, primeira_pontuacao, chales_normalizados)
@@ -124,7 +123,7 @@ def reordenar_top3(top_3, vencedor):
             top_3_temp.append(item)
 
     top_3_final = []
-    for i in range(len(novo_top_3)):
-        top_3_final.append((f"{i + 1}º posição", novo_top_3[i][1], novo_top_3[i][2]))
+    for i in range(len(top_3_temp)):
+        top_3_final.append((f"{i + 1}º posição", top_3_temp[i][1], top_3_temp[i][2]))
 
     return top_3_final
