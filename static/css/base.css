@@ -1,0 +1,220 @@
+/* ==================================================
+   ORÁCULO DOS CHALÉS
+   Fundamentos visuais e acessibilidade
+   ================================================== */
+
+
+/* ==================================================
+   1. TOKENS DE DESIGN
+   ================================================== */
+
+:root {
+  /* Paleta oficial */
+  --laranja-fogueira: #C65D28;
+  --verde-noturno: #172820;
+  --dourado-celestial: #D9AD63;
+  --azul-meia-noite: #182333;
+  --marfim: #F0E4CE;
+  --marrom-cartao: #33281F;
+
+  /* Tons derivados da paleta */
+  --marfim-70: rgba(240, 228, 206, 0.7);
+  --marfim-20: rgba(240, 228, 206, 0.2);
+
+  --verde-acinzentado: color-mix(
+    in srgb,
+    var(--verde-noturno) 45%,
+    var(--marfim) 55%
+  );
+
+  --azul-acinzentado: color-mix(
+    in srgb,
+    var(--azul-meia-noite) 45%,
+    var(--marfim) 55%
+  );
+
+  /* Derivados para contraste AA em textos normais. */
+  --laranja-botao: #9E4A20;
+  --laranja-botao-hover: #94461E;
+  --laranja-texto: #D3865A;
+
+  /* Derivados da paleta: céu e chão da entrada. */
+  --ceu-topo: color-mix(in srgb, var(--verde-noturno) 85%, var(--azul-meia-noite) 15%);
+  --ceu-horizonte: color-mix(in srgb, var(--verde-noturno) 25%, var(--marrom-cartao) 75%);
+  --chao: #14271F; /* Mesma cor da borda inferior dos SVGs. */
+
+  /* Famílias tipográficas */
+  --fonte-logo: "Cinzel Decorative", "Cinzel", Georgia, serif;
+  --fonte-titulo: "Cinzel", Georgia, serif;
+  --fonte-narrativa: "Cormorant Garamond", Georgia, serif;
+  --fonte-interface: "Inter", system-ui, sans-serif;
+
+  /* Pesos tipográficos oficiais */
+  --peso-logo: 700;
+  --peso-titulo: 600;
+  --peso-narrativa: 500;
+  --peso-interface: 400;
+
+  /* Escala tipográfica */
+  --texto-rotulo: 12px;
+  --texto-afirmacao: 20px;
+  --texto-nome-deus: 36px;
+  --texto-porcentagem: 48px;
+
+  /* Espaçamentos: múltiplos de 4 px */
+  --espaco-1: 4px;
+  --espaco-2: 8px;
+  --espaco-3: 12px;
+  --espaco-4: 16px;
+  --espaco-5: 20px;
+  --espaco-6: 24px;
+  --espaco-8: 32px;
+  --espaco-10: 40px;
+  --espaco-12: 48px;
+  --espaco-16: 64px;
+
+  /* Bordas e ornamentos */
+  --raio-botao: 8px;
+  --linha-dourada: 1.5px;
+
+  /* Duração de transições */
+  --tempo-lento: 600ms;
+
+  /* Áreas seguras dos dispositivos móveis */
+  --area-segura-topo: env(safe-area-inset-top, 0px);
+  --area-segura-base: env(safe-area-inset-bottom, 0px);
+
+  /* Esquema de cores nativo do navegador */
+  color-scheme: dark;
+}
+
+
+/* ==================================================
+   2. RESET
+   ================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+
+/* ==================================================
+   3. BASE DO DOCUMENTO
+   ================================================== */
+
+html,
+body {
+  background-color: var(--verde-noturno);
+  color: var(--marfim);
+
+  font-family: var(--fonte-interface);
+  font-weight: var(--peso-interface);
+  line-height: 1.5;
+
+  /* Compatibilidade com navegadores mais antigos. */
+  min-height: 100vh;
+
+  /* Altura dinâmica da área visível em dispositivos móveis. */
+  min-height: 100dvh;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+/* Elementos gráficos responsivos */
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+/* Controles de formulário herdam a tipografia. */
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+
+/* ==================================================
+   4. ACESSIBILIDADE
+   ================================================== */
+
+/* Indicador de foco para navegação por teclado. */
+:focus-visible {
+  outline: 2px solid var(--dourado-celestial);
+  outline-offset: 3px;
+}
+
+/*
+  Oculta visualmente um elemento sem removê-lo
+  da árvore de acessibilidade.
+*/
+.visualmente-oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/*
+  Atalho de navegação para o conteúdo principal.
+  Permanece fora da tela até receber foco.
+*/
+.link-pular {
+  position: fixed;
+  top: calc(var(--area-segura-topo) + var(--espaco-2));
+  left: var(--espaco-2);
+  z-index: 1000;
+
+  padding: var(--espaco-3) var(--espaco-4);
+
+  background-color: var(--marfim);
+  color: var(--verde-noturno);
+
+  text-decoration: none;
+  border-radius: var(--raio-botao);
+
+  transform: translateY(
+    calc(-100% - var(--area-segura-topo) - var(--espaco-4))
+  );
+}
+
+.link-pular:focus {
+  transform: translateY(0);
+}
+
+/*
+  Respeita a preferência do usuário por movimento reduzido.
+  Aplica-se também aos futuros cenários animados.
+*/
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+}

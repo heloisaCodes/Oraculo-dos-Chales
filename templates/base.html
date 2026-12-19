@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+  {# Título exibido na aba do navegador. #}
+  <title>{% block title %}Oráculo dos Chalés{% endblock %}</title>
+
+  {# Descrição da página para mecanismos de busca. #}
+  <meta name="description" content="{% block meta_description %}Descubra a qual dos 18 chalés do Acampamento Meio-Sangue você pertence.{% endblock %}">
+  <meta name="theme-color" content="#172820">
+  <meta name="color-scheme" content="dark">
+
+  <!-- Ícone provisório: Chamado celestial. -->
+  <link rel="icon" href="{{ url_for('static', filename='img/favicon.svg') }}" type="image/svg+xml">
+
+  <!-- Ícones definitivos, a serem adicionados futuramente.
+  <link rel="icon" href="{{ url_for('static', filename='img/favicon.ico') }}" sizes="any">
+  <link rel="apple-touch-icon" href="{{ url_for('static', filename='img/apple-touch-icon.png') }}">
+  -->
+
+  <!-- Conexões antecipadas para o carregamento das fontes. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- Famílias e pesos oficiais da identidade visual. -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&amp;family=Cinzel+Decorative:wght@700&amp;family=Cormorant+Garamond:ital,wght@1,500&amp;family=Inter:wght@400&amp;display=swap">
+
+  <!--
+    Para hospedar as fontes localmente no futuro, armazene os
+    arquivos WOFF2 em static/fonts/, declare as regras @font-face
+    no base.css e remova os links externos do Google Fonts.
+  -->
+
+  <!-- Estilos compartilhados por todas as páginas. -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+
+  {# Folhas de estilo específicas da página filha. #}
+  {% block extra_css %}{% endblock %}
+
+  {# Metadados e recursos adicionais da página filha. #}
+  {% block extra_head %}{% endblock %}
+</head>
+
+{# Classe de identificação visual da página filha. #}
+<body class="{% block body_class %}{% endblock %}">
+  <a class="link-pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <main id="conteudo" tabindex="-1">
+    {# Conteúdo principal e exclusivo de cada página. #}
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Comportamentos compartilhados por todas as páginas. -->
+  <script src="{{ url_for('static', filename='js/base.js') }}"></script>
+
+  {# Scripts específicos da página filha. #}
+  {% block extra_js %}{% endblock %}
+</body>
+</html>
+
+{#
+  EXEMPLO DE PÁGINA FILHA
+
+  {% extends "base.html" %}
+
+  {% block title %}
+    Quiz · Oráculo dos Chalés
+  {% endblock %}
+
+  {% block extra_css %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/quiz.css') }}">
+  {% endblock %}
+
+  {% block body_class %}pagina-quiz{% endblock %}
+
+  {% block content %}
+    <h1>Conteúdo da página</h1>
+  {% endblock %}
+
+  {% block extra_js %}
+    <script src="{{ url_for('static', filename='js/quiz.js') }}"></script>
+  {% endblock %}
+#}
