@@ -2,9 +2,10 @@ import os
 import random
 from dados import carregar_json
 from dotenv import load_dotenv
-from flask import Flask, render_template, session, redirect, url_for, abort
+from flask import Flask, render_template, session, redirect, url_for, abort, request
 from math import ceil
-
+from questionario import selecionar_ids_etapa, pegar_afirmacoes, valida_respostas
+from classificacao import calcular_ganhador
 
 
 load_dotenv()
@@ -37,56 +38,99 @@ def iniciar_quiz():
     random.shuffle(ids_perguntas)
     
     #aramazena a ordem atual na sessao para que ela permaneça a mesma durante a tentativa(sessão)
-    session["ordem_perguntas"] = ids_perguntas
+    session['ordem_perguntas'] = ids_perguntas
 
     #aqui criamos uma chave que armazena as respostas do participante na sessão
-    session["respostas"] = {}  #vazio = participante não respondeu nada ainda
+    session['respostas'] = {}  #vazio = participante não respondeu nada ainda
+
+    session['etapa_atual'] = 1 
 
 
-    return redirect(url_for("quiz", etapa=1))
+    return redirect(url_for("quiz"))
 
-#rota atende a vários endereços
-@app.route('/quiz/<int:etapa>') #uma parte do endereço será variável e um número inteiro
-def quiz(etapa):
+#agora a rota tem o endereço fixo
+@app.route('/chamado', methods=['GET','POST']) 
+def quiz():
     #caso o acesso venha sem uma tentativa
-    if 'ordem_perguntas' not in session or  'respostas' not in session: 
+    if 'ordem_perguntas' not in session or 'respostas' not in session: 
 
         return redirect(url_for('index')) #volta para a página inicial
+
+    if 'etapa_atual' not in session:
+
+        return redirect(url_for('index')) #volta para a página inicial
+
 
     #recupera as informações da sessão
     ordem_perguntas = session['ordem_perguntas']
     respostas = session['respostas']
+    etapa = session['etapa_atual']
 
     #etapas são referentes as páginas
-    total_etapas = ceil(len(perguntas)/2)  #divide a quant de perguntas pela quant de perguntas por página
+    total_etapas = ceil(len(ordem_perguntas)/2)  #divide a quant de perguntas pela quant de perguntas por página
 
     if not 1 <= etapa <= total_etapas:  # etapa inexistnete
 
         return abort(404) #retorna o erro
 
-    #CÁLCULOS PARA SELECIONAR AS PERGUNTAS DA ETAPA
+    ids_etapa = selecionar_ids_etapa(ordem_perguntas, etapa) #seleciona as perguntas de cada etapa
+    perguntas_etapa = pegar_afirmacoes(ids_etapa, perguntas) #pega as afirmações
 
-    #usamos slice para pegar 2 perguntas (quantidade de perguntas por página/etapa)
 
-    # aqui calculamos o inicio e o fim do fatiamente para qualquer etapa (recebemos o num da etapa pelo URL)
-    fim = etapa * 2  # os indices do fatiamento mudam conforme a etapa
-    inicio = fim - 2
 
-    #lista contendo os ids da pergunta da etapa atual
-    ids_etapa = ordem_perguntas[inicio:fim] 
+    if request.method == 'POST':
 
-    #como temos apenas os ids, pegamos as perguntas referentes
-    perguntas_etapa = [] 
+        acao = request.form.get('acao') 
+        acoes = ['voltar', 'continuar']
 
-    for id_procurado in ids_etapa: 
-        for pergunta in perguntas: 
-            if pergunta['id'] == id_procurado: 
-                pergunta = {
-                    'id' : pergunta['id'],
-                    'afirmacao' : pergunta['afirmacao']
-                    }
+        if acao not in acoes:
+            abort(400)
 
-                perguntas_etapa.append(pergunta)
+        if acao == 'continuar':
+            obrigatorias = True
+
+        else: 
+            obrigatorias = False
+        
+        respostas_etapa = valida_respostas(ids_etapa, request.form, obrigatorias)
+
+        if respostas_etapa is False:
+
+            abort(400)
+
+        respostas.update(respostas_etapa)   #atualiza o dicionario que começa vazio
+        session['respostas'] = respostas # atualiza a sessão do flask
+
+        if acao == 'voltar':
+
+            if etapa > 1:
+
+                etapa -= 1
+                session['etapa_atual'] = etapa
+                
+            return redirect(url_for('quiz'))
+
+        if etapa < total_etapas:
+
+            etapa += 1
+            session['etapa_atual'] = etapa
+
+            return redirect(url_for('quiz'))
+
+        else:
+            if set(respostas) != set(ordem_perguntas):
+                abort(400)
+
+            top_3, mencao, empatados = calcular_ganhador(respostas)
+
+            session['top_3'] = top_3
+            session['mencao'] = mencao
+            session['empatados'] = empatados
+
+            if empatados:
+                return redirect(url_for('desempate'))
+
+            return redirect(url_for('revelacao'))
 
 
     return render_template(
