@@ -1,0 +1,157 @@
+{% extends "base.html" %}
+
+{% block title %}{{ chale.nome }} — Oráculo dos Chalés{% endblock %}
+
+{% block meta_description %}Você recebeu {{ chale.nome }} (Chalé {{ chale.numero }}) com {{ porcentagem_principal }}% de afinidade divina no Oráculo dos Chalés.{% endblock %}
+
+{% block body_class %}pagina-resultado{% endblock %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/componentes.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/resultado.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/temas_divinos.css') }}">
+{% endblock %}
+
+{% block content %}
+  {% set slug_arq = 'nemeses' if chale.slug in ['nemesis', 'nemeses'] else chale.slug %}
+
+  <div class="resultado tema-{{ chale.slug }}" data-chale="{{ chale.slug }}">
+    <section class="tela-revelacao" aria-label="Revelação do chalé">
+      <div class="tela-revelacao__conteudo">
+        <p class="carta__rotulo">Sua ascendência foi revelada</p>
+
+        {% set emb_png = 'img/chales_raster/' ~ slug_arq ~ '-emblema.png' %}
+        <div class="carta__emblema-wrap">
+          <img
+            class="carta__emblema"
+            src="{{ url_for('static', filename=emb_png) }}"
+            alt="Emblema de {{ chale.nome }}"
+            decoding="async"
+            onerror="this.parentElement.classList.add('is-vazio');"
+          >
+        </div>
+
+        <div class="carta__cabecalho">
+          <h1 class="carta__titulo">{{ chale.nome }}</h1>
+          <p class="carta__subtitulo">Chalé {{ chale.numero }}</p>
+          {% if chale.frase_revelacao %}
+            <p class="carta__frase">{{ chale.frase_revelacao }}</p>
+          {% endif %}
+        </div>
+
+        <div class="divisor-ornamental divisor-ornamental--simples" aria-hidden="true">
+          <svg viewBox="0 0 190 12" focusable="false">
+            <path d="M5 1 Q6 5 10 6 Q6 7 5 11 Q4 7 0 6 Q4 5 5 1 Z" fill="currentColor" />
+            <path d="M17 6 H173" fill="none" stroke="currentColor" class="divisor-ornamental__linha" />
+            <path d="M185 1 Q186 5 190 6 Q186 7 185 11 Q184 7 180 6 Q184 5 185 1 Z" fill="currentColor" />
+          </svg>
+        </div>
+
+        <div class="carta__overlay-metrica">
+          <p class="carta__destaque">{{ porcentagem_principal }}%</p>
+          <p class="carta__legenda">Afinidade divina</p>
+        </div>
+      </div>
+
+      <a class="canto-ornamento canto-ornamento--esq" href="#afinidades" aria-label="Ver afinidades do oráculo">
+        <img
+          src="{{ url_for('static', filename='img/chales_raster/' ~ slug_arq ~ '-canto-esquerdo.png') }}"
+          alt=""
+          aria-hidden="true"
+          decoding="async"
+          onerror="this.closest('.canto-ornamento').style.display='none';"
+        >
+      </a>
+
+      <a class="canto-ornamento canto-ornamento--dir" href="#afinidades" aria-hidden="true" tabindex="-1">
+        <img
+          src="{{ url_for('static', filename='img/chales_raster/' ~ slug_arq ~ '-canto-direito.png') }}"
+          alt=""
+          aria-hidden="true"
+          decoding="async"
+          onerror="this.closest('.canto-ornamento').style.display='none';"
+        >
+      </a>
+    </section>
+
+    <section id="afinidades" class="reclamacao-afinidades" aria-label="Afinidades do oráculo">
+      {% if chale.frase_afinidades %}
+        <p class="reclamacao-afinidades__descricao">{{ chale.frase_afinidades }}</p>
+      {% endif %}
+
+      <h2 class="reclamacao-afinidades__titulo">Suas maiores afinidades</h2>
+
+      <ul class="afinidades">
+        {% for item in top_afinidades %}
+          {% set pct = item.percentual if item.percentual is defined else item.porcentagem %}
+          <li class="afinidades__item {% if loop.first %}is-lider{% endif %}">
+            <div class="afinidades__topo">
+              <span>{{ item.nome }}</span>
+              <span>{{ pct }}%</span>
+            </div>
+            <div class="afinidades__trilha">
+              <div class="afinidades__barra" style="--valor: {{ pct }}%;"></div>
+            </div>
+          </li>
+        {% endfor %}
+      </ul>
+
+      <div class="reclamacao-afinidades__acoes">
+        <button type="button" class="reclamacao-btn reclamacao-btn--primario" id="btn-compartilhar">
+          Compartilhar meu chalé
+        </button>
+
+        <form class="reclamacao-afinidades__form" action="{{ url_for('iniciar_quiz') }}" method="post">
+          {% if csrf_token is defined %}
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          {% endif %}
+          <button type="submit" class="reclamacao-btn reclamacao-btn--contorno">
+            Refazer o oráculo
+          </button>
+        </form>
+      </div>
+
+      <section class="reclamacao-assinatura" aria-labelledby="assinatura-resultado-titulo">
+        <div class="reclamacao-assinatura__divisor" aria-hidden="true">
+          <span class="reclamacao-assinatura__ponto"></span>
+          <span class="reclamacao-assinatura__linha"></span>
+          <span class="reclamacao-assinatura__ponto"></span>
+        </div>
+
+        <h2 id="assinatura-resultado-titulo" class="reclamacao-assinatura__titulo">
+          Por trás da profecia
+        </h2>
+
+        <p class="reclamacao-assinatura__frase">
+          Criado por semideuses, para semideuses.
+        </p>
+
+        <p class="reclamacao-assinatura__autores">
+          Heloísa &amp; Dayvid
+        </p>
+
+        <p class="reclamacao-assinatura__ano">
+          Desde 2026
+        </p>
+      </section>
+    </section>
+  </div>
+{% endblock %}
+
+{% block extra_js %}
+  <script src="{{ url_for('static', filename='js/reclamacao.js') }}" defer></script>
+  <script>
+    const btnShare = document.getElementById("btn-compartilhar");
+    if (btnShare) {
+      btnShare.addEventListener("click", async () => {
+        const texto = `Meu chalé no Oráculo dos Chalés é {{ chale.nome }} (Chalé {{ chale.numero }}) com {{ porcentagem_principal }}% de afinidade divina.`;
+        if (navigator.share) {
+          await navigator.share({ title: document.title, text: texto, url: window.location.href }).catch(() => {});
+        } else if (navigator.clipboard) {
+          await navigator.clipboard.writeText(`${texto} ${window.location.href}`).catch(() => {});
+          btnShare.textContent = "Link copiado";
+        }
+      });
+    }
+  </script>
+{% endblock %}

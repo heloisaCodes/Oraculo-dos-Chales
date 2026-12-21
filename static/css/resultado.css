@@ -1,0 +1,447 @@
+:root {
+  --bg-page: var(--verde-noturno, #172820);
+  --surface-card: var(--tema-superficie, #1c212d);
+  --surface-panel: var(--tema-fundo, #141925);
+  --ink-primary: var(--tema-texto, var(--marfim, #f0ece2));
+  --ink-muted: var(--tema-texto-suave, #828283);
+  --accent-gold: var(--tema-destaque, var(--dourado-celestial, #d9ad63));
+  --border-subtle: var(--tema-borda, rgba(217, 173, 99, 0.32));
+  --track-bg: var(--tema-trilha, rgba(240, 236, 226, 0.14));
+  --btn-ink: var(--tema-texto-botao, #f5f3ee);
+  --emblema-size: clamp(180px, 26vw, 250px);
+  --canto-size: clamp(136px, 24vw, 215px);
+}
+
+body.pagina-resultado {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--tema-fundo);
+  color: var(--ink-primary);
+  font-family: var(--fonte-narrativa, "Cormorant Garamond", Georgia, serif);
+}
+
+.resultado {
+  width: 100%;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 28px 16px 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.tela-revelacao {
+  position: relative;
+  width: min(100%, 480px);
+  min-height: 680px;
+  margin: 0 auto;
+  background:
+    radial-gradient(
+      circle at 50% 22%,
+      var(--tema-brilho, rgba(217, 173, 99, 0.18)),
+      transparent 65%
+    ),
+    var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 24px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 28px 150px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+}
+
+.tela-revelacao__conteudo {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+}
+
+.carta__rotulo {
+  margin: 0;
+  font-family: var(--fonte-interface, "Inter", system-ui, sans-serif);
+  font-size: var(--texto-rotulo, 12px);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+/* Todos os 18 emblemas no mesmo tamanho de referência de Atena */
+.carta__emblema-wrap {
+  width: var(--emblema-size);
+  height: var(--emblema-size);
+  aspect-ratio: 1 / 1;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  isolation: isolate;
+}
+
+.carta__emblema,
+.carta__emblema-wrap img,
+.carta__emblema-wrap[data-chale] img {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.carta__cabecalho {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.carta__titulo {
+  margin: 0;
+  font-family: var(--fonte-titulo, "Cinzel", Georgia, serif);
+  font-size: clamp(1.8rem, 5vw, 2.4rem);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-primary);
+}
+
+.carta__subtitulo {
+  margin: 0;
+  font-family: var(--fonte-interface, "Inter", system-ui, sans-serif);
+  font-size: 0.85rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--dourado-celestial, #d9ad63);
+}
+
+.carta__frase {
+  margin: 6px 0 0;
+  max-width: 30ch;
+  font-style: italic;
+  color: var(--ink-muted);
+}
+
+.divisor-ornamental {
+  width: min(190px, 65%);
+  color: var(--dourado-celestial, #d9ad63);
+  margin: 4px 0;
+}
+
+.carta__overlay-metrica {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.carta__destaque {
+  margin: 0;
+  font-family: var(--fonte-titulo, "Cinzel", Georgia, serif);
+  font-size: var(--texto-porcentagem, 48px);
+  line-height: 1.05;
+  color: var(--ink-primary);
+}
+
+.carta__legenda {
+  margin: 0;
+  font-family: var(--fonte-interface, "Inter", system-ui, sans-serif);
+  font-size: 0.8rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+/* Cantos colados de verdade nas bordas inferiores do card */
+.canto-ornamento {
+  position: absolute;
+  bottom: 0;
+  z-index: 1;
+  width: var(--canto-size);
+  max-width: 52%;
+  margin: 0;
+  padding: 0;
+  line-height: 0;
+  pointer-events: none;
+}
+
+.canto-ornamento--esq {
+  left: 0;
+}
+
+.canto-ornamento--dir {
+  right: 0;
+}
+
+.canto-ornamento img {
+  width: 100%;
+  height: auto;
+  max-height: 280px;
+  object-fit: contain;
+  display: block;
+}
+
+.canto-ornamento--esq img {
+  object-position: left bottom;
+}
+
+.canto-ornamento--dir img {
+  object-position: right bottom;
+}
+
+/* Segunda seção: afinidades, ações e assinatura alinhadas ao tema */
+.reclamacao-afinidades {
+  width: min(100%, 680px);
+  margin: 0 auto;
+  padding: 28px 24px 32px;
+  background: var(--surface-panel);
+  border: 1px solid var(--border-subtle);
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+}
+
+.reclamacao-afinidades__descricao {
+  margin: 0;
+  text-align: center;
+  font-style: italic;
+  color: var(--ink-muted);
+}
+
+.reclamacao-afinidades__titulo {
+  margin: 0;
+  text-align: center;
+  font-family: var(--fonte-titulo, "Cinzel", Georgia, serif);
+  font-size: clamp(1.35rem, 3.2vw, 1.8rem);
+  letter-spacing: 0.06em;
+  color: var(--dourado-celestial, #d9ad63);
+}
+
+.afinidades {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.afinidades__item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.afinidades__topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  font-family: var(--fonte-interface, "Inter", system-ui, sans-serif);
+  font-size: 0.95rem;
+  color: var(--ink-primary);
+}
+
+.afinidades__item.is-lider .afinidades__topo {
+  color: var(--dourado-celestial, #d9ad63);
+  font-weight: 600;
+}
+
+.afinidades__trilha {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--track-bg);
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+}
+
+.afinidades__barra {
+  width: var(--valor, 0%);
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    var(--accent-gold),
+    var(--dourado-celestial, #d9ad63)
+  );
+  transition: width 0.5s ease;
+}
+
+.reclamacao-afinidades__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.reclamacao-afinidades__form {
+  margin: 0;
+}
+
+.reclamacao-btn {
+  appearance: none;
+  border-radius: var(--raio-botao, 8px);
+  padding: 11px 22px;
+  font-family: var(--fonte-interface, "Inter", system-ui, sans-serif);
+  font-size: 0.9rem;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: transform 180ms ease, background-color 180ms ease, border-color 180ms ease;
+}
+
+.reclamacao-btn:hover {
+  transform: translateY(-1px);
+}
+
+.reclamacao-btn--primario {
+  background: var(--accent-gold);
+  color: var(--btn-ink);
+  border: 1px solid var(--border-subtle);
+  font-weight: 600;
+}
+
+.reclamacao-btn--contorno {
+  background: transparent;
+  color: var(--ink-primary);
+  border: 1px solid var(--border-subtle);
+}
+
+.reclamacao-assinatura {
+  margin-top: 12px;
+  padding-top: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink-muted);
+}
+
+.reclamacao-assinatura__divisor {
+  width: min(220px, 70%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.reclamacao-assinatura__linha {
+  flex: 1;
+  height: 1px;
+  background: var(--border-subtle);
+}
+
+.reclamacao-assinatura__ponto {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--dourado-celestial, #d9ad63);
+}
+
+.reclamacao-assinatura__titulo,
+.reclamacao-assinatura__frase,
+.reclamacao-assinatura__autores,
+.reclamacao-assinatura__ano {
+  margin: 0;
+  text-align: center;
+}
+
+.reclamacao-assinatura__titulo {
+  font-family: var(--fonte-titulo, "Cinzel", Georgia, serif);
+  font-size: 1.05rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dourado-celestial, #d9ad63);
+}
+
+.reclamacao-assinatura__frase {
+  font-style: italic;
+}
+
+.reclamacao-assinatura__autores {
+  color: var(--ink-primary);
+}
+
+.reclamacao-assinatura__ano {
+  font-family: var(--fonte-interface, "Inter", system-ui, sans-serif);
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 520px) {
+  .tela-revelacao {
+    min-height: 620px;
+    padding: 32px 18px 140px;
+  }
+
+  .reclamacao-afinidades {
+    padding: 22px 16px 24px;
+  }
+}
+
+/* ===== Fundo e moldura por deus ===== */
+
+.resultado {
+  /* relê as cores aqui, onde o tema do deus existe */
+  --surface-panel: var(--tema-fundo);
+  --ink-primary: var(--tema-texto);
+  --ink-muted: var(--tema-texto-suave);
+  --accent-gold: var(--tema-destaque);
+  --border-subtle: var(--tema-borda);
+  --track-bg: var(--tema-trilha);
+  --btn-ink: var(--tema-texto-botao);
+  --moldura: color-mix(in srgb, var(--tema-texto) 20%, var(--tema-fundo));
+}
+
+/* fundo da página inteira, um pouco mais escuro que o cartão */
+.resultado::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: color-mix(in srgb, var(--tema-fundo) 78%, black);
+}
+
+.tela-revelacao,
+.reclamacao-afinidades {
+  position: relative;
+  background: var(--tema-fundo);
+  border: 3px solid var(--moldura);
+  border-radius: 30px;
+}
+
+/* segunda linha, por dentro */
+.tela-revelacao::after,
+.reclamacao-afinidades::after {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px solid var(--moldura);
+  border-radius: 20px;
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* cantos encaixados por dentro da moldura */
+.canto-ornamento {
+  bottom: 9px;
+  overflow: hidden;
+}
+
+.canto-ornamento--esq {
+  left: 9px;
+  border-bottom-left-radius: 19px;
+}
+
+.canto-ornamento--dir {
+  right: 9px;
+  border-bottom-right-radius: 19px;
+}

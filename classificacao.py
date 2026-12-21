@@ -17,6 +17,21 @@ for pergunta in perguntas :
     pesos[pergunta["id"]] = pergunta["pesos"] 
 
 # resultado_pergunta = {"Q018": -2, "Q041": 1}acho q a flask entra aqui eu imaginei assim que a resposta vem ai qlq coisa vc fala
+def maximo_possivel(chale):
+    valores = [p[chale] for p in pesos.values() if chale in p]
+    if not valores:
+        return 0
+    return 2 * sum(abs(v) for v in valores) / math.sqrt(sum(v ** 2 for v in valores))
+
+#maior pontuação normalizada que algum progenitor consegue alcançar
+ESCALA = max(
+    maximo_possivel(chale)
+    for chale, dados in resultados.items()
+    if chale != "nao_reclamado" and dados["pode_ser_progenitor"]
+)
+
+def para_porcentagem(pontuacao):
+    return round(50 + 50 * pontuacao / ESCALA)
 
 def escolher_pergunta(empatados_ids):
     for grupo in desempates["grupos"]:
@@ -94,18 +109,19 @@ def calcular_ganhador(respostas):
         ]
 
     ranking = sorted(chales_permitidos.items(), key=lambda par: par[1], reverse=True)
-    top_3 = []
-    for i in range (3):
-        top_3.insert(i,(f"{i + 1}º posição" ,ranking[i][0],chales_pontuacao[ranking[i][0]]))
+    top_5 = [
+        (f"{i + 1}º posição", chale, para_porcentagem(pontuacao))
+        for i, (chale, pontuacao) in enumerate(ranking[:5])
+    ]
 
     mencao = False
     if len(empatados) < 3:
-        mencao = descobrir_mencao(primeiro_chale, primeira_pontuacao, chales_normalizados)
+        mencao = descobrir_mencao(primeiro_chale, primeira_pontuacao, chales_permitidos)
         if mencao:
-            mencao = (mencao, chales_pontuacao[mencao])
+            mencao = (mencao, para_porcentagem(chales_permitidos[mencao]))
     if len(empatados) == 1:
         empatados = []
-    return top_3, mencao, empatados
+    return top_5, mencao, empatados
 
 def reordenar_top3(top_3, vencedor):
     if not vencedor:

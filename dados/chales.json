@@ -1,0 +1,200 @@
+[
+  {
+    "numero": "01",
+    "slug": "zeus",
+    "nome": "Zeus",
+    "frase_revelacao": "O céu reconheceu sua essência.",
+    "frase_afinidades": "Liderança, autoridade e a força de guiar com visão e coragem.",
+    "tema": {
+      "familia": "ardosia-celestial",
+      "destaque": "dourado-palha"
+    }
+  },
+  {
+    "numero": "03",
+    "slug": "poseidon",
+    "nome": "Poseidon",
+    "frase_revelacao": "O mar reconheceu sua essência.",
+    "frase_afinidades": "Lealdade, determinação e um forte instinto de proteção por aqueles que ama.",
+    "tema": {
+      "familia": "marinho-noturno",
+      "destaque": "ambar-maritimo"
+    }
+  },
+  {
+    "numero": "04",
+    "slug": "demeter",
+    "nome": "Deméter",
+    "frase_revelacao": "A colheita reconheceu sua essência.",
+    "frase_afinidades": "Cuidado, abundância e a força paciente de fazer a vida florescer.",
+    "tema": {
+      "familia": "musgo-colheita",
+      "destaque": "ouro-seara"
+    }
+  },
+  {
+    "numero": "05",
+    "slug": "ares",
+    "nome": "Ares",
+    "frase_revelacao": "A batalha reconheceu sua essência.",
+    "frase_afinidades": "Coragem, força e a determinação de enfrentar qualquer desafio de frente.",
+    "tema": {
+      "familia": "ferro-guerra",
+      "destaque": "cobre-brasa"
+    }
+  },
+  {
+    "numero": "06",
+    "slug": "atena",
+    "nome": "Atena",
+    "frase_revelacao": "A sabedoria reconheceu sua essência.",
+    "frase_afinidades": "Estratégia, inteligência e a coragem de vencer primeiro na mente.",
+    "tema": {
+      "familia": "oliva-cinza",
+      "destaque": "dourado-suave"
+    }
+  },
+  {
+    "numero": "07",
+    "slug": "apolo",
+    "nome": "Apolo",
+    "frase_revelacao": "A luz reconheceu sua essência.",
+    "frase_afinidades": "Luz, criatividade e o dom de inspirar e curar quem está ao seu redor.",
+    "tema": {
+      "familia": "sepia-solar",
+      "destaque": "ouro-solar"
+    }
+  },
+  {
+    "numero": "09",
+    "slug": "hefesto",
+    "nome": "Hefesto",
+    "frase_revelacao": "A forja reconheceu sua essência.",
+    "frase_afinidades": "Engenho, persistência e o talento de transformar o impossível em realidade.",
+    "tema": {
+      "familia": "fuligem-forja",
+      "destaque": "laranja-liga"
+    }
+  },
+  {
+    "numero": "10",
+    "slug": "afrodite",
+    "nome": "Afrodite",
+    "frase_revelacao": "O amor reconheceu sua essência.",
+    "frase_afinidades": "Charme, empatia e o poder de tocar o coração daqueles ao seu redor.",
+    "tema": {
+      "familia": "vinho-rose",
+      "destaque": "rosa-queimado"
+    }
+  },
+  {
+    "numero": "11",
+    "slug": "hermes",
+    "nome": "Hermes",
+    "frase_revelacao": "A estrada reconheceu sua essência.",
+    "frase_afinidades": "Astúcia, agilidade e o talento de abrir caminhos onde ninguém via.",
+    "tema": {
+      "familia": "carvao-viagem",
+      "destaque": "bronze-estrada"
+    }
+  },
+  {
+    "numero": "12",
+    "slug": "dionisio",
+    "nome": "Dionísio",
+    "frase_revelacao": "O êxtase reconheceu sua essência.",
+    "frase_afinidades": "Intensidade, liberdade e o dom de celebrar a vida sem máscaras.",
+    "tema": {
+      "familia": "vinho-escuro",
+      "destaque": "ouro-vinha"
+    }
+  },
+  {
+    "numero": "13",
+    "slug": "hades",
+    "nome": "Hades",
+    "frase_revelacao": "As sombras reconheceram sua essência.",
+    "frase_afinidades": "Mistério, resiliência e o poder de caminhar sem medo pelo desconhecido.",
+    "tema": {
+      "familia": "obsidiana-sombra",
+      "destaque": "marfim-cinza"
+    }
+  },
+  {
+    "numero": "14",
+    "slug": "iris",
+    "nome": "Íris",
+    "frase_revelacao": "A luz do horizonte reconheceu sua essência.",
+    "frase_afinidades": "Harmonia, empatia e o dom de levar luz e cor aos dias mais cinzentos.",
+    "tema": {
+      "familia": "crepusculo-violeta",
+      "destaque": "ouro-prisma"
+    }
+  },
+  {
+    "numero": "15",
+    "slug": "hipnos",
+    "nome": "Hipnos",
+    "frase_revelacao": "Os sonhos reconheceram sua essência.",
+    "frase_afinidades": "Calma, intuição e o dom de encontrar paz mesmo no meio do caos.",
+    "tema": {
+      "familia": "noite-serena",
+      "destaque": "prata-sonho"
+    }
+  },
+  {
+    "numero": "16",
+    "slug": "nemeses",
+    "nome": "Nêmesis",
+    "frase_revelacao": "O equilíbrio reconheceu sua essência.",
+    "frase_afinidades": "Justiça, equilíbrio e a firmeza de dar a cada um o que merece.",
+    "tema": {
+      "familia": "grafite-balanca",
+      "destaque": "aco-marfim"
+    }
+  },
+  {
+    "numero": "17",
+    "slug": "nike",
+    "nome": "Nike",
+    "frase_revelacao": "A vitória reconheceu sua essência.",
+    "frase_afinidades": "Determinação, foco e a vontade inabalável de cruzar sempre a linha de chegada.",
+    "tema": {
+      "familia": "bronze-vitoria",
+      "destaque": "ouro-louro"
+    }
+  },
+  {
+    "numero": "18",
+    "slug": "hebe",
+    "nome": "Hebe",
+    "frase_revelacao": "A juventude reconheceu sua essência.",
+    "frase_afinidades": "Vitalidade, leveza e o dom de manter viva a chama da eterna juventude.",
+    "tema": {
+      "familia": "cacau-juventude",
+      "destaque": "dourado-nectar"
+    }
+  },
+  {
+    "numero": "19",
+    "slug": "tique",
+    "nome": "Tique",
+    "frase_revelacao": "A fortuna reconheceu sua essência.",
+    "frase_afinidades": "Intuição, sorte e a audácia de transformar o acaso em oportunidade.",
+    "tema": {
+      "familia": "pinho-fortuna",
+      "destaque": "ouro-sorte"
+    }
+  },
+  {
+    "numero": "20",
+    "slug": "hecate",
+    "nome": "Hécate",
+    "frase_revelacao": "A magia reconheceu sua essência.",
+    "frase_afinidades": "Mistério, intuição e o poder de enxergar além do véu da realidade.",
+    "tema": {
+      "familia": "ameixa-arcana",
+      "destaque": "lilás-lunar"
+    }
+  }
+]
