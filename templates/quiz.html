@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+{% import '_cenarios.html' as c %}
+{% set slug = c.slug_etapa(etapa, total_etapas) %}
+{% set nome = c.nomes[slug] %}
+{% set opcoes = [(-2,'Discordo totalmente'),(-1,'Discordo parcialmente'),(0,'Nem concordo, nem discordo'),(1,'Concordo parcialmente'),(2,'Concordo totalmente')] %}
+{% set salvas = respostas|default({}) %}
+{% block title %}{{ nome }} · Oráculo dos Chalés{% endblock %}
+{% block body_class %}pagina-quiz{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/componentes.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/cenarios.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/quiz.css') }}">
+{% endblock %}
+{% block content %}
+<div class="quiz cen-{{ slug }}">
+  {# Ornamento compartilhado: 24 módulos radiais de chave grega. #}
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <defs>
+      <path id="chave-grega" d="M -5.7 -41 L -5.7 -47 L 5.7 -47 L 5.7 -41 L -2.6 -41 L -2.6 -44 L 2.7 -44" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/>
+      <symbol id="anel-meandro" viewBox="0 0 100 100">
+        <circle class="anel__disco" cx="50" cy="50" r="49"/>
+        <g class="anel__meandro" fill="none" stroke="currentColor" stroke-width="1.2">
+          <circle cx="50" cy="50" r="49"/><circle cx="50" cy="50" r="39"/>
+          <g transform="translate(50 50)">
+            {% for i in range(24) %}<use href="#chave-grega" transform="rotate({{ i*15 }})"/>{% endfor %}
+          </g>
+        </g>
+      </symbol>
+      <symbol id="seta-voltar" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    </defs>
+  </svg>
+  <form class="quiz__form" method="post" action="{{ url_for('quiz') }}" data-quiz-form>
+    {% if csrf_token is defined %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endif %}
+    <input type="hidden" name="etapa" value="{{ etapa }}">
+    {# 01 — Navegação e progresso. #}
+    <header class="quiz__topo">
+      <button type="submit" name="acao" value="voltar" formnovalidate class="quiz__voltar" aria-label="Voltar à etapa anterior" {% if etapa == 1 %}disabled{% endif %}><svg width="24" height="24" aria-hidden="true"><use href="#seta-voltar"/></svg></button>
+      <progress class="quiz__progresso" value="{{ etapa }}" max="{{ total_etapas }}" aria-label="Progresso: página {{ etapa }} de {{ total_etapas }}"></progress>
+    </header>
+    <h1 class="visualmente-oculto">{{ nome }} · Oráculo dos Chalés</h1>
+    {# 02 — Identificação do local, independente das perguntas sorteadas. #}
+    <p class="quiz__cenario-nome">{{ nome }}</p>
+    {% if erro|default('') %}<p class="quiz__erro" role="alert">{{ erro }}</p>{% endif %}
+    {# 03 e 04 — Grupos de radios com os IDs reais do Python. #}
+    <div class="quiz__afirmacoes">
+      {% for id_pergunta, afirmacao in perguntas_etapa.items() %}
+        {% if not loop.first %}
+        <div class="divisor-ornamental divisor-ornamental--central" aria-hidden="true"><svg viewBox="0 0 136 20"><path class="divisor-ornamental__linha" d="M1 10H55 M81 10H135" stroke="currentColor"/><path d="M68 1 Q70 8 77 10 Q70 12 68 19 Q66 12 59 10 Q66 8 68 1Z" fill="currentColor"/></svg></div>
+        {% endif %}
+        <fieldset class="afirmacao" data-grupo>
+          <legend class="afirmacao__texto"><span>{{ afirmacao }}</span></legend>
+          <div class="escala">
+            {% for valor, rotulo in opcoes %}
+            <label class="opcao opcao--{{ loop.index }}" title="{{ rotulo }}">
+              <input class="opcao__radio" type="radio" name="{{ id_pergunta }}" value="{{ valor }}" required {% if salvas.get(id_pergunta, '')|string == valor|string %}checked{% endif %}>
+              <svg class="opcao__anel" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use href="#anel-meandro"/></svg>
+              <span class="visualmente-oculto">{{ rotulo }}</span>
+            </label>
+            {% endfor %}
+          </div>
+          <div class="escala__rotulos" aria-hidden="true"><span>Discordo</span><span>Concordo</span></div>
+        </fieldset>
+      {% endfor %}
+    </div>
+    {# 05 e 06 — Arte independente e botão sobre a base. #}
+    <div class="quiz__base">
+      <div class="quiz__cenario" aria-hidden="true">
+        {% include ['cenarios/' ~ slug ~ '.svg', 'cenarios/_provisorio.svg'] ignore missing %}
+        {# Alternativa futura: substituir o include por img com alt="" e URL estática WebP. #}
+      </div>
+      <p id="ajuda-continuar" class="visualmente-oculto">Responda todas as afirmações desta etapa para continuar.</p>
+      <button type="submit" name="acao" value="continuar" class="botao botao--primario" aria-describedby="ajuda-continuar" data-continuar>Continuar</button>
+    </div>
+  </form>
+</div>
+{% endblock %}
+{% block extra_js %}<script src="{{ url_for('static', filename='js/quiz.js') }}" defer></script>{% endblock %}

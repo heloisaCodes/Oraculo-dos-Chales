@@ -38,11 +38,6 @@
   --laranja-botao-hover: #94461E;
   --laranja-texto: #D3865A;
 
-  /* Derivados da paleta: céu e chão da entrada. */
-  --ceu-topo: color-mix(in srgb, var(--verde-noturno) 85%, var(--azul-meia-noite) 15%);
-  --ceu-horizonte: color-mix(in srgb, var(--verde-noturno) 25%, var(--marrom-cartao) 75%);
-  --chao: #14271F; /* Mesma cor da borda inferior dos SVGs. */
-
   /* Famílias tipográficas */
   --fonte-logo: "Cinzel Decorative", "Cinzel", Georgia, serif;
   --fonte-titulo: "Cinzel", Georgia, serif;

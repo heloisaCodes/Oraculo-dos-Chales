@@ -1,0 +1,19 @@
+{# Fonte única dos nomes e da sequência de visita. #}
+{% set nomes = {
+ 'arco-e-flecha': 'Campo de Arco e Flecha',
+ 'estabulos-de-pegasos': 'Estábulos de Pégasos',
+ 'campo-de-morangos': 'Campo de Morangos',
+ 'quadra-de-volei': 'Quadra de Vôlei',
+ 'artes-e-artesanato': 'Prédio de Artes e Artesanato',
+ 'parede-de-escalada': 'Parede de Escalada',
+ 'colina-meio-sangue': 'Colina Meio-Sangue',
+ 'forja': 'Forja', 'arsenal': 'Arsenal', 'anfiteatro': 'Anfiteatro',
+ 'lago-de-canoagem': 'Lago de Canoagem', 'praia': 'Praia',
+ 'casa-grande': 'Casa Grande', 'arena-de-combate': 'Arena de Combate',
+ 'pavilhao-de-refeicoes': 'Pavilhão de Refeições'
+} %}
+{% set unicos = nomes.keys()|list %}
+{% set sequencia = [0,0,1,2,2,3,4,5,6,6,7,8,9,9,10,10,11,12,12,13,13,14,14] %}
+{% macro slug_etapa(etapa, total) -%}
+  {{- unicos[sequencia[etapa-1] if total == sequencia|length else ((etapa-1)* (unicos|length)) // total] -}}
+{%- endmacro %}

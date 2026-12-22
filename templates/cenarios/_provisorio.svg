@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="cenario-arte" data-provisorio="true" viewBox="0 0 1440 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+  <!-- Derivados: chão + 25% e 12% do céu inferior. -->
+  <path style="fill:color-mix(in srgb,var(--chao) 75%,var(--ceu-base))" d="M0 105 Q150 45 300 95 T525 85 Q650 40 780 83 T1010 90 Q1200 45 1440 100 V300H0Z"/>
+  <path style="fill:color-mix(in srgb,var(--chao) 88%,var(--ceu-base))" d="M0 150 Q180 100 350 145 T650 132 T950 155 T1220 130 T1440 150 V300H0Z"/>
+  <path style="fill:color-mix(in srgb,var(--chao) 95%,var(--ceu-base))" d="M0 205 Q180 155 360 198 T700 190 T1050 200 T1440 185 V300H0Z"/>
+  <path class="chao" d="M0 218H1440V300H0Z"/>
+</svg>

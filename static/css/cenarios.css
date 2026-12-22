@@ -1,0 +1,156 @@
+/* Lote 1B — somente fundos; nenhuma alteração de geometria. */
+.quiz[class*="cen-"] {
+  background: var(--ceu-topo);
+  --horizonte: .82;
+
+}
+
+.quiz.cen-arco-e-flecha {
+  --ceu-topo: var(--verde-noturno);
+  --ceu-base: color-mix(in srgb, var(--verde-noturno) 60%, var(--laranja-fogueira)) /* verde-noturno + 40% laranja-fogueira */;
+  --chao: var(--verde-noturno);
+}
+
+.quiz.cen-estabulos-de-pegasos {
+  --ceu-topo: color-mix(in srgb, var(--verde-noturno) 97%, var(--dourado-celestial)) /* verde-noturno + dourado-celestial */;
+  --ceu-base: color-mix(in srgb, var(--verde-noturno) 79%, var(--dourado-celestial)) /* verde-noturno + dourado-celestial */;
+  --chao: color-mix(in srgb, var(--verde-noturno) 70%, var(--marrom-cartao)) /* verde-noturno + marrom-cartao */;
+}
+
+.quiz.cen-campo-de-morangos {
+  --ceu-topo: color-mix(in srgb, var(--verde-noturno) 75%, var(--marrom-cartao)) /* verde-noturno + marrom-cartao */;
+  --ceu-base: color-mix(in srgb, var(--verde-noturno) 75%, var(--laranja-fogueira)) /* verde-noturno + laranja-fogueira */;
+  --chao: var(--verde-noturno);
+}
+
+.quiz.cen-quadra-de-volei {
+  --ceu-topo: color-mix(in srgb, var(--verde-noturno) 65%, var(--azul-meia-noite)) /* verde-noturno + azul-meia-noite */;
+  --ceu-base: color-mix(in srgb, var(--verde-noturno) 81%, var(--marfim)) /* verde-noturno + marfim */;
+  --chao: color-mix(in srgb, var(--marrom-cartao) 85%, var(--dourado-celestial)) /* marrom-cartao + dourado-celestial */;
+}
+
+.quiz.cen-artes-e-artesanato {
+  --ceu-topo: color-mix(in srgb, var(--verde-noturno) 96%, var(--dourado-celestial)) /* verde-noturno + dourado-celestial */;
+  --ceu-base: color-mix(in srgb, var(--verde-noturno) 78%, var(--dourado-celestial)) /* verde-noturno + dourado-celestial */;
+  --chao: var(--marrom-cartao);
+}
+
+.quiz.cen-parede-de-escalada {
+  --ceu-topo: color-mix(in srgb, var(--verde-noturno) 80%, var(--marrom-cartao)) /* verde-noturno + marrom-cartao */;
+  --ceu-base: color-mix(in srgb, var(--marrom-cartao) 83%, var(--dourado-celestial)) /* marrom-cartao + dourado-celestial */;
+  --chao: color-mix(in srgb, var(--verde-noturno) 65%, var(--marrom-cartao)) /* verde-noturno + marrom-cartao */;
+}
+
+.quiz.cen-colina-meio-sangue {
+  --ceu-topo: color-mix(in srgb, var(--verde-noturno) 65%, var(--marrom-cartao)) /* verde-noturno + marrom-cartao */;
+  --ceu-base: color-mix(in srgb, var(--verde-noturno) 76%, var(--dourado-celestial)) /* verde-noturno + dourado-celestial */;
+  --chao: var(--verde-noturno);
+}
+
+.quiz.cen-forja {
+  --ceu-topo: color-mix(in srgb, var(--marrom-cartao) 65%, var(--verde-noturno)) /* marrom-cartao + verde-noturno */;
+  --ceu-base: color-mix(in srgb, var(--marrom-cartao) 75%, var(--laranja-fogueira)) /* marrom-cartao + laranja-fogueira */;
+  --chao: var(--marrom-cartao);
+}
+
+.quiz.cen-arsenal {
+  --ceu-topo: color-mix(in srgb, var(--azul-meia-noite) 65%, var(--marrom-cartao)) /* azul-meia-noite + marrom-cartao */;
+  --ceu-base: color-mix(in srgb, var(--marrom-cartao) 80%, var(--laranja-fogueira)) /* marrom-cartao + laranja-fogueira */;
+  --chao: var(--marrom-cartao);
+}
+
+.quiz.cen-anfiteatro {
+  --ceu-topo: color-mix(in srgb, var(--azul-meia-noite) 80%, var(--marrom-cartao)) /* azul-meia-noite + marrom-cartao */;
+  --ceu-base: color-mix(in srgb, var(--azul-meia-noite) 80%, var(--dourado-celestial)) /* azul-meia-noite + dourado-celestial */;
+  --chao: var(--verde-noturno);
+}
+
+.quiz.cen-lago-de-canoagem {
+  --ceu-topo: var(--azul-meia-noite);
+  --ceu-base: color-mix(in srgb, var(--azul-meia-noite) 77%, var(--laranja-fogueira)) /* azul-meia-noite + laranja-fogueira */;
+  --chao: var(--azul-meia-noite);
+}
+
+.quiz.cen-praia {
+  --ceu-topo: color-mix(in srgb, var(--azul-meia-noite) 85%, var(--marrom-cartao)) /* azul-meia-noite + marrom-cartao */;
+  --ceu-base: color-mix(in srgb, var(--azul-meia-noite) 85%, var(--laranja-fogueira)) /* azul-meia-noite + laranja-fogueira */;
+  --chao: color-mix(in srgb, var(--azul-meia-noite) 70%, var(--marrom-cartao)) /* azul-meia-noite + marrom-cartao */;
+}
+
+.quiz.cen-casa-grande {
+  --ceu-topo: var(--azul-meia-noite);
+  --ceu-base: color-mix(in srgb, var(--azul-meia-noite) 88%, var(--marfim)) /* azul-meia-noite + marfim */;
+  --chao: color-mix(in srgb, var(--azul-meia-noite) 60%, var(--verde-noturno)) /* azul-meia-noite + verde-noturno */;
+}
+
+.quiz.cen-arena-de-combate {
+  --ceu-topo: var(--azul-meia-noite);
+  --ceu-base: color-mix(in srgb, var(--azul-meia-noite) 65%, var(--verde-noturno)) /* azul-meia-noite + verde-noturno */;
+  --chao: var(--azul-meia-noite);
+}
+
+.quiz.cen-pavilhao-de-refeicoes {
+  --ceu-topo: var(--azul-meia-noite);
+  --ceu-base: color-mix(in srgb, var(--azul-meia-noite) 85%, var(--verde-noturno)) /* azul-meia-noite + verde-noturno */;
+  --chao: color-mix(in srgb, var(--azul-meia-noite) 75%, var(--verde-noturno)) /* azul-meia-noite + verde-noturno */;
+}
+
+/* Movimento opcional: apenas o céu, sem deslocar controles. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  .quiz.quiz--animado { background-size: 100% 110%; }
+  .quiz.quiz--animado.cen-arco-e-flecha { animation: ceu-arco-e-flecha 6s ease-in-out infinite alternate; }
+  .quiz.quiz--animado.cen-estabulos-de-pegasos { animation: ceu-estabulos-de-pegasos 7s ease-in-out infinite alternate; }
+  .quiz.quiz--animado.cen-campo-de-morangos { animation: ceu-campo-de-morangos 8s ease-in-out infinite alternate; }
+  .quiz.quiz--animado.cen-quadra-de-volei { animation: ceu-quadra-de-volei 9s ease-in-out infinite alternate; }
+  .quiz.quiz--animado.cen-artes-e-artesanato { animation: ceu-artes-e-artesanato 10s ease-in-out infinite alternate; }
+  .quiz.quiz--animado.cen-parede-de-escalada { animation: ceu-parede-de-escalada 6s ease-in-out infinite alternate; }
+  .quiz.quiz--animado.cen-colina-meio-sangue { animation: ceu-colina-meio-sangue 7s ease-in-out infinite alternate; }
+  .quiz.quiz--animado.cen-forja { animation: ceu-forja 8s ease-in-out infinite alternate; }
+  .quiz.quiz--animado.cen-arsenal { animation: ceu-arsenal 9s ease-in-out infinite alternate; }
+  .quiz.quiz--animado.cen-anfiteatro { animation: ceu-anfiteatro 10s ease-in-out infinite alternate; }
+  .quiz.quiz--animado.cen-lago-de-canoagem { animation: ceu-lago-de-canoagem 6s ease-in-out infinite alternate; }
+  .quiz.quiz--animado.cen-praia { animation: ceu-praia 7s ease-in-out infinite alternate; }
+  .quiz.quiz--animado.cen-casa-grande { animation: ceu-casa-grande 8s ease-in-out infinite alternate; }
+  .quiz.quiz--animado.cen-arena-de-combate { animation: ceu-arena-de-combate 9s ease-in-out infinite alternate; }
+  .quiz.quiz--animado.cen-pavilhao-de-refeicoes { animation: ceu-pavilhao-de-refeicoes 10s ease-in-out infinite alternate; }
+}
+
+@keyframes ceu-arco-e-flecha { from { background-position: 50% 0%; } to { background-position: 50% 30%; } }
+@keyframes ceu-estabulos-de-pegasos { from { background-position: 50% 0%; } to { background-position: 50% 34%; } }
+@keyframes ceu-campo-de-morangos { from { background-position: 50% 0%; } to { background-position: 50% 38%; } }
+@keyframes ceu-quadra-de-volei { from { background-position: 50% 0%; } to { background-position: 50% 42%; } }
+@keyframes ceu-artes-e-artesanato { from { background-position: 50% 0%; } to { background-position: 50% 46%; } }
+@keyframes ceu-parede-de-escalada { from { background-position: 50% 0%; } to { background-position: 50% 50%; } }
+@keyframes ceu-colina-meio-sangue { from { background-position: 50% 0%; } to { background-position: 50% 54%; } }
+@keyframes ceu-forja { from { background-position: 50% 0%; } to { background-position: 50% 58%; } }
+@keyframes ceu-arsenal { from { background-position: 50% 0%; } to { background-position: 50% 62%; } }
+@keyframes ceu-anfiteatro { from { background-position: 50% 0%; } to { background-position: 50% 66%; } }
+@keyframes ceu-lago-de-canoagem { from { background-position: 50% 0%; } to { background-position: 50% 70%; } }
+@keyframes ceu-praia { from { background-position: 50% 0%; } to { background-position: 50% 74%; } }
+@keyframes ceu-casa-grande { from { background-position: 50% 0%; } to { background-position: 50% 78%; } }
+@keyframes ceu-arena-de-combate { from { background-position: 50% 0%; } to { background-position: 50% 82%; } }
+@keyframes ceu-pavilhao-de-refeicoes { from { background-position: 50% 0%; } to { background-position: 50% 86%; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .quiz.quiz--animado { animation: none !important; }
+}
+
+/* A crista central do arco está em y=40; provisório em aproximadamente y=65. */
+.quiz.cen-arco-e-flecha { --horizonte: .8666667; }
+.quiz:has([data-provisorio]) { --horizonte: .78; }
+/* O piso usa a mesma cor do SVG em todos os tamanhos. */
+.quiz .cenario-arte .chao { fill: var(--chao); }
+/* O brilho começa transparente 140px antes da crista e não é recortado.
+   Derivados: céu inferior a 8% e 40% de opacidade. */
+.quiz__base::before {
+  --altura-real: calc(100% - 140px - var(--recuo-arte));
+  --crista: calc(100% - var(--recuo-arte) - var(--altura-real) * var(--horizonte));
+  --plano: calc(100% - var(--recuo-arte) - var(--altura-real) * 82 / 300);
+  background-image: linear-gradient(to bottom,
+    transparent calc(var(--crista) - 140px),
+    color-mix(in srgb, var(--ceu-base) 8%, transparent) calc(var(--crista) - 55px),
+    color-mix(in srgb, var(--ceu-base) 40%, transparent) calc(var(--crista) - 25px),
+    var(--ceu-base) var(--crista),
+    var(--chao) var(--plano), var(--chao) 100%);
+}

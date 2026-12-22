@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="cenario-arte" viewBox="0 0 1440 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+  <defs>
+    <!-- Derivados: misturas dos tokens oficiais, indicados em cada regra. -->
+    <style>
+      .arco-colina { fill: color-mix(in srgb, var(--verde-noturno) 86%, var(--dourado-celestial)); }
+      .arco-campo { fill: color-mix(in srgb, var(--verde-noturno) 94%, var(--dourado-celestial)); }
+      .arco-pinheiro { fill: color-mix(in srgb, var(--verde-noturno) 80%, var(--azul-meia-noite)); }
+      .arco-madeira { fill: color-mix(in srgb, var(--marrom-cartao) 55%, var(--verde-noturno)); }
+      .arco-palha { fill: color-mix(in srgb, var(--dourado-celestial) 65%, var(--verde-noturno)); }
+      .arco-fibra { fill: none; stroke: color-mix(in srgb, var(--dourado-celestial) 45%, var(--marrom-cartao)); }
+      .arco-verde { fill: color-mix(in srgb, var(--verde-noturno) 70%, var(--marfim)); }
+      .arco-marfim { fill: color-mix(in srgb, var(--marfim) 65%, var(--dourado-celestial)); }
+      .arco-centro { fill: color-mix(in srgb, var(--laranja-fogueira) 80%, var(--marrom-cartao)); }
+      /* Grama: verde-noturno + 10% marfim. */
+      .arco-grama { fill: color-mix(in srgb, var(--verde-noturno) 90%, var(--marfim)); }
+    </style>
+    <g id="arco-pinho">
+      <path d="M-3 0H3V-23H-3Z M0-94 13-67 7-69 23-45 13-48 32-19H-32L-13-48-23-45-7-69-13-67Z"/>
+    </g>
+    <g id="arco-alvo">
+      <path class="arco-madeira" d="M-20 22-40 82H-32L-7 31 2 82H10L9 30 34 82H43L21 20Z"/>
+      <ellipse class="arco-madeira" cx="-3" cy="3" rx="40" ry="44"/>
+      <ellipse class="arco-palha" rx="38" ry="42"/>
+      <g class="arco-fibra" stroke-width=".8">
+        <ellipse rx="35" ry="39"/><ellipse rx="32" ry="36"/><ellipse rx="29" ry="33"/>
+        <path d="M-25-25l3 3m10-14 1 4m22-4-1 4m17 12-4 2m9 17-4 0m-5 21-3-3m-14 16-1-4m-19 2 2-4m-17-10 4-2m-8-18 4 0"/>
+      </g>
+      <ellipse class="arco-verde" rx="26" ry="29"/>
+      <ellipse class="arco-marfim" rx="17" ry="19"/>
+      <ellipse class="arco-centro" rx="8" ry="9"/>
+    </g>
+    <g id="arco-flecha">
+      <path d="M0 0 48-27" stroke="var(--verde-noturno)" stroke-width="2.5" stroke-linecap="round"/>
+      <path fill="var(--dourado-celestial)" d="M35-20 39-31 47-35 44-27 53-31 48-23 40-19Z"/>
+      <path class="arco-fibra" stroke-width=".7" d="M39-22 43-29M44-25 48-29"/>
+    </g>
+    <path id="arco-tufo" d="M0 0 Q-8-5-12-15 Q-3-10 0-4 Q-3-14-2-22 Q4-13 3-4 Q7-16 12-19 Q10-9 6-3 Q15-11 20-10 L9 0Z"/>
+  </defs>
+  <!-- Camadas contínuas: centro original em x=525; alas assimétricas. -->
+  <g transform="translate(525 0)">
+    <path class="arco-colina" d="M-525 85 Q-430 42-345 75 T-190 62 Q-120 45-78 63 Q-25 40 22 47 T110 40 Q150 40 190 56 T270 43 Q325 40 375 40 T468 56 Q560 85 635 53 T790 70 Q860 40 915 65 V300 H-525Z"/>
+    <path class="arco-campo" d="M-525 126 Q-420 80-330 117 T-170 101 Q-120 91-78 113 Q0 76 78 104 T211 114 Q290 76 357 100 T468 107 Q570 78 660 122 T810 104 T915 117 V300 H-525Z"/>
+    <g class="arco-pinheiro">
+      <use href="#arco-pinho" transform="translate(-460 151) scale(0.75)"/>
+      <use href="#arco-pinho" transform="translate(-425 150) scale(0.53)"/>
+      <use href="#arco-pinho" transform="translate(-390 157) scale(0.85)"/>
+      <use href="#arco-pinho" transform="translate(-350 151) scale(0.42)"/>
+      <use href="#arco-pinho" transform="translate(-180 145) scale(0.62)"/>
+      <use href="#arco-pinho" transform="translate(-150 147) scale(0.85)"/>
+      <use href="#arco-pinho" transform="translate(-112 148) scale(0.48)"/>
+      <use href="#arco-pinho" transform="translate(8 130) scale(0.85)"/>
+      <use href="#arco-pinho" transform="translate(36 131) scale(0.49)"/>
+      <use href="#arco-pinho" transform="translate(351 125) scale(0.73)"/>
+      <use href="#arco-pinho" transform="translate(378 130) scale(0.55)"/>
+      <use href="#arco-pinho" transform="translate(410 131) scale(0.8)"/>
+      <use href="#arco-pinho" transform="translate(530 144) scale(0.62)"/>
+      <use href="#arco-pinho" transform="translate(563 146) scale(0.87)"/>
+      <use href="#arco-pinho" transform="translate(600 150) scale(0.48)"/>
+      <use href="#arco-pinho" transform="translate(635 151) scale(0.69)"/>
+      <use href="#arco-pinho" transform="translate(804 158) scale(0.92)"/>
+      <use href="#arco-pinho" transform="translate(850 160) scale(0.55)"/>
+      <use href="#arco-pinho" transform="translate(880 161) scale(0.72)"/>
+    </g>
+    <path class="chao" d="M-525 170 Q-410 128-300 159 T-78 146 Q35 112 122 139 T263 142 Q350 115 468 135 Q570 160 670 145 T915 160 V300 H-525Z"/>
+    <path class="arco-campo" d="M-525 205 Q-400 160-280 193 T-78 190 Q30 147 112 172 T251 194 Q349 158 468 176 Q580 202 690 180 T915 195 V300 H-525Z"/>
+    <!-- Cerca baixa, distante, sem novos focos de luz. -->
+    <g class="arco-madeira">
+      <path d="M-440 167 L-255 151 V156 L-440 172Z M-440 177 L-255 161 V166 L-440 182Z"/>
+      <path d="M-440 159h5v30h-5z M-395 155h5v30h-5z M-350 151h5v30h-5z M-305 147h5v30h-5z M-260 143h5v30h-5z"/>
+    </g>
+    <use href="#arco-alvo" transform="translate(-235 145) scale(.27)"/>
+    <use href="#arco-alvo" transform="translate(705 152) scale(.31)"/>
+    <g transform="translate(294 107) scale(.43)"><use href="#arco-alvo"/><use href="#arco-flecha"/></g>
+    <g transform="translate(204 129) scale(.57)"><use href="#arco-alvo"/><use href="#arco-flecha"/></g>
+    <g transform="translate(91 146) scale(.84)"><use href="#arco-alvo"/><g class="anim-flecha"><use href="#arco-flecha"/></g></g>
+    <g class="arco-grama">
+      <use href="#arco-tufo" transform="translate(-480 215) scale(0.7)"/>
+      <use href="#arco-tufo" transform="translate(-330 209) scale(0.5)"/>
+      <use href="#arco-tufo" transform="translate(-140 211) scale(0.6)"/>
+      <use href="#arco-tufo" transform="translate(38 204) scale(0.65)"/>
+      <use href="#arco-tufo" transform="translate(320 195) scale(0.55)"/>
+      <use href="#arco-tufo" transform="translate(490 207) scale(0.55)"/>
+      <use href="#arco-tufo" transform="translate(630 212) scale(0.7)"/>
+      <use href="#arco-tufo" transform="translate(820 210) scale(0.6)"/>
+    </g>
+  </g>
+  <!-- Base plana: exatamente o token do fundo. -->
+  <path class="chao" d="M0 218 Q110 207 220 216 T440 215 Q535 218 568 199 Q580 182 603 182 L640 182 Q658 187 680 211 Q735 220 790 213 T915 216 Q1020 207 1130 217 T1350 215 L1440 218 V300 H0Z"/>
+</svg>

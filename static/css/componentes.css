@@ -165,3 +165,36 @@
 
   color: var(--dourado-celestial);
 }
+/* Lote 1A — divisor central e anel de meandro reutilizável. */
+.divisor-ornamental--central { width: 136px; }
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none; }
+.anel__disco { fill: var(--disco, transparent); }
+.anel__meandro { color: inherit; }
+.opcao {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 48px;
+  width: max(48px, var(--diametro));
+  justify-self: center;
+  min-height: 52px;
+  cursor: pointer;
+  --disco: transparent;
+}
+.opcao--1 { --diametro: var(--circulo-1, 52px); color: #9eaf99; }
+.opcao--2 { --diametro: var(--circulo-2, 44px); color: color-mix(in srgb, #9eaf99, var(--anel-neutro, #d0c8b4)); }
+.opcao--3 { --diametro: var(--circulo-3, 38px); color: var(--anel-neutro, #d0c8b4); }
+.opcao--4 { --diametro: var(--circulo-4, 44px); color: color-mix(in srgb, #91aebc, var(--anel-neutro, #d0c8b4)); }
+.opcao--5 { --diametro: var(--circulo-5, 52px); color: #91aebc; }
+.opcao__radio { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; margin: 0; cursor: pointer; z-index: 1; }
+.opcao__anel { display: block; width: var(--diametro); height: var(--diametro); max-width: none; pointer-events: none; border-radius: 50%; }
+.opcao__radio:checked + .opcao__anel { --disco: var(--dourado-celestial); color: var(--anel-gravado, #51452e); }
+.opcao__radio:focus-visible + .opcao__anel { outline: 2px solid var(--dourado-celestial); outline-offset: 3px; }
+@media (hover: hover) {
+  .opcao:hover .opcao__radio:not(:checked) + .opcao__anel { color: var(--marfim); }
+}
+@media (forced-colors: active) {
+  .opcao__anel { forced-color-adjust: none; color: CanvasText; }
+  .opcao__radio:checked + .opcao__anel { --disco: Highlight; color: HighlightText; }
+  .opcao__radio:focus-visible + .opcao__anel { outline-color: Highlight; }
+}
