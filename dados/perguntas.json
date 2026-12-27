@@ -6,19 +6,23 @@
             "7": 1,
             "10": 2,
             "14": 1
+        },
+        "caracteristicas": {
+            "sensibilidade": 1
         }
     },
     {
         "id": "Q017",
-        "afirmacao": "Quando alguém importante para mim passa por uma situação difícil, sinto necessidade de fazer algo para ajudar.",
+        "afirmacao": "Costumo assumir como meus os problemas das pessoas de quem gosto.",
         "pesos": {
             "3": 2,
-            "4": 2,
-            "5": 1,
-            "10": 1,
+            "4": 1,
+            "10": 2,
             "13": 1,
-            "2": 1,
-            "8": 1
+            "2": 1
+        },
+        "caracteristicas": {
+            "envolvimento_afetivo": 1
         }
     },
     {
@@ -28,6 +32,9 @@
             "13": -1,
             "16": -2,
             "2": -1
+        },
+        "caracteristicas": {
+            "ressentimento": -1
         }
     },
     {
@@ -37,6 +44,9 @@
             "3": -1,
             "10": -2,
             "2": -2
+        },
+        "caracteristicas": {
+            "afetividade": -1
         }
     },
     {
@@ -46,6 +56,9 @@
             "1": -1,
             "5": -1,
             "17": -2
+        },
+        "caracteristicas": {
+            "competitividade": -1
         }
     },
     {
@@ -58,6 +71,9 @@
             "9": 1,
             "16": 1,
             "17": 2
+        },
+        "caracteristicas": {
+            "determinacao": 1
         }
     },
     {
@@ -65,16 +81,22 @@
         "afirmacao": "Mesmo em competições sem grandes recompensas, vencer costuma ser importante para mim.",
         "pesos": {
             "17": 2
+        },
+        "caracteristicas": {
+            "competitividade": 1
         }
     },
     {
         "id": "Q048",
-        "afirmacao": "Não me incomoda quando outras pessoas subestimam minhas capacidades.",
+        "afirmacao": "Quando alguém duvida das minhas capacidades, sinto vontade de provar que essa pessoa está errada.",
         "pesos": {
-            "1": -2,
-            "5": -1,
-            "6": -1,
-            "17": -1
+            "1": 2,
+            "5": 1,
+            "6": 1,
+            "17": 1
+        },
+        "caracteristicas": {
+            "orgulho": 1
         }
     },
     {
@@ -84,6 +106,9 @@
             "1": 2,
             "5": 1,
             "6": 1
+        },
+        "caracteristicas": {
+            "controle": 1
         }
     },
     {
@@ -95,6 +120,9 @@
             "12": 1,
             "13": 1,
             "8": 2
+        },
+        "caracteristicas": {
+            "autonomia": 1
         }
     },
     {
@@ -104,6 +132,9 @@
             "1": -2,
             "5": -1,
             "6": -1
+        },
+        "caracteristicas": {
+            "lideranca": -1
         }
     },
     {
@@ -112,16 +143,22 @@
         "pesos": {
             "6": 2,
             "20": 1
+        },
+        "caracteristicas": {
+            "curiosidade": 1
         }
     },
     {
         "id": "Q098",
-        "afirmacao": "Quando a solução mais óbvia não funciona, costumo buscar alternativas que outras pessoas ainda não consideraram.",
+        "afirmacao": "Ao lidar com um problema, costumo pensar em maneiras pouco convencionais de resolvê-lo.",
         "pesos": {
             "6": 1,
             "9": 1,
             "11": 2,
             "20": 1
+        },
+        "caracteristicas": {
+            "engenhosidade": 1
         }
     },
     {
@@ -130,6 +167,9 @@
         "pesos": {
             "6": 2,
             "9": 1
+        },
+        "caracteristicas": {
+            "planejamento": 1
         }
     },
     {
@@ -138,6 +178,9 @@
         "pesos": {
             "7": 1,
             "20": 1
+        },
+        "caracteristicas": {
+            "intuicao": 1
         }
     },
     {
@@ -147,6 +190,9 @@
             "6": 2,
             "16": 1,
             "20": 1
+        },
+        "caracteristicas": {
+            "ponderacao": 1
         }
     },
     {
@@ -154,6 +200,9 @@
         "afirmacao": "Sinto satisfação ao resolver por conta própria um problema que exige habilidades práticas.",
         "pesos": {
             "9": 2
+        },
+        "caracteristicas": {
+            "autonomia_pratica": 1
         }
     },
     {
@@ -164,6 +213,9 @@
             "11": 1,
             "14": 1,
             "18": 2
+        },
+        "caracteristicas": {
+            "acolhimento": 1
         }
     },
     {
@@ -171,6 +223,9 @@
         "afirmacao": "Quando duas pessoas discordam, costumo buscar pontos em comum entre suas opiniões.",
         "pesos": {
             "14": 2
+        },
+        "caracteristicas": {
+            "conciliacao": 1
         }
     },
     {
@@ -179,6 +234,9 @@
         "pesos": {
             "4": 1,
             "18": 2
+        },
+        "caracteristicas": {
+            "generosidade": 1
         }
     },
     {
@@ -187,6 +245,9 @@
         "pesos": {
             "10": 2,
             "11": 2
+        },
+        "caracteristicas": {
+            "persuasao": 1
         }
     },
     {
@@ -197,6 +258,9 @@
             "7": 1,
             "18": 2,
             "8": 1
+        },
+        "caracteristicas": {
+            "prestatividade": 1
         }
     },
     {
@@ -206,6 +270,9 @@
             "9": -1,
             "12": -1,
             "13": -1
+        },
+        "caracteristicas": {
+            "sarcasmo": -1
         }
     },
     {
@@ -215,6 +282,9 @@
             "5": 1,
             "12": 1,
             "19": 1
+        },
+        "caracteristicas": {
+            "intensidade": 1
         }
     },
     {
@@ -225,6 +295,9 @@
             "5": 2,
             "17": 1,
             "8": 1
+        },
+        "caracteristicas": {
+            "coragem": 1
         }
     },
     {
@@ -236,6 +309,9 @@
             "14": -1,
             "18": -1,
             "19": -1
+        },
+        "caracteristicas": {
+            "abertura": -1
         }
     },
     {
@@ -246,6 +322,9 @@
             "3": 1,
             "5": 1,
             "6": -1
+        },
+        "caracteristicas": {
+            "impulsividade": 1
         }
     },
     {
@@ -254,6 +333,9 @@
         "pesos": {
             "7": 1,
             "15": 2
+        },
+        "caracteristicas": {
+            "reflexao_onirica": 1
         }
     },
     {
@@ -261,6 +343,9 @@
         "afirmacao": "Não me considero uma pessoa sortuda.",
         "pesos": {
             "19": -2
+        },
+        "caracteristicas": {
+            "sorte": -1
         }
     },
     {
@@ -269,6 +354,9 @@
         "pesos": {
             "4": -2,
             "8": -2
+        },
+        "caracteristicas": {
+            "biofilia": -1
         }
     },
     {
@@ -278,6 +366,9 @@
             "7": 2,
             "12": 1,
             "14": 2
+        },
+        "caracteristicas": {
+            "expressividade": 1
         }
     },
     {
@@ -287,6 +378,9 @@
             "7": 1,
             "12": 1,
             "15": 1
+        },
+        "caracteristicas": {
+            "imersao": 1
         }
     },
     {
@@ -297,6 +391,9 @@
             "11": -1,
             "14": -1,
             "18": -1
+        },
+        "caracteristicas": {
+            "sociabilidade": -1
         }
     },
     {
@@ -305,6 +402,9 @@
         "pesos": {
             "13": 1,
             "15": 1
+        },
+        "caracteristicas": {
+            "solitude": 1
         }
     },
     {
@@ -313,6 +413,9 @@
         "pesos": {
             "3": 1,
             "16": 2
+        },
+        "caracteristicas": {
+            "justica": 1
         }
     },
     {
@@ -324,6 +427,9 @@
             "13": 1,
             "2": 2,
             "8": 1
+        },
+        "caracteristicas": {
+            "lealdade": 1
         }
     },
     {
@@ -331,6 +437,9 @@
         "afirmacao": "Quando não tenho nada para fazer, prefiro me ocupar com alguma atividade em vez de me perder nos meus pensamentos.",
         "pesos": {
             "15": -2
+        },
+        "caracteristicas": {
+            "devaneio": -1
         }
     },
     {
@@ -338,6 +447,9 @@
         "afirmacao": "Costumo me interessar mais por aquilo que já compreendo do que por aquilo que ainda não consigo explicar.",
         "pesos": {
             "20": -2
+        },
+        "caracteristicas": {
+            "interesse_pelo_desconhecido": -1
         }
     },
     {
@@ -346,6 +458,9 @@
         "pesos": {
             "6": 1,
             "20": 2
+        },
+        "caracteristicas": {
+            "prospeccao": 1
         }
     },
     {
@@ -353,6 +468,9 @@
         "afirmacao": "Algumas experiências se tornam mais interessantes para mim quando não consigo prever o resultado.",
         "pesos": {
             "19": 2
+        },
+        "caracteristicas": {
+            "apreco_pelo_imprevisivel": 1
         }
     },
     {
@@ -361,6 +479,9 @@
         "pesos": {
             "11": 2,
             "19": 2
+        },
+        "caracteristicas": {
+            "espontaneidade": 1
         }
     },
     {
@@ -368,6 +489,9 @@
         "afirmacao": "Sinto-me mais à vontade em ambientes onde posso me expressar sem precisar seguir tantas regras sociais.",
         "pesos": {
             "12": 2
+        },
+        "caracteristicas": {
+            "liberdade_expressiva": 1
         }
     },
     {
@@ -375,15 +499,21 @@
         "afirmacao": "Quando alguém age de maneira injusta, considero importante que as consequências sejam proporcionais ao que fez.",
         "pesos": {
             "16": 2
+        },
+        "caracteristicas": {
+            "proporcionalidade": 1
         }
     },
     {
         "id": "Q356",
-        "afirmacao": "Sinto satisfação ao acompanhar o desenvolvimento de algo ou alguém de que venho cuidando.",
+        "afirmacao": "Gosto de cuidar de algo que depende da minha atenção para se desenvolver.",
         "pesos": {
             "4": 2,
             "18": 1,
             "2": 1
+        },
+        "caracteristicas": {
+            "cuidado": 1
         }
     },
     {
@@ -392,6 +522,9 @@
         "pesos": {
             "15": 1,
             "7": 1
+        },
+        "caracteristicas": {
+            "imaginacao": 1
         }
     },
     {
@@ -400,6 +533,9 @@
         "pesos": {
             "6": 2,
             "9": 2
+        },
+        "caracteristicas": {
+            "inventividade": 1
         }
     }
 ]
