@@ -270,6 +270,10 @@ def preview_chale(slug):
     contexto = _montar_preview_deus(slug)
     return render_template("resultado.html", **contexto)
 
+@app.route("/preview-nao-reclamado")
+def preview_nao_reclamado():
+    return render_template("nao_reclamado.html")
+
 # ======================== FIM DO PREVIEW ==========================
 
 
