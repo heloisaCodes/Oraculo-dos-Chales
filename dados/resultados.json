@@ -2,106 +2,1099 @@
     "1": {
         "nome": "Zeus",
         "pode_ser_progenitor": true,
-        "descricao": "Divindade associada a céu e trovão."
+        "descricao": "Senhor dos céus e rei dos deuses, Zeus é conhecido por sua autoridade, seu orgulho e sua ambição. Seus descendentes tendem a compartilhar esse espírito de liderança, a determinação para alcançar seus objetivos e o desejo de ter suas capacidades reconhecidas.",
+        "frase_revelacao": "O céu reconhece você.",
+        "texto_mencao": "O senhor dos céus também encontra espaço em sua história. Sua afinidade com Zeus aproxima você de uma herança marcada pela autoridade, pelo orgulho e pela liderança.",
+        "caracteristicas_radar": {
+            "lideranca": {
+                "nome": "Liderança",
+                "perguntas": [
+                    "Q087"
+                ]
+            },
+            "controle": {
+                "nome": "Controle",
+                "perguntas": [
+                    "Q079"
+                ]
+            },
+            "orgulho": {
+                "nome": "Orgulho",
+                "perguntas": [
+                    "Q048"
+                ]
+            },
+            "determinacao": {
+                "nome": "Determinação",
+                "perguntas": [
+                    "Q030"
+                ]
+            },
+            "competitividade": {
+                "nome": "Competitividade",
+                "perguntas": [
+                    "Q028"
+                ]
+            },
+            "impulsividade": {
+                "nome": "Impulsividade",
+                "perguntas": [
+                    "Q172"
+                ]
+            }
+        },
+        "prioridade_narrativa": [
+            "lideranca",
+            "orgulho",
+            "controle",
+            "determinacao",
+            "impulsividade",
+            "competitividade"
+        ],
+        "combinacoes_narrativas": [
+            {
+                "condicoes": {
+                    "lideranca": "alta",
+                    "controle": "baixa"
+                },
+                "texto": "Em atividades coletivas, você parece ter pouca preferência por deixar a liderança a cargo de outra pessoa, ao mesmo tempo que aceita maneiras diferentes de conduzir situações. Se assumir a liderança, essa abertura pode favorecer a divisão de responsabilidades."
+            }
+        ]
     },
     "2": {
         "nome": "Hera",
         "pode_ser_progenitor": false,
-        "descricao": "Divindade associada a casamento e família."
+        "descricao": "Divindade associada a casamento e família.",
+        "texto_mencao": "Embora não possua filhos semideuses, Hera voltou seu olhar para você. A rainha dos deuses reconhece em sua jornada uma afinidade com os valores que protege: a lealdade, o compromisso e a união."
     },
     "3": {
         "nome": "Poseidon",
         "pode_ser_progenitor": true,
-        "descricao": "Divindade associada a mar e terremotos."
+        "descricao": "Deus dos mares e dos terremotos, Poseidon possui uma natureza tão intensa quanto as águas que governa. Seus descendentes tendem a valorizar a liberdade e a lealdade, demonstrando coragem diante dos desafios e dedicação àqueles que amam.",
+        "frase_revelacao": "O mar reconhece você.",
+        "texto_mencao": "O mar também parece chamar por você. Sua afinidade com Poseidon revela uma aproximação com a herança da liberdade, da intensidade e dos vínculos profundos.",
+        "caracteristicas_radar": {
+            "envolvimento_afetivo": {
+                "nome": "Envolvimento afetivo",
+                "perguntas": [
+                    "Q017"
+                ]
+            },
+            "afetividade": {
+                "nome": "Afetividade",
+                "perguntas": [
+                    "Q023"
+                ]
+            },
+            "autonomia": {
+                "nome": "Autonomia",
+                "perguntas": [
+                    "Q086"
+                ]
+            },
+            "coragem": {
+                "nome": "Coragem",
+                "perguntas": [
+                    "Q148"
+                ]
+            },
+            "impulsividade": {
+                "nome": "Impulsividade",
+                "perguntas": [
+                    "Q172"
+                ]
+            },
+            "lealdade": {
+                "nome": "Lealdade",
+                "perguntas": [
+                    "Q273"
+                ]
+            }
+        },
+        "prioridade_narrativa": [
+            "lealdade",
+            "autonomia",
+            "impulsividade",
+            "envolvimento_afetivo",
+            "coragem",
+            "afetividade"
+        ],
+        "combinacoes_narrativas": [
+            {
+                "condicoes": {
+                    "autonomia": "alta",
+                    "lealdade": "alta"
+                },
+                "texto": "A liberdade de fazer suas próprias escolhas convive com a importância que você atribui aos seus vínculos. Preserve sua independência sem deixar de lado os compromissos que considera significativos."
+            }
+        ]
     },
     "4": {
         "nome": "Deméter",
         "pode_ser_progenitor": true,
-        "descricao": "Divindade associada a agricultura e colheitas."
+        "descricao": "Deusa da agricultura e das colheitas, Deméter representa o cuidado e a força necessária para preservar a vida. Seus descendentes tendem a expressar essa herança por meio da generosidade, da conexão com a natureza e da dedicação àquilo que desejam ver crescer.",
+        "frase_revelacao": "Suas raízes estão aqui.",
+        "texto_mencao": "Há também uma conexão entre sua história e os domínios de Deméter, onde o cuidado, a dedicação e a força de cultivar encontram seu significado.",
+        "caracteristicas_radar": {
+            "envolvimento_afetivo": {
+                "nome": "Envolvimento afetivo",
+                "perguntas": [
+                    "Q017"
+                ]
+            },
+            "generosidade": {
+                "nome": "Generosidade",
+                "perguntas": [
+                    "Q131"
+                ]
+            },
+            "prestatividade": {
+                "nome": "Prestatividade",
+                "perguntas": [
+                    "Q140"
+                ]
+            },
+            "biofilia": {
+                "nome": "Biofilia",
+                "perguntas": [
+                    "Q187"
+                ]
+            },
+            "cuidado": {
+                "nome": "Cuidado",
+                "perguntas": [
+                    "Q356"
+                ]
+            }
+        },
+        "prioridade_narrativa": [
+            "cuidado",
+            "biofilia",
+            "envolvimento_afetivo",
+            "generosidade",
+            "prestatividade"
+        ],
+        "combinacoes_narrativas": [
+            {
+                "condicoes": {
+                    "cuidado": "alta",
+                    "generosidade": "alta"
+                },
+                "texto": "Suas respostas destacam tanto o cuidado contínuo quanto a disposição para compartilhar. Reserve também recursos e tempo para suas próprias necessidades."
+            }
+        ]
     },
     "5": {
         "nome": "Ares",
         "pode_ser_progenitor": true,
-        "descricao": "Divindade associada a guerra."
+        "descricao": "Deus da guerra, Ares personifica a intensidade dos confrontos e o impulso de enfrentar adversidades. Seus descendentes tendem a compartilhar sua coragem, competitividade e determinação, encontrando nos desafios uma oportunidade de testar seus limites e demonstrar suas capacidades.",
+        "frase_revelacao": "Entre os guerreiros, você encontrou seu lugar.",
+        "texto_mencao": "O espírito guerreiro de Ares também encontra lugar em sua jornada. A coragem, a intensidade e a disposição para enfrentar desafios fazem parte dessa herança.",
+        "caracteristicas_radar": {
+            "competitividade": {
+                "nome": "Competitividade",
+                "perguntas": [
+                    "Q028"
+                ]
+            },
+            "determinacao": {
+                "nome": "Determinação",
+                "perguntas": [
+                    "Q030"
+                ]
+            },
+            "orgulho": {
+                "nome": "Orgulho",
+                "perguntas": [
+                    "Q048"
+                ]
+            },
+            "intensidade": {
+                "nome": "Intensidade",
+                "perguntas": [
+                    "Q143"
+                ]
+            },
+            "coragem": {
+                "nome": "Coragem",
+                "perguntas": [
+                    "Q148"
+                ]
+            },
+            "impulsividade": {
+                "nome": "Impulsividade",
+                "perguntas": [
+                    "Q172"
+                ]
+            }
+        },
+        "prioridade_narrativa": [
+            "coragem",
+            "impulsividade",
+            "intensidade",
+            "orgulho",
+            "competitividade",
+            "determinacao"
+        ],
+        "combinacoes_narrativas": [
+            {
+                "condicoes": {
+                    "coragem": "alta",
+                    "impulsividade": "baixa"
+                },
+                "texto": "Agir apesar do medo parece possível para você quando considera necessário. Ao mesmo tempo, pensar nas consequências somente depois de agir parece ser menos habitual. Essas respostas apontam para tendências distintas que podem coexistir diante de um desafio."
+            }
+        ]
     },
     "6": {
         "nome": "Atena",
         "pode_ser_progenitor": true,
-        "descricao": "Divindade associada a sabedoria e estratégia."
+        "descricao": "Deusa da sabedoria e da estratégia, Atena valoriza o conhecimento, a engenhosidade e as decisões bem fundamentadas. Seus descendentes tendem a compartilhar sua curiosidade e capacidade de planejamento, buscando compreender os problemas antes de encontrar maneiras criativas de resolvê-los.",
+        "frase_revelacao": "A sabedoria guiou você até aqui.",
+        "texto_mencao": "Os caminhos da sabedoria também cruzam sua jornada. Sua afinidade com Atena aproxima você de uma herança marcada pela estratégia, pela curiosidade e pela engenhosidade.",
+        "caracteristicas_radar": {
+            "controle": {
+                "nome": "Controle",
+                "perguntas": [
+                    "Q079"
+                ]
+            },
+            "curiosidade": {
+                "nome": "Curiosidade",
+                "perguntas": [
+                    "Q094"
+                ]
+            },
+            "engenhosidade": {
+                "nome": "Engenhosidade",
+                "perguntas": [
+                    "Q098"
+                ]
+            },
+            "planejamento": {
+                "nome": "Planejamento",
+                "perguntas": [
+                    "Q099"
+                ]
+            },
+            "ponderacao": {
+                "nome": "Ponderacao",
+                "perguntas": [
+                    "Q107"
+                ]
+            },
+            "inventividade": {
+                "nome": "Inventividade",
+                "perguntas": [
+                    "Q358"
+                ]
+            }
+        },
+        "prioridade_narrativa": [
+            "planejamento",
+            "engenhosidade",
+            "curiosidade",
+            "controle",
+            "ponderacao",
+            "inventividade"
+        ],
+        "combinacoes_narrativas": [
+            {
+                "condicoes": {
+                    "curiosidade": "alta",
+                    "planejamento": "alta"
+                },
+                "texto": "A curiosidade e a atenção às etapas de um projeto aparecem juntas em suas respostas. Deixe espaço no planejamento para descobertas inesperadas."
+            }
+        ]
     },
     "7": {
         "nome": "Apolo",
         "pode_ser_progenitor": true,
-        "descricao": "Divindade associada a música, poesia e profecia."
+        "descricao": "Deus da música, da poesia, da medicina e da profecia, Apolo reúne diferentes formas de expressão e percepção. Seus descendentes tendem a manifestar essa versatilidade por meio da criatividade, da sensibilidade, da comunicação e da disposição para ajudar outras pessoas.",
+        "frase_revelacao": "A luz de Apolo acompanha você.",
+        "texto_mencao": "A luz de Apolo também ilumina parte de sua história. Sua afinidade com o deus aproxima você de uma herança de expressão, sensibilidade e inspiração.",
+        "caracteristicas_radar": {
+            "sensibilidade": {
+                "nome": "Sensibilidade",
+                "perguntas": [
+                    "Q005"
+                ]
+            },
+            "intuicao": {
+                "nome": "Intuição",
+                "perguntas": [
+                    "Q103"
+                ]
+            },
+            "prestatividade": {
+                "nome": "Prestatividade",
+                "perguntas": [
+                    "Q140"
+                ]
+            },
+            "expressividade": {
+                "nome": "Expressividade",
+                "perguntas": [
+                    "Q210"
+                ]
+            },
+            "sociabilidade": {
+                "nome": "Sociabilidade",
+                "perguntas": [
+                    "Q254"
+                ]
+            },
+            "imaginacao": {
+                "nome": "Imaginação",
+                "perguntas": [
+                    "Q357"
+                ]
+            }
+        },
+        "prioridade_narrativa": [
+            "expressividade",
+            "sensibilidade",
+            "intuicao",
+            "prestatividade",
+            "imaginacao",
+            "sociabilidade"
+        ],
+        "combinacoes_narrativas": [
+            {
+                "condicoes": {
+                    "sensibilidade": "alta",
+                    "expressividade": "alta"
+                },
+                "texto": "Perceber mudanças emocionais e expressar sentimentos pela criação são tendências presentes em suas respostas. Use a expressão criativa sem presumir o que os outros sentem."
+            }
+        ]
     },
     "8": {
         "nome": "Ártemis",
         "pode_ser_progenitor": false,
-        "descricao": "Divindade associada a caça e natureza selvagem."
+        "descricao": "Divindade associada a caça e natureza selvagem.",
+        "texto_mencao": "Embora não possua filhos, Ártemis também encontra afinidade com aqueles que se identificam com seus ideais de independência, coragem e conexão com a natureza.",
+        "texto_mencao_feminino": "Já pensou em se juntar à Caçada?"
     },
     "9": {
         "nome": "Hefesto",
         "pode_ser_progenitor": true,
-        "descricao": "Divindade associada a forja e artesanato."
+        "descricao": "Deus do fogo e da forja, Hefesto transforma conhecimento e criatividade em grandes realizações. Seus descendentes tendem a compartilhar sua inventividade, persistência e engenhosidade, encontrando satisfação em resolver problemas por conta própria e transformar suas ideias em algo concreto.",
+        "frase_revelacao": "Sua história começa na forja.",
+        "texto_mencao": "As chamas da forja também encontram lugar em sua história. Sua afinidade com Hefesto aproxima você do espírito inventivo daqueles que transformam ideias em realidade.",
+        "caracteristicas_radar": {
+            "determinacao": {
+                "nome": "Determinação",
+                "perguntas": [
+                    "Q030"
+                ]
+            },
+            "engenhosidade": {
+                "nome": "Engenhosidade",
+                "perguntas": [
+                    "Q098"
+                ]
+            },
+            "planejamento": {
+                "nome": "Planejamento",
+                "perguntas": [
+                    "Q099"
+                ]
+            },
+            "autonomia_pratica": {
+                "nome": "Autonomia prática",
+                "perguntas": [
+                    "Q110"
+                ]
+            },
+            "sarcasmo": {
+                "nome": "Sarcasmo",
+                "perguntas": [
+                    "Q142"
+                ]
+            },
+            "inventividade": {
+                "nome": "Inventividade",
+                "perguntas": [
+                    "Q358"
+                ]
+            }
+        },
+        "prioridade_narrativa": [
+            "inventividade",
+            "autonomia_pratica",
+            "engenhosidade",
+            "determinacao",
+            "sarcasmo",
+            "planejamento"
+        ],
+        "combinacoes_narrativas": [
+            {
+                "condicoes": {
+                    "inventividade": "alta",
+                    "autonomia_pratica": "alta"
+                },
+                "texto": "Criar algo concreto e resolver problemas práticos por conta própria parecem trazer satisfação a você. Aceitar colaboração também pode ampliar suas possibilidades de criação."
+            }
+        ]
     },
     "10": {
         "nome": "Afrodite",
         "pode_ser_progenitor": true,
-        "descricao": "Divindade associada a amor e beleza."
+        "descricao": "Deusa do amor, da beleza e do desejo, Afrodite conhece a influência que os sentimentos exercem sobre as pessoas. Seus descendentes tendem a compartilhar essa sensibilidade emocional, valorizando os vínculos afetivos e demonstrando habilidade para compreender desejos e influenciar relações.",
+        "frase_revelacao": "O amor está na sua origem.",
+        "texto_mencao": "Os domínios de Afrodite também se entrelaçam com sua jornada. Essa afinidade aproxima você de uma herança marcada pela força dos sentimentos e pela influência dos afetos.",
+        "caracteristicas_radar": {
+            "sensibilidade": {
+                "nome": "Sensibilidade",
+                "perguntas": [
+                    "Q005"
+                ]
+            },
+            "envolvimento_afetivo": {
+                "nome": "Envolvimento afetivo",
+                "perguntas": [
+                    "Q017"
+                ]
+            },
+            "afetividade": {
+                "nome": "Afetividade",
+                "perguntas": [
+                    "Q023"
+                ]
+            },
+            "persuasao": {
+                "nome": "Persuasao",
+                "perguntas": [
+                    "Q139"
+                ]
+            },
+            "lealdade": {
+                "nome": "Lealdade",
+                "perguntas": [
+                    "Q273"
+                ]
+            }
+        },
+        "prioridade_narrativa": [
+            "afetividade",
+            "persuasao",
+            "sensibilidade",
+            "envolvimento_afetivo",
+            "lealdade"
+        ],
+        "combinacoes_narrativas": [
+            {
+                "condicoes": {
+                    "sensibilidade": "alta",
+                    "envolvimento_afetivo": "alta"
+                },
+                "texto": "Suas respostas sugerem atenção às emoções alheias e envolvimento com os problemas de pessoas queridas. Procure distinguir o que percebe daquilo que realmente cabe a você resolver."
+            }
+        ]
     },
     "11": {
         "nome": "Hermes",
         "pode_ser_progenitor": true,
-        "descricao": "Divindade associada a viagens e mensageiros."
+        "descricao": "Mensageiro dos deuses e protetor dos viajantes, Hermes é conhecido por sua astúcia e versatilidade. Seus descendentes tendem a compartilhar sua desenvoltura, espontaneidade e espírito independente, encontrando oportunidades inesperadas e maneiras pouco convencionais de superar obstáculos.",
+        "frase_revelacao": "Seus caminhos trouxeram você até aqui.",
+        "texto_mencao": "Nem todos os caminhos de sua jornada estavam traçados. Sua afinidade com Hermes aproxima você de uma herança de astúcia, liberdade e oportunidades inesperadas.",
+        "caracteristicas_radar": {
+            "autonomia": {
+                "nome": "Autonomia",
+                "perguntas": [
+                    "Q086"
+                ]
+            },
+            "engenhosidade": {
+                "nome": "Engenhosidade",
+                "perguntas": [
+                    "Q098"
+                ]
+            },
+            "persuasao": {
+                "nome": "Persuasao",
+                "perguntas": [
+                    "Q139"
+                ]
+            },
+            "abertura": {
+                "nome": "Abertura",
+                "perguntas": [
+                    "Q156"
+                ]
+            },
+            "sociabilidade": {
+                "nome": "Sociabilidade",
+                "perguntas": [
+                    "Q254"
+                ]
+            },
+            "espontaneidade": {
+                "nome": "Espontaneidade",
+                "perguntas": [
+                    "Q353"
+                ]
+            }
+        },
+        "prioridade_narrativa": [
+            "engenhosidade",
+            "espontaneidade",
+            "persuasao",
+            "autonomia",
+            "abertura",
+            "sociabilidade"
+        ],
+        "combinacoes_narrativas": [
+            {
+                "condicoes": {
+                    "engenhosidade": "alta",
+                    "espontaneidade": "alta"
+                },
+                "texto": "Soluções pouco convencionais e oportunidades inesperadas parecem despertar seu interesse. Considere também as consequências antes de seguir um novo caminho."
+            }
+        ]
     },
     "12": {
         "nome": "Dionísio",
         "pode_ser_progenitor": true,
-        "descricao": "Divindade associada a vinho e teatro."
+        "descricao": "Deus do vinho, do teatro e do êxtase, Dionísio está associado à liberdade de expressão e à ruptura das convenções. Seus descendentes tendem a compartilhar sua espontaneidade, intensidade e humor sarcástico, valorizando experiências que lhes permitam expressar sua individualidade.",
+        "frase_revelacao": "Há um lugar para você entre as videiras.",
+        "texto_mencao": "Entre as videiras de Dionísio, também há algo que se conecta à sua história: uma herança marcada pela intensidade, pela expressão e pela liberdade de ser.",
+        "caracteristicas_radar": {
+            "autonomia": {
+                "nome": "Autonomia",
+                "perguntas": [
+                    "Q086"
+                ]
+            },
+            "sarcasmo": {
+                "nome": "Sarcasmo",
+                "perguntas": [
+                    "Q142"
+                ]
+            },
+            "intensidade": {
+                "nome": "Intensidade",
+                "perguntas": [
+                    "Q143"
+                ]
+            },
+            "abertura": {
+                "nome": "Abertura",
+                "perguntas": [
+                    "Q156"
+                ]
+            },
+            "expressividade": {
+                "nome": "Expressividade",
+                "perguntas": [
+                    "Q210"
+                ]
+            },
+            "liberdade_expressiva": {
+                "nome": "Liberdade expressiva",
+                "perguntas": [
+                    "Q354"
+                ]
+            }
+        },
+        "prioridade_narrativa": [
+            "liberdade_expressiva",
+            "intensidade",
+            "sarcasmo",
+            "expressividade",
+            "autonomia",
+            "abertura"
+        ],
+        "combinacoes_narrativas": [
+            {
+                "condicoes": {
+                    "expressividade": "alta",
+                    "liberdade_expressiva": "alta"
+                },
+                "texto": "A criação artística e a liberdade diante das convenções sociais aparecem juntas em suas respostas. Busque espaços de expressão que também respeitem os limites alheios."
+            }
+        ]
     },
     "13": {
         "nome": "Hades",
         "pode_ser_progenitor": true,
-        "descricao": "Divindade associada a mundo inferior."
+        "descricao": "Senhor do Mundo Inferior, Hades governa seu próprio reino, distante do Olimpo. A herança de seus descendentes está associada à independência, à valorização da própria companhia e à profundidade dos vínculos afetivos, que podem preservar mesmo diante de grandes dificuldades.",
+        "frase_revelacao": "Até as sombras reconhecem você.",
+        "texto_mencao": "Até os domínios do Mundo Inferior encontram eco em sua jornada. Sua afinidade com Hades aproxima você de uma herança de individualidade e vínculos profundos.",
+        "caracteristicas_radar": {
+            "envolvimento_afetivo": {
+                "nome": "Envolvimento afetivo",
+                "perguntas": [
+                    "Q017"
+                ]
+            },
+            "ressentimento": {
+                "nome": "Ressentimento",
+                "perguntas": [
+                    "Q018"
+                ]
+            },
+            "autonomia": {
+                "nome": "Autonomia",
+                "perguntas": [
+                    "Q086"
+                ]
+            },
+            "sarcasmo": {
+                "nome": "Sarcasmo",
+                "perguntas": [
+                    "Q142"
+                ]
+            },
+            "solitude": {
+                "nome": "Solitude",
+                "perguntas": [
+                    "Q260"
+                ]
+            },
+            "lealdade": {
+                "nome": "Lealdade",
+                "perguntas": [
+                    "Q273"
+                ]
+            }
+        },
+        "prioridade_narrativa": [
+            "solitude",
+            "ressentimento",
+            "lealdade",
+            "autonomia",
+            "envolvimento_afetivo",
+            "sarcasmo"
+        ],
+        "combinacoes_narrativas": [
+            {
+                "condicoes": {
+                    "solitude": "alta",
+                    "lealdade": "alta"
+                },
+                "texto": "Apreciar a própria companhia parece coexistir com a disposição de preservar vínculos importantes. Reserve espaço tanto para seus momentos individuais quanto para essas relações."
+            }
+        ]
     },
     "14": {
         "nome": "Íris",
         "pode_ser_progenitor": true,
-        "descricao": "Divindade associada a arco-íris e mensagens."
+        "descricao": "Deusa do arco-íris e mensageira divina, Íris estabelece conexões entre diferentes mundos. Seus descendentes tendem a manifestar essa herança por meio da comunicação, da sensibilidade e da expressão criativa, valorizando o acolhimento e a aproximação entre diferentes pessoas e perspectivas.",
+        "frase_revelacao": "Uma nova cor surge em sua história.",
+        "texto_mencao": "Há outras cores compondo sua história. Sua afinidade com Íris aproxima você de uma herança marcada pela expressão, pela comunicação e pela conexão entre diferentes perspectivas.",
+        "caracteristicas_radar": {
+            "sensibilidade": {
+                "nome": "Sensibilidade",
+                "perguntas": [
+                    "Q005"
+                ]
+            },
+            "acolhimento": {
+                "nome": "Acolhimento",
+                "perguntas": [
+                    "Q117"
+                ]
+            },
+            "conciliacao": {
+                "nome": "Conciliação",
+                "perguntas": [
+                    "Q120"
+                ]
+            },
+            "abertura": {
+                "nome": "Abertura",
+                "perguntas": [
+                    "Q156"
+                ]
+            },
+            "expressividade": {
+                "nome": "Expressividade",
+                "perguntas": [
+                    "Q210"
+                ]
+            },
+            "sociabilidade": {
+                "nome": "Sociabilidade",
+                "perguntas": [
+                    "Q254"
+                ]
+            }
+        },
+        "prioridade_narrativa": [
+            "conciliacao",
+            "expressividade",
+            "sensibilidade",
+            "acolhimento",
+            "sociabilidade",
+            "abertura"
+        ],
+        "combinacoes_narrativas": [
+            {
+                "condicoes": {
+                    "sensibilidade": "alta",
+                    "conciliacao": "alta"
+                },
+                "texto": "A atenção às emoções e a busca de pontos em comum aparecem em suas respostas. Ao aproximar perspectivas, lembre-se de que nem toda divergência precisa ser eliminada."
+            }
+        ]
     },
     "15": {
         "nome": "Hipnos",
         "pode_ser_progenitor": true,
-        "descricao": "Divindade associada a sono."
+        "descricao": "Deus do sono, Hipnos está associado ao repouso e ao universo dos sonhos. Seus descendentes tendem a possuir uma imaginação fértil, apreciando momentos em sua própria companhia e encontrando no mundo interior um espaço para reflexão, descoberta e criatividade.",
+        "frase_revelacao": "Além dos sonhos, você encontrou seu lugar.",
+        "texto_mencao": "Além dos limites da realidade desperta, os domínios de Hipnos também encontram espaço em sua jornada, aproximando você de uma herança de imaginação, sonhos e reflexão.",
+        "caracteristicas_radar": {
+            "reflexao_onirica": {
+                "nome": "Reflexão onírica",
+                "perguntas": [
+                    "Q181"
+                ]
+            },
+            "imersao": {
+                "nome": "Imersao",
+                "perguntas": [
+                    "Q222"
+                ]
+            },
+            "solitude": {
+                "nome": "Solitude",
+                "perguntas": [
+                    "Q260"
+                ]
+            },
+            "devaneio": {
+                "nome": "Devaneio",
+                "perguntas": [
+                    "Q349"
+                ]
+            },
+            "imaginacao": {
+                "nome": "Imaginação",
+                "perguntas": [
+                    "Q357"
+                ]
+            }
+        },
+        "prioridade_narrativa": [
+            "reflexao_onirica",
+            "devaneio",
+            "imaginacao",
+            "imersao",
+            "solitude"
+        ],
+        "combinacoes_narrativas": [
+            {
+                "condicoes": {
+                    "imaginacao": "alta",
+                    "devaneio": "alta"
+                },
+                "texto": "Imaginar situações vívidas e deixar os pensamentos vagarem parecem fazer parte de sua experiência. Você pode aproveitar esses momentos para registrar ideias que deseja explorar."
+            }
+        ]
     },
     "16": {
         "nome": "Nêmesis",
         "pode_ser_progenitor": true,
-        "descricao": "Divindade associada a retribuição e equilíbrio."
+        "descricao": "Deusa da retribuição, Nêmesis está associada à correção dos excessos e dos desequilíbrios. Seus descendentes tendem a compartilhar seu senso de justiça e sua determinação, valorizando a responsabilidade pelas próprias ações e a proporcionalidade de suas consequências.",
+        "frase_revelacao": "A balança encontrou seu equilíbrio.",
+        "texto_mencao": "A balança de Nêmesis também encontra lugar em sua história. Sua afinidade com a deusa aproxima você dos ideais de equilíbrio, responsabilidade e retribuição.",
+        "caracteristicas_radar": {
+            "ressentimento": {
+                "nome": "Ressentimento",
+                "perguntas": [
+                    "Q018"
+                ]
+            },
+            "determinacao": {
+                "nome": "Determinação",
+                "perguntas": [
+                    "Q030"
+                ]
+            },
+            "ponderacao": {
+                "nome": "Ponderacao",
+                "perguntas": [
+                    "Q107"
+                ]
+            },
+            "justica": {
+                "nome": "Justiça",
+                "perguntas": [
+                    "Q263"
+                ]
+            },
+            "proporcionalidade": {
+                "nome": "Proporcionalidade",
+                "perguntas": [
+                    "Q355"
+                ]
+            }
+        },
+        "prioridade_narrativa": [
+            "proporcionalidade",
+            "ressentimento",
+            "justica",
+            "ponderacao",
+            "determinacao"
+        ],
+        "combinacoes_narrativas": [
+            {
+                "condicoes": {
+                    "justica": "alta",
+                    "proporcionalidade": "alta"
+                },
+                "texto": "Injustiças e a proporcionalidade de suas consequências parecem importar a você. Considere o contexto de cada situação antes de formar um julgamento."
+            }
+        ]
     },
     "17": {
         "nome": "Nike",
         "pode_ser_progenitor": true,
-        "descricao": "Divindade associada a vitória."
+        "descricao": "Deusa da vitória, Nike personifica o triunfo e a conquista. Seus descendentes tendem a compartilhar seu espírito competitivo, encontrando motivação na superação de obstáculos, na possibilidade de demonstrar suas capacidades e na satisfação de alcançar os resultados que tanto desejam.",
+        "frase_revelacao": "A vitória anuncia sua chegada.",
+        "texto_mencao": "Os caminhos da vitória também cruzam sua jornada. Sua afinidade com Nike aproxima você de uma herança marcada pela competição, pela determinação e pelo desejo de conquista.",
+        "caracteristicas_radar": {
+            "competitividade": {
+                "nome": "Competitividade",
+                "perguntas": [
+                    "Q028",
+                    "Q041"
+                ]
+            },
+            "determinacao": {
+                "nome": "Determinação",
+                "perguntas": [
+                    "Q030"
+                ]
+            },
+            "orgulho": {
+                "nome": "Orgulho",
+                "perguntas": [
+                    "Q048"
+                ]
+            },
+            "coragem": {
+                "nome": "Coragem",
+                "perguntas": [
+                    "Q148"
+                ]
+            }
+        },
+        "prioridade_narrativa": [
+            "competitividade",
+            "determinacao",
+            "orgulho",
+            "coragem"
+        ],
+        "combinacoes_narrativas": [
+            {
+                "condicoes": {
+                    "competitividade": "alta",
+                    "determinacao": "alta"
+                },
+                "texto": "A possibilidade de superar alguém e a importância de vencer, mesmo sem grandes recompensas, aparecem junto à disposição de persistir diante de obstáculos. Reconheça também o progresso que não depende de comparação com outras pessoas."
+            }
+        ],
+        "interpretacoes_radar": {
+            "competitividade": {
+                "interpretacao_alta": "Vencer, mesmo sem grandes recompensas, e a possibilidade de superar alguém parecem ter importância para você.",
+                "interpretacao_baixa": "Vencer em competições sem grandes recompensas e superar outras pessoas parecem ter pouca importância para você."
+            }
+        }
     },
     "18": {
         "nome": "Hebe",
         "pode_ser_progenitor": true,
-        "descricao": "Divindade associada a juventude."
+        "descricao": "Deusa da juventude e antiga copeira dos deuses, Hebe representa a vitalidade e a renovação. Seus descendentes tendem a manifestar essa herança por meio da generosidade, da receptividade e do entusiasmo por novas experiências, valorizando a convivência e o acolhimento.",
+        "frase_revelacao": "Um novo começo espera por você.",
+        "texto_mencao": "O espírito da juventude também encontra espaço em sua história. Sua afinidade com Hebe aproxima você de uma herança de acolhimento, renovação e novas possibilidades.",
+        "caracteristicas_radar": {
+            "acolhimento": {
+                "nome": "Acolhimento",
+                "perguntas": [
+                    "Q117"
+                ]
+            },
+            "generosidade": {
+                "nome": "Generosidade",
+                "perguntas": [
+                    "Q131"
+                ]
+            },
+            "prestatividade": {
+                "nome": "Prestatividade",
+                "perguntas": [
+                    "Q140"
+                ]
+            },
+            "abertura": {
+                "nome": "Abertura",
+                "perguntas": [
+                    "Q156"
+                ]
+            },
+            "sociabilidade": {
+                "nome": "Sociabilidade",
+                "perguntas": [
+                    "Q254"
+                ]
+            },
+            "cuidado": {
+                "nome": "Cuidado",
+                "perguntas": [
+                    "Q356"
+                ]
+            }
+        },
+        "prioridade_narrativa": [
+            "acolhimento",
+            "abertura",
+            "generosidade",
+            "prestatividade",
+            "sociabilidade",
+            "cuidado"
+        ],
+        "combinacoes_narrativas": [
+            {
+                "condicoes": {
+                    "acolhimento": "alta",
+                    "prestatividade": "alta"
+                },
+                "texto": "Acolher pessoas novas e oferecer ajuda espontaneamente parecem importantes para você. Respeite também a autonomia de quem recebe esse cuidado."
+            }
+        ]
     },
     "19": {
         "nome": "Tique",
         "pode_ser_progenitor": true,
-        "descricao": "Divindade associada a sorte e fortuna."
+        "descricao": "Deusa da fortuna e do acaso, Tique representa as possibilidades que escapam ao nosso controle. Seus descendentes tendem a compartilhar uma afinidade com o imprevisível, valorizando a espontaneidade e encontrando entusiasmo nas oportunidades que surgem fora de seus planos.",
+        "frase_revelacao": "Foi o acaso que trouxe você até aqui.",
+        "texto_mencao": "Talvez o acaso tenha reservado mais de um caminho para sua jornada. Sua afinidade com Tique aproxima você dos mistérios da fortuna e das possibilidades do imprevisível.",
+        "caracteristicas_radar": {
+            "intensidade": {
+                "nome": "Intensidade",
+                "perguntas": [
+                    "Q143"
+                ]
+            },
+            "abertura": {
+                "nome": "Abertura",
+                "perguntas": [
+                    "Q156"
+                ]
+            },
+            "sorte": {
+                "nome": "Sorte",
+                "perguntas": [
+                    "Q184"
+                ]
+            },
+            "apreco_pelo_imprevisivel": {
+                "nome": "Apreço pelo imprevisível",
+                "perguntas": [
+                    "Q352"
+                ]
+            },
+            "espontaneidade": {
+                "nome": "Espontaneidade",
+                "perguntas": [
+                    "Q353"
+                ]
+            }
+        },
+        "prioridade_narrativa": [
+            "apreco_pelo_imprevisivel",
+            "sorte",
+            "espontaneidade",
+            "abertura",
+            "intensidade"
+        ],
+        "combinacoes_narrativas": [
+            {
+                "condicoes": {
+                    "apreco_pelo_imprevisivel": "alta",
+                    "espontaneidade": "alta"
+                },
+                "texto": "O imprevisível e as oportunidades fora dos planos parecem despertar seu interesse. Preserve essa abertura sem deixar de considerar riscos importantes."
+            }
+        ]
     },
     "20": {
         "nome": "Hécate",
         "pode_ser_progenitor": true,
-        "descricao": "Divindade associada a magia e encruzilhadas."
+        "descricao": "Deusa da magia e das encruzilhadas, Hécate está associada aos mistérios e aos diferentes caminhos possíveis. Seus descendentes tendem a manifestar essa herança por meio da curiosidade pelo desconhecido, da intuição e da capacidade de explorar as possibilidades de cada escolha.",
+        "frase_revelacao": "Entre tantos caminhos, este é o seu.",
+        "texto_mencao": "Entre as muitas encruzilhadas de sua jornada, os domínios de Hécate também encontram espaço, aproximando você de uma herança de mistérios, descobertas e possibilidades.",
+        "caracteristicas_radar": {
+            "curiosidade": {
+                "nome": "Curiosidade",
+                "perguntas": [
+                    "Q094"
+                ]
+            },
+            "engenhosidade": {
+                "nome": "Engenhosidade",
+                "perguntas": [
+                    "Q098"
+                ]
+            },
+            "intuicao": {
+                "nome": "Intuição",
+                "perguntas": [
+                    "Q103"
+                ]
+            },
+            "ponderacao": {
+                "nome": "Ponderacao",
+                "perguntas": [
+                    "Q107"
+                ]
+            },
+            "interesse_pelo_desconhecido": {
+                "nome": "Interesse pelo desconhecido",
+                "perguntas": [
+                    "Q350"
+                ]
+            },
+            "prospeccao": {
+                "nome": "Prospecção",
+                "perguntas": [
+                    "Q351"
+                ]
+            }
+        },
+        "prioridade_narrativa": [
+            "interesse_pelo_desconhecido",
+            "prospeccao",
+            "intuicao",
+            "curiosidade",
+            "engenhosidade",
+            "ponderacao"
+        ],
+        "combinacoes_narrativas": [
+            {
+                "condicoes": {
+                    "curiosidade": "alta",
+                    "prospeccao": "alta"
+                },
+                "texto": "Pesquisar assuntos interessantes e imaginar os efeitos de diferentes escolhas aparecem em suas respostas. Combine a exploração de possibilidades com informações concretas."
+            }
+        ]
     },
     "nao_reclamado": {
-        "nome": "Semideus Não Reclamado",
+        "nome": "Não Reclamado",
         "pode_ser_progenitor": false,
-        "descricao": "Sua herança divina permanece desconhecida. O chalé de Hermes pode acolher você temporariamente."
+        "descricao": "Nem todos os semideuses descobrem sua ascendência assim que chegam ao Acampamento Meio-Sangue. Algumas histórias precisam de mais tempo para revelar sua origem. Por enquanto, sua herança permanece um mistério, mas isso não torna sua jornada menos extraordinária.",
+        "frase_revelacao": "Sua história ainda guarda um segredo.",
+        "interpretacoes": {
+            "empate": "Suas respostas revelaram afinidades próximas entre diferentes heranças divinas. Por enquanto, o Oráculo não conseguiu distinguir um único caminho para sua ascendência.",
+            "neutro": "Suas respostas não revelaram diferenças suficientes entre as heranças divinas. Por enquanto, o Oráculo não dispõe de indícios para identificar sua ascendência.",
+            "indefinido": "Sua ascendência permanece envolta em mistério. Os caminhos apresentados não conduziram a uma revelação definitiva."
+        }
     }
 }

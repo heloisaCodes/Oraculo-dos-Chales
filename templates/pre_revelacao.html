@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O chamado</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  min-height: 100vh; min-height: 100svh; overflow-x: hidden;
+  background: radial-gradient(ellipse at 50% 30%, #172238, #070a14 70%);
+  color: #f6efdc; font-family: "Cormorant Garamond", Georgia, serif; text-align: center;
+}
+main {
+  position: relative; z-index: 1; min-height: 100vh; min-height: 100svh;
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+  --e: min(78vw, 45svh, 460px); padding: calc(var(--e) * .74) 16px 16px; gap: 2svh;
+}
+.seta {
+  font: inherit; cursor: pointer; color: #e8bd62; background: rgba(7,10,20,.7);
+  border: 1px solid #e8bd62;
+}
+.seta:hover { background: #e8bd62; color: #070a14; }
+.seta:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+
+/* Céu */
+#ceu i {
+  position: fixed; border-radius: 50%; background: #fff; opacity: 0;
+}
+.chamado #ceu i { animation: piscar 3s ease-in-out infinite; }
+@keyframes piscar { 50% { opacity: .9; } }
+
+/* Árvores */
+.arvores {
+  position: fixed; bottom: 0; left: 0; width: 100%; height: 34svh;
+  opacity: 0; transform: translateY(30%); transition: opacity 3s, transform 3s ease-out;
+}
+.chamado .arvores { opacity: 1; transform: none; }
+
+/* Estrela */
+.estrela {
+  position: absolute; top: 0; left: 50%; width: var(--e); opacity: 0;
+  transform: translate(-50%, -36%) scale(.95); transition: opacity 2s, transform 2s, filter 2s;
+}
+.chamado .estrela { opacity: .4; }
+.reclamado .estrela { opacity: 1; transform: translate(-50%, -36%) scale(1.05); filter: drop-shadow(0 0 22px #e8bd62); }
+.aneis { fill: none; stroke: #e8bd62; transform-origin: 0 0; animation: girar 40s linear infinite; }
+.brilho { fill: #c99b45; transition: fill 2s; }
+.reclamado .brilho { fill: #fff0c4; }
+.raios { stroke: #e8bd62; opacity: 0; transition: opacity 2s; }
+.reclamado .raios { opacity: 1; }
+@keyframes girar { to { transform: rotate(360deg); } }
+
+/* Frases: as duas ocupam o mesmo lugar */
+.frases { display: grid; width: 100%; }
+.frases > * { grid-area: 1 / 1; opacity: 0; transform: translateY(-30px); transition: opacity 1.2s, transform 1.2s; }
+.aproxima { font-size: clamp(1.5rem, 6vw, 2.8rem); font-style: italic; align-self: center; }
+h1 { font-size: clamp(1.9rem, min(9vw, 10svh), 5rem); color: #e8bd62; font-weight: 600; line-height: 1.05; }
+.chamado .aproxima { opacity: 1; transform: none; transition-delay: 1s; }
+.reclamado .aproxima { opacity: 0; transform: translateY(30px); transition-delay: 0s; }
+.reclamado h1 { opacity: 1; transform: none; transition-delay: .8s; }
+
+.destino { opacity: 0; visibility: hidden; transition: opacity 1.2s, visibility 0s; display: flex; flex-direction: column; align-items: center; gap: 1.5svh; }
+.destino p { font-size: clamp(1.2rem, 5vw, 1.9rem); font-style: italic; }
+.final .destino { opacity: 1; visibility: visible; }
+.seta { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; }
+.seta svg { width: 26px; animation: pular 1.6s ease-in-out infinite; }
+@keyframes pular { 50% { transform: translateY(6px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before { animation: none !important; transition-duration: .01s !important; }
+  .chamado #ceu i { opacity: .7; }
+}
+</style>
+</head>
+<body>
+<div id="ceu" aria-hidden="true"></div>
+<svg class="arvores" aria-hidden="true"></svg>
+
+<main>
+  <svg class="estrela" viewBox="-110 -110 220 220" aria-hidden="true">
+    <g class="aneis"><circle r="72" stroke-dasharray="2 8" stroke-width="2"/><circle r="84"/></g>
+    <path class="raios" d="M-108 0H-86M86 0H108M0-108V-86M0 86V108"/>
+    <path class="brilho" d="M0-64Q9-9 58 0Q9 9 0 64Q-9 9-58 0Q-9-9 0-64Z"/>
+  </svg>
+
+  <div class="frases" aria-live="polite">
+    <p class="aproxima">O chamado foi ouvido…</p>
+    <h1>Você foi<br>reclamado!</h1>
+  </div>
+
+  <div class="destino">
+    <p>Seu destino te aguarda</p>
+    <a class="seta" href="{{ url_for('revelacao') }}" aria-label="Ir para a próxima página">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v16M5 13l7 7 7-7"/></svg>
+    </a>
+  </div>
+</main>
+
+<script>
+// Árvores: duas camadas, alturas misturadas
+const mata = document.querySelector(".arvores");
+function plantar() {
+  const L = mata.clientWidth, A = mata.clientHeight;
+  const forma = "M0-100 16-70H8L26-40H13L34-10H4V0H-4V-10H-34L-13-40H-26L-8-70H-16Z";
+  let html = "";
+  [["#03050b", 30, .95], ["#010207", 42, .7]].forEach(([cor, passo, max]) => {
+    for (let x = 0; x < L + passo; x += passo * (.7 + Math.random() * .6)) {
+      const h = A * max * (.35 + Math.random() * .65) / 100;
+      html += `<path d="${forma}" fill="${cor}" transform="translate(${x} ${A}) scale(${h * .8} ${h})"/>`;
+    }
+  });
+  mata.innerHTML = html;
+}
+plantar();
+let largura = innerWidth;
+addEventListener("resize", () => { if (innerWidth !== largura) { largura = innerWidth; plantar(); } });
+
+const ceu = document.getElementById("ceu");
+for (let n = 0; n < 90; n++) {
+  const e = document.createElement("i");
+  const t = Math.random() * 2.5 + 1;
+  e.style.cssText = `left:${Math.random()*100}%;top:${Math.random()*85}%;width:${t}px;height:${t}px;animation-delay:${Math.random()*3}s`;
+  ceu.appendChild(e);
+}
+
+// Começa sozinho quando a página abre
+setTimeout(() => document.body.classList.add("chamado"), 100);
+setTimeout(() => document.body.classList.add("reclamado"), 4500);
+setTimeout(() => document.body.classList.add("final"), 6500);
+</script>
+</body>
+</html>

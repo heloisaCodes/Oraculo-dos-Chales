@@ -142,8 +142,8 @@
 }
 
 .resultado.tema-iris, [data-chale="iris"] {
-  --tema-fundo: #383348;
-  --tema-superficie: #403b50;
+  --tema-fundo: #232030;
+  --tema-superficie: #2b2838;
   --tema-texto: #f0ece2;
   --tema-texto-suave: #948f95;
   --tema-destaque: #6c5f65;
@@ -231,3 +231,25 @@
   --tema-texto-botao: #f5f3ee;
   --tema-brilho: rgba(53, 51, 64, 0.45);
 }
+
+
+/* ===== Cor das molduras gregas de cada deus ===== */
+[data-chale="zeus"] { --tema-moldura: #d9ad63; }
+[data-chale="poseidon"] { --tema-moldura: #729d9b; }
+[data-chale="demeter"] { --tema-moldura: #a3a678; }
+[data-chale="ares"] { --tema-moldura: #a65a50; }
+[data-chale="atena"] { --tema-moldura: #b8c0c8; }
+[data-chale="apolo"] { --tema-moldura: #c6a257; }
+[data-chale="hefesto"] { --tema-moldura: #d9783a; }
+[data-chale="afrodite"] { --tema-moldura: #e08aa8; }
+[data-chale="hermes"] { --tema-moldura: #c9b58a; }
+[data-chale="dionisio"] { --tema-moldura: #8e5a6b; }
+[data-chale="hades"] { --tema-moldura: #a9a7ad; }
+[data-chale="iris"] { --tema-moldura: #b99bdc; }
+[data-chale="hipnos"] { --tema-moldura: #8c97d1; }
+[data-chale="nemesis"] { --tema-moldura: #a3adb5; }
+[data-chale="nemeses"] { --tema-moldura: #a3adb5; }
+[data-chale="nike"] { --tema-moldura: #e3c277; }
+[data-chale="hebe"] { --tema-moldura: #e5968c; }
+[data-chale="tique"] { --tema-moldura: #8fae8c; }
+[data-chale="hecate"] { --tema-moldura: #9a8cb5; }

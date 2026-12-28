@@ -8,6 +8,8 @@ from flask import Flask, render_template, session, redirect, url_for, abort, req
 from math import ceil
 from questionario import selecionar_ids_etapa, pegar_afirmacoes, valida_respostas
 from classificacao import calcular_ganhador
+from perfil import montar_perfil, RESULTADOS
+from classificacao import escolher_pergunta, resolver_desempate
 
 
 load_dotenv()
@@ -27,11 +29,22 @@ def index():
     return render_template('index.html') #devolve a página html
 
 
+GENEROS = ["feminino", "masculino", "nao_binario", "outro", "nao_informado"]
+
+
 @app.route('/inicio', methods=["POST"]) 
 def iniciar_quiz():
 
+    # sem o gênero escolhido, mostra primeiro a tela que pergunta
+    genero = request.form.get('genero')
+    if genero not in GENEROS:
+        return render_template('genero.html')
+
     # começa limpando os dados da tentativa anterior
     session.clear() 
+
+    # usado só para personalizar os textos, não entra na classificação
+    session['genero'] = genero
 
     #armazena em uma lista cada id da pergunta
     ids_perguntas = [pergunta["id"] for pergunta in perguntas] 
@@ -132,7 +145,7 @@ def quiz():
             if empatados:
                 return redirect(url_for('desempate'))
 
-            return redirect(url_for('revelacao'))
+            return redirect(url_for('pre_revelacao'))
 
 
     return render_template(
@@ -151,7 +164,28 @@ from dados import carregar_chales_indexados
 _, CHALES_POR_ID, CHALES_POR_SLUG = carregar_chales_indexados()
 
 
-def montar_contexto_resultado(respostas, vencedor_desempate=None):
+# Hera e Ártemis não têm chalé no chales.json
+SLUGS_SEM_CHALE = {"2": "hera", "8": "artemis"}
+
+
+def montar_afinidade(mencao_id):
+    dados = RESULTADOS[mencao_id]
+    item = CHALES_POR_ID.get(mencao_id)
+    slug = item["slug"] if item else SLUGS_SEM_CHALE.get(mencao_id)
+    texto = dados.get("texto_mencao")
+    if not slug or not texto:
+        return None
+    # Ártemis aparece para todos; só o convite à Caçada depende do gênero
+    convite = mencao_neutra = False
+    if mencao_id == "8":
+        genero = session.get("genero")
+        convite = genero == "feminino"
+        mencao_neutra = genero not in ("feminino", "masculino")
+    return {"nome": dados["nome"], "slug": slug, "texto": texto,
+            "convite": convite, "mencao_neutra": mencao_neutra}
+
+
+def montar_contexto_resultado(respostas, vencedor_desempate=None, chale_forcado=None):
     top_5, mencao, empatados = calcular_ganhador(respostas)
 
     if vencedor_desempate:
@@ -166,6 +200,15 @@ def montar_contexto_resultado(respostas, vencedor_desempate=None):
     chale_principal = CHALES_POR_ID.get(vencedor_id)
     if not chale_principal:
         chale_principal = next(iter(CHALES_POR_SLUG.values()))
+
+    if chale_forcado:
+        chale_principal = chale_forcado
+    chale_id_final = chale_principal["id"]
+    dados_deus = RESULTADOS[chale_id_final]
+
+    afinidade_especial = None
+    if mencao and str(int(mencao[0])) != chale_id_final:
+        afinidade_especial = montar_afinidade(str(int(mencao[0])))
 
     maior_pct = max((pct for _, _, pct in top_5), default=1) or 1
 
@@ -185,8 +228,11 @@ def montar_contexto_resultado(respostas, vencedor_desempate=None):
         "chale": chale_principal,
         "porcentagem_principal": top_5[0][2] if top_5 else 0,
         "top_afinidades": top_afinidades,
-        "mencao": mencao,
+        "afinidade_especial": afinidade_especial,
+        "descricao_deus": dados_deus.get("descricao"),
+        "frase_revelacao": dados_deus.get("frase_revelacao"),
         "empatados": empatados,
+        **montar_perfil(chale_id_final, respostas),
     }
 
 
@@ -195,22 +241,49 @@ def revelacao():
     respostas = session.get("respostas")
     if not respostas:
         return redirect(url_for("index"))
-
     empatados = session.get("empatados") or []
     if empatados:
         return redirect(url_for("desempate"))
+
+    if session.get("nao_reclamado"):
+        return render_template("nao_reclamado.html")
 
     vencedor_desempate = session.get("vencedor_desempate")
     contexto = montar_contexto_resultado(respostas, vencedor_desempate=vencedor_desempate)
     return render_template("resultado.html", **contexto)
 
 
-@app.route("/desempate")
+@app.route("/reclamado")
+def pre_revelacao():
+    if not session.get("respostas"):
+        return redirect(url_for("index"))
+    return render_template("pre_revelacao.html")
+
+
+@app.route("/desempate", methods=["GET", "POST"])
 def desempate():
     empatados = session.get("empatados") or []
     if not empatados:
         return redirect(url_for("revelacao"))
-    return "<h1>Desempate pendente</h1><p>O ecrã de desempate ainda será montado.</p>", 200
+
+    pergunta = escolher_pergunta(empatados)
+    if not pergunta:
+        session["empatados"] = []
+        return redirect(url_for("pre_revelacao"))
+
+    if request.method == "POST":
+        escolha = request.form.get("escolha")
+        if escolha != "0" and escolha not in pergunta["alternativas"]:
+            abort(400)
+        session["empatados"] = []
+        vencedor = resolver_desempate(empatados, escolha)
+        if not vencedor:
+            session["nao_reclamado"] = True
+            return redirect(url_for("revelacao"))
+        session["vencedor_desempate"] = vencedor
+        return redirect(url_for("pre_revelacao"))
+
+    return render_template("desempate.html", **pergunta)
 
 
 # ==================================================================
@@ -228,9 +301,7 @@ def _respostas_simuladas_para_slug(slug):
 def _montar_preview_deus(slug):
     chale_principal = CHALES_POR_SLUG[slug]
     respostas_sim = _respostas_simuladas_para_slug(slug)
-    contexto = montar_contexto_resultado(respostas_sim)
-    contexto["chale"] = chale_principal
-    return contexto
+    return montar_contexto_resultado(respostas_sim, chale_forcado=chale_principal)
 
 
 @app.route("/preview-deuses")
@@ -259,7 +330,13 @@ def preview_deuses():
         f"<title>Preview temporário</title><style>{estilo}</style></head><body>"
         "<h1>Preview dos Chalés</h1>"
         '<p class="aviso">Página temporária de teste, não faz parte do quiz</p>'
-        f"<nav>{cartoes}</nav></body></html>"
+        f"<nav>{cartoes}</nav>"
+        "<h1 style='margin-top:32px'>Outras telas</h1><nav>"
+        '<a href="/preview-chamado">O chamado</a>'
+        '<a href="/preview-desempate">Desempate</a>'
+        '<a href="/preview-mencao/hera">Menção: Hera</a>'
+        '<a href="/preview-mencao/artemis">Menção: Ártemis</a>'
+        "</nav></body></html>"
     )
 
 
@@ -273,6 +350,35 @@ def preview_chale(slug):
 @app.route("/preview-nao-reclamado")
 def preview_nao_reclamado():
     return render_template("nao_reclamado.html")
+
+def _sessao_de_teste():
+    session.clear()
+    session["respostas"] = _respostas_simuladas_para_slug("teste")
+
+
+@app.route("/preview-desempate")
+def preview_desempate():
+    _sessao_de_teste()
+    session["empatados"] = ["5", "7", "9"]
+    return redirect(url_for("desempate"))
+
+
+@app.route("/preview-chamado")
+def preview_chamado():
+    _sessao_de_teste()
+    return redirect(url_for("pre_revelacao"))
+
+
+@app.route("/preview-mencao/<nome>")
+def preview_mencao(nome):
+    ids = {"hera": "2", "artemis": "8"}
+    if nome not in ids:
+        abort(404)
+    session["genero"] = "feminino"
+    contexto = _montar_preview_deus("zeus")
+    contexto["afinidade_especial"] = montar_afinidade(ids[nome])
+    return render_template("resultado.html", **contexto)
+
 
 # ======================== FIM DO PREVIEW ==========================
 

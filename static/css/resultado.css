@@ -445,3 +445,571 @@ body.pagina-resultado {
   right: 9px;
   border-bottom-right-radius: 19px;
 }
+
+/* ===== Ajustes para telas pequenas e baixas ===== */
+
+/* o emblema nunca passa do espaço dele nem cobre o nome */
+.carta__emblema-wrap {
+  grid-template: 100% / 100%;
+}
+
+.carta__emblema {
+  min-width: 0;
+  min-height: 0;
+}
+
+@media (max-width: 360px) {
+  .resultado {
+    --canto-size: 96px;
+    --emblema-size: 150px;
+  }
+}
+
+@media (max-height: 500px) {
+  .resultado {
+    --emblema-size: 120px;
+  }
+
+  .tela-revelacao {
+    min-height: 0;
+    padding-top: 24px;
+  }
+}
+
+/* ===== Telas grandes (computador): moldura ocupa a tela toda ===== */
+
+.resultado.tema-zeus {
+  --fundo-deco: url("../img/chales_raster/zeus-fundo.svg");
+}
+
+.resultado.tema-poseidon {
+  --fundo-deco: url("../img/chales_raster/poseidon-fundo.svg");
+}
+
+.resultado.tema-demeter {
+  --fundo-deco: url("../img/chales_raster/demeter-fundo.svg");
+}
+
+.resultado.tema-ares {
+  --fundo-deco: url("../img/chales_raster/ares-fundo.svg");
+}
+
+.resultado.tema-atena {
+  --fundo-deco: url("../img/chales_raster/atena-fundo.svg");
+}
+
+.resultado.tema-apolo {
+  --fundo-deco: url("../img/chales_raster/apolo-fundo.svg");
+}
+
+.resultado.tema-hefesto {
+  --fundo-deco: url("../img/chales_raster/hefesto-fundo.svg");
+}
+
+.resultado.tema-afrodite {
+  --fundo-deco: url("../img/chales_raster/afrodite-fundo.svg");
+}
+
+.resultado.tema-hermes {
+  --fundo-deco: url("../img/chales_raster/hermes-fundo.svg");
+}
+
+.resultado.tema-dionisio {
+  --fundo-deco: url("../img/chales_raster/dionisio-fundo.svg");
+}
+
+.resultado.tema-hades {
+  --fundo-deco: url("../img/chales_raster/hades-fundo.svg");
+}
+
+.resultado.tema-iris {
+  --fundo-deco: url("../img/chales_raster/iris-fundo.svg");
+}
+
+.resultado.tema-hipnos {
+  --fundo-deco: url("../img/chales_raster/hipnos-fundo.svg");
+}
+
+.resultado.tema-nike {
+  --fundo-deco: url("../img/chales_raster/nike-fundo.svg");
+}
+
+.resultado.tema-hebe {
+  --fundo-deco: url("../img/chales_raster/hebe-fundo.svg");
+}
+
+.resultado.tema-tique {
+  --fundo-deco: url("../img/chales_raster/tique-fundo.svg");
+}
+
+.resultado.tema-hecate {
+  --fundo-deco: url("../img/chales_raster/hecate-fundo.svg");
+}
+
+.resultado.tema-nemesis,
+.resultado.tema-nemeses {
+  --fundo-deco: url("../img/chales_raster/nemeses-fundo.svg");
+}
+
+
+@media (min-width: 768px) and (min-height: 600px) {
+  .resultado {
+    max-width: none;
+    padding: 28px;
+    --canto-size: clamp(215px, 20vw, 340px);
+  }
+
+  /* fundo da página: cor do deus, sem borda de outra cor em volta */
+  .resultado::before {
+    background: var(--tema-fundo);
+  }
+
+  /* primeira tela: moldura de ponta a ponta, conteúdo no centro */
+  .tela-revelacao {
+    width: 100%;
+    min-height: calc(100dvh - 56px);
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .tela-revelacao__conteudo {
+    max-width: 520px;
+  }
+
+  /* cantos presos no extremo esquerdo e direito da moldura */
+  .canto-ornamento {
+    max-width: 40%;
+  }
+
+  .canto-ornamento img {
+    max-height: 420px;
+  }
+}
+
+/* ===== Perfil: hexágono de características e dimensões ===== */
+
+/* primeira parte da segunda tela: o gráfico começa a aparecer no fim da tela */
+.afinidades-topo {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+  min-height: calc(78dvh - 40px);
+}
+
+.perfil {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.perfil__sub {
+  margin: -8px 0 0;
+  text-align: center;
+  font-style: italic;
+  color: var(--ink-muted);
+}
+
+.perfil__titulo-2 {
+  margin-top: 28px;
+}
+
+.radar {
+  margin: 0;
+  width: min(100%, 460px);
+}
+
+.radar svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.radar__anel {
+  fill: none;
+  stroke: color-mix(in srgb, var(--tema-texto) 22%, transparent);
+  stroke-width: 1;
+}
+
+.radar__anel:nth-of-type(4) {
+  stroke: color-mix(in srgb, var(--tema-texto) 45%, transparent);
+  stroke-width: 1.5;
+}
+
+.radar__eixo {
+  stroke: color-mix(in srgb, var(--tema-texto) 16%, transparent);
+  stroke-width: 1;
+}
+
+.radar__area {
+  fill: color-mix(in srgb, var(--tema-texto) 18%, transparent);
+  stroke: var(--tema-texto);
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+
+.radar__ponto {
+  fill: var(--tema-texto);
+}
+
+.radar__nome {
+  fill: var(--tema-texto);
+  font-family: var(--fonte-titulo, "Cinzel", Georgia, serif);
+  font-size: 22px;
+  letter-spacing: 0.04em;
+}
+
+.radar__valor {
+  fill: var(--tema-texto-suave);
+  font-family: var(--fonte-interface, "Inter", system-ui, sans-serif);
+  font-size: 17px;
+}
+
+.radar__dados {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+  transition: transform 900ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 900ms ease;
+}
+
+.js .radar:not(.is-visivel) .radar__dados {
+  opacity: 0;
+  transform: scale(0.3);
+}
+
+/* dimensões: barras entre dois polos */
+.dimensoes {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.dimensao__polos {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  font-family: var(--fonte-interface, "Inter", system-ui, sans-serif);
+  font-size: 0.85rem;
+  color: var(--tema-texto-suave);
+}
+
+.dimensao__polos strong {
+  font-family: var(--fonte-titulo, "Cinzel", Georgia, serif);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--tema-texto);
+}
+
+.dimensao__trilha {
+  position: relative;
+  height: 8px;
+  margin-top: 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--tema-texto) 12%, transparent);
+}
+
+.dimensao__trilha::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -4px;
+  bottom: -4px;
+  width: 1px;
+  background: color-mix(in srgb, var(--tema-texto) 35%, transparent);
+}
+
+.dimensao__preenchido {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--ini, 50%);
+  width: var(--larg, 0%);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--tema-texto) 65%, transparent);
+  transition: opacity 800ms ease;
+}
+
+.dimensao__marca {
+  position: absolute;
+  top: 50%;
+  left: var(--pos, 50%);
+  width: 16px;
+  height: 16px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: var(--tema-texto);
+  border: 3px solid var(--tema-fundo);
+  transition: opacity 800ms ease;
+}
+
+.dimensao__texto {
+  margin: 10px 0 0;
+  text-align: center;
+  font-family: var(--fonte-interface, "Inter", system-ui, sans-serif);
+  font-size: 0.9rem;
+  color: var(--tema-texto);
+}
+
+.js .dimensoes:not(.is-visivel) .dimensao__preenchido,
+.js .dimensoes:not(.is-visivel) .dimensao__marca {
+  opacity: 0;
+}
+
+/* tablet e computador: a segunda e a terceira parte ocupam a tela toda */
+@media (min-width: 768px) and (min-height: 600px) {
+  .reclamacao-afinidades {
+    width: 100%;
+    min-height: calc(100dvh - 56px);
+    padding: 56px 28px 48px;
+    align-items: center;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .reclamacao-afinidades > * {
+    width: min(100%, 760px);
+  }
+
+  .afinidades-topo {
+    min-height: calc(78dvh - 90px);
+  }
+
+  .radar {
+    width: min(100%, 520px);
+  }
+}
+
+/* celular: textos do hexágono maiores para leitura */
+@media (max-width: 520px) {
+  .radar__nome { font-size: 26px; }
+  .radar__valor { font-size: 20px; }
+}
+
+/* nuvens de fundo: só em telas grandes (notebook e computador) */
+@media (min-width: 900px) and (orientation: landscape) {
+  .resultado::before {
+    background: var(--fundo-deco, none) center / cover no-repeat, var(--tema-fundo);
+  }
+}
+
+/* ===== Destaques: frase maior e molduras nos gráficos ===== */
+
+.reclamacao-afinidades__descricao {
+  font-size: clamp(1.5rem, 3.6vw, 2.05rem);
+  line-height: 1.25;
+  color: color-mix(in srgb, var(--tema-texto) 88%, transparent);
+}
+
+.afinidades,
+.dimensoes {
+  --moldura-forte: color-mix(in srgb, var(--tema-texto) 34%, var(--tema-fundo));
+  padding: 22px 24px;
+  border: 1.5px solid var(--moldura-forte);
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--tema-texto) 4%, transparent);
+  box-shadow:
+    inset 0 0 0 4px var(--tema-fundo),
+    inset 0 0 0 5px color-mix(in srgb, var(--tema-texto) 14%, transparent);
+}
+
+@media (max-width: 520px) {
+  .afinidades,
+  .dimensoes {
+    padding: 20px 18px;
+  }
+}
+
+/* ===== Expandido em TODAS as telas ===== */
+.resultado {
+  --margem: clamp(8px, 2.2vw, 28px);
+  max-width: none;
+  padding: var(--margem);
+  gap: var(--margem);
+}
+.tela-revelacao,
+.reclamacao-afinidades {
+  width: 100%;
+  min-height: calc(100vh - 2 * var(--margem));
+  min-height: calc(100dvh - 2 * var(--margem));
+  background: transparent;
+  box-shadow: none;
+}
+.reclamacao-afinidades { align-items: center; }
+.reclamacao-afinidades > * { width: min(100%, 760px); }
+.resultado::before { background: var(--tema-fundo); }
+@media (min-width: 900px) and (orientation: landscape) {
+  .resultado::before { background: var(--fundo-deco, none) center / cover no-repeat, var(--tema-fundo); }
+}
+
+/* ===== Celular: tudo mais leve ===== */
+@media (max-width: 599px) {
+  .resultado { --emblema-size: min(44vw, 190px); --canto-size: 32vw; }
+  .tela-revelacao { padding: 28px 18px 30vw; }
+  .tela-revelacao__conteudo { gap: 10px; }
+  .carta__rotulo { font-size: 10px; }
+  .carta__titulo { font-size: 1.6rem; }
+  .carta__destaque { font-size: 36px; }
+  .carta__subtitulo, .carta__legenda { font-size: 0.7rem; }
+  .reclamacao-afinidades { padding: 26px 14px; }
+  .reclamacao-afinidades__titulo { font-size: 1.15rem; }
+  .reclamacao-afinidades__descricao { font-size: 1.2rem; }
+  .afinidades__topo { font-size: 0.85rem; }
+  .dimensao__polos { font-size: 0.75rem; }
+  .dimensao__polos strong { font-size: 0.75rem; }
+  .dimensao__texto { font-size: 0.8rem; }
+}
+
+/* ===== Tablet: aproveita o espaço ===== */
+@media (min-width: 600px) and (max-width: 1199px) and (min-height: 700px) {
+  .resultado { --emblema-size: clamp(230px, 34vw, 340px); }
+  .tela-revelacao__conteudo { max-width: 640px; }
+  .carta__titulo { font-size: clamp(2.4rem, 6vw, 3.4rem); }
+  .carta__destaque { font-size: clamp(48px, 8vw, 72px); }
+  .carta__frase { font-size: 1.35rem; }
+  .reclamacao-afinidades > * { width: min(100%, 860px); }
+  .radar { width: min(100%, 640px); }
+}
+
+/* ===== Hexágono: letras delicadas, sem sair da tela ===== */
+.radar__nome {
+  font-family: var(--fonte-narrativa);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 23px;
+  letter-spacing: 0;
+}
+.radar__valor { font-size: 15px; }
+.radar__area { stroke-width: 1.2; }
+@media (max-width: 520px) {
+  .radar__nome { font-size: 26px; }
+  .radar__valor { font-size: 18px; }
+}
+
+/* ===== Molduras gregas (grega/meandro) ===== */
+.resultado {
+  --ouro: color-mix(in srgb, var(--tema-moldura, var(--dourado-celestial)) 70%, var(--tema-fundo));
+  --grega: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='12'%3E%3Cpath d='M0 11H16M13 11V1H3V8H10V4H6' fill='none' stroke='black' stroke-width='1.2'/%3E%3C/svg%3E");
+}
+.afinidades, .dimensoes, .radar {
+  position: relative;
+  padding: 34px 22px;
+  border: 1px solid var(--ouro);
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--tema-texto) 3%, transparent);
+  box-shadow: inset 0 0 0 4px var(--tema-fundo), inset 0 0 0 5px color-mix(in srgb, var(--ouro) 45%, transparent);
+}
+.radar { padding: 28px 10px; }
+.afinidades::before, .afinidades::after,
+.dimensoes::before, .dimensoes::after,
+.radar::before, .radar::after {
+  content: "";
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  height: 12px;
+  background: var(--ouro);
+  -webkit-mask: var(--grega) left / 16px 12px repeat-x;
+  mask: var(--grega) left / 16px 12px repeat-x;
+}
+.afinidades::before, .dimensoes::before, .radar::before { top: 10px; }
+.afinidades::after, .dimensoes::after, .radar::after { bottom: 10px; transform: scaleY(-1); }
+
+/* ===== Botões: ficam mais claros ao passar o mouse (seguem o tema do deus) ===== */
+.reclamacao-btn {
+  transition:
+    transform 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease;
+}
+
+@media (hover: hover) {
+  .reclamacao-btn--primario:hover {
+    background: color-mix(in srgb, var(--tema-destaque) 86%, var(--tema-texto) 14%);
+    color: #fff;
+    border-color: var(--ouro, var(--border-subtle));
+  }
+
+  .reclamacao-btn--contorno:hover {
+    background: color-mix(in srgb, var(--tema-texto) 10%, transparent);
+    border-color: var(--ouro, var(--border-subtle));
+  }
+}
+
+/* quem navega pelo teclado também vê a mudança */
+.reclamacao-btn--primario:focus-visible {
+  background: color-mix(in srgb, var(--tema-destaque) 86%, var(--tema-texto) 14%);
+  color: #fff;
+  border-color: var(--ouro, var(--border-subtle));
+}
+
+.reclamacao-btn--contorno:focus-visible {
+  background: color-mix(in srgb, var(--tema-texto) 10%, transparent);
+  border-color: var(--ouro, var(--border-subtle));
+}
+
+/* ===== Títulos, barras e destaques na cor do deus ===== */
+.resultado { --dourado-celestial: var(--tema-moldura, #d9ad63); }
+
+/* ===== Assinatura em cartão, como no início ===== */
+.reclamacao-afinidades .reclamacao-assinatura {
+  width: min(100%, 420px);
+  margin-inline: auto;
+  padding: 16px 20px 18px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--tema-moldura, #d9ad63) 12%, var(--tema-superficie, #33281f));
+  border: 1px solid color-mix(in srgb, var(--tema-moldura, #d9ad63) 40%, transparent);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  text-align: center;
+}
+
+/* linha da assinatura visível na cor do deus */
+.reclamacao-afinidades .reclamacao-assinatura__linha { height: 2px; background: var(--tema-moldura, #d9ad63); }
+.reclamacao-afinidades .reclamacao-assinatura__ponto { background: var(--tema-moldura, #d9ad63); }
+/* ===== Nova ordem da segunda tela ===== */
+.resultado .carta__frase {
+  font-family: var(--fonte-narrativa);
+  font-style: italic;
+  font-weight: var(--peso-narrativa);
+  font-size: clamp(1.75rem, 7vw, 2.6rem);
+  line-height: 1.2;
+  color: var(--tema-texto);
+  margin-top: 12px;
+}
+.resultado .afinidades-topo { min-height: 0; }
+.heranca, .especial { display: flex; flex-direction: column; gap: 14px; text-align: center; }
+.heranca__texto, .perfil__texto {
+  font-family: var(--fonte-narrativa);
+  font-size: clamp(1.2rem, 4.5vw, 1.45rem);
+  line-height: 1.4;
+  text-align: center;
+  color: var(--tema-texto);
+}
+.heranca__texto { font-style: italic; }
+.especial {
+  padding: 24px 18px;
+  border: 1.5px solid var(--ouro);
+  border-radius: 16px;
+}
+.especial__corpo { display: flex; align-items: center; gap: 16px; text-align: left; }
+.especial__emblema { width: 72px; flex: none; }
+.especial__nome { font-family: var(--fonte-titulo); color: var(--tema-moldura, var(--dourado-celestial)); }
+.radar svg { overflow: visible; }
+
+/* menção maior */
+.especial { padding: 32px 20px; gap: 20px; }
+.especial__corpo { flex-direction: column; gap: 18px; text-align: center; }
+.especial__emblema { width: clamp(140px, 42vw, 190px); }
+.especial__nome { font-size: 1.8rem; margin-bottom: 8px; }
+.especial__corpo p {
+  font-family: var(--fonte-narrativa);
+  font-size: clamp(1.2rem, 4.5vw, 1.45rem);
+  line-height: 1.4;
+}
+
+.especial__corpo p, .especial > p { color: var(--tema-texto); font-family: var(--fonte-narrativa); font-size: clamp(1.2rem, 4.5vw, 1.45rem); line-height: 1.4; }

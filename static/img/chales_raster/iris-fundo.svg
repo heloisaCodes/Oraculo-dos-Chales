@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <g id="arco-iris">
+      <path d="M-66,28 A66,66 0 0,1 66,28 M-56,28 A56,56 0 0,1 56,28 M-46,28 A46,46 0 0,1 46,28 M-36,28 A36,36 0 0,1 36,28 M-26,28 A26,26 0 0,1 26,28" />
+      <path d="M-74,28 L74,28" />
+    </g>
+    <g id="faixa-horizonte">
+      <path d="M-64,26 C-44,26 -38,-14 -14,-24 C10,-34 26,-6 44,-14 C56,-20 62,-32 68,-44 M-52,26 C-32,26 -26,-6 -4,-16 C18,-26 32,2 48,-6" />
+    </g>
+    <g id="prisma-luz">
+      <path d="M0,-36 L22,-14 L22,16 L0,38 L-22,16 L-22,-14 Z M0,-36 L0,38 M-22,-14 L22,16 M22,-14 L-22,16" />
+      <path d="M0,-44 L0,-54 M0,46 L0,56 M-30,-18 L-40,-24 M30,-18 L40,-24 M-30,20 L-40,26 M30,20 L40,26" />
+    </g>
+  </defs>
+  <g fill="none" stroke="#F0ECE2" stroke-linecap="round" stroke-linejoin="round">
+    <g opacity="0.16" stroke-width="1.5">
+      <use href="#arco-iris" transform="translate(125,195) scale(1.14) rotate(-8)" />
+      <use href="#faixa-horizonte" transform="translate(275,355) scale(1.12)" />
+      <use href="#prisma-luz" transform="translate(145,575) scale(0.95)" />
+      <use href="#arco-iris" transform="translate(245,755) scale(1.08) rotate(10)" />
+      <use href="#faixa-horizonte" transform="translate(1335,215) scale(1.12) scale(-1,1)" />
+      <use href="#arco-iris" transform="translate(1475,435) scale(1.16) rotate(-6)" />
+      <use href="#prisma-luz" transform="translate(1315,675) scale(0.95)" />
+      <use href="#arco-iris" transform="translate(1455,785) scale(1.02) rotate(8)" />
+    </g>
+    <g opacity="0.12" stroke-width="1.2">
+      <use href="#prisma-luz" transform="translate(80,380) scale(0.5)" />
+      <use href="#faixa-horizonte" transform="translate(350,155) scale(0.55)" />
+      <use href="#prisma-luz" transform="translate(1245,495) scale(0.52)" />
+      <use href="#faixa-horizonte" transform="translate(1520,245) scale(0.52) scale(-1,1)" />
+      <use href="#prisma-luz" transform="translate(690,145) scale(0.5)" />
+      <use href="#faixa-horizonte" transform="translate(955,795) scale(0.55)" />
+    </g>
+    <g opacity="0.09" stroke-width="1.3">
+      <use href="#faixa-horizonte" transform="translate(565,175) scale(0.82)" />
+      <use href="#arco-iris" transform="translate(1035,195) scale(0.78) rotate(10)" />
+      <use href="#prisma-luz" transform="translate(520,475) scale(0.7)" />
+      <use href="#faixa-horizonte" transform="translate(1095,525) scale(0.82) scale(-1,1)" />
+      <use href="#arco-iris" transform="translate(615,745) scale(0.78) rotate(-8)" />
+      <use href="#prisma-luz" transform="translate(890,720) scale(0.7)" />
+    </g>
+  </g>
+</svg>

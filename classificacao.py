@@ -116,9 +116,9 @@ def calcular_ganhador(respostas):
 
     mencao = False
     if len(empatados) < 3:
-        mencao = descobrir_mencao(primeiro_chale, primeira_pontuacao, chales_permitidos)
+        mencao = descobrir_mencao(primeiro_chale, primeira_pontuacao, chales_normalizados)
         if mencao:
-            mencao = (mencao, para_porcentagem(chales_permitidos[mencao]))
+            mencao = (mencao, para_porcentagem(chales_normalizados[mencao]))
     if len(empatados) == 1:
         empatados = []
     return top_5, mencao, empatados

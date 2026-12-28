@@ -34,8 +34,8 @@
         <div class="carta__cabecalho">
           <h1 class="carta__titulo">{{ chale.nome }}</h1>
           <p class="carta__subtitulo">Chalé {{ chale.numero }}</p>
-          {% if chale.frase_revelacao %}
-            <p class="carta__frase">{{ chale.frase_revelacao }}</p>
+          {% if frase_revelacao %}
+            <p class="carta__frase">{{ frase_revelacao }}</p>
           {% endif %}
         </div>
 
@@ -74,27 +74,99 @@
       </a>
     </section>
 
-    <section id="afinidades" class="reclamacao-afinidades" aria-label="Afinidades do oráculo">
-      {% if chale.frase_afinidades %}
-        <p class="reclamacao-afinidades__descricao">{{ chale.frase_afinidades }}</p>
+    <section id="afinidades" class="reclamacao-afinidades" aria-label="Afinidades e perfil">
+      <div class="afinidades-topo">
+        <section class="heranca">
+          <h2 class="reclamacao-afinidades__titulo">Sua herança divina</h2>
+          <p class="heranca__texto">{{ descricao_deus }}</p>
+        </section>
+
+        <h2 class="reclamacao-afinidades__titulo">Suas maiores afinidades</h2>
+
+        <ul class="afinidades">
+          {% for item in top_afinidades %}
+            {% set pct = item.percentual if item.percentual is defined else item.porcentagem %}
+            <li class="afinidades__item {% if loop.first %}is-lider{% endif %}">
+              <div class="afinidades__topo">
+                <span>{{ item.nome }}</span>
+                <span>{{ pct }}%</span>
+              </div>
+              <div class="afinidades__trilha">
+                <div class="afinidades__barra" style="--valor: {{ pct }}%;"></div>
+              </div>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      {% if afinidade_especial %}
+      {% set slug_m = 'nemeses' if afinidade_especial.slug == 'nemesis' else afinidade_especial.slug %}
+      <section class="especial">
+        <h2 class="reclamacao-afinidades__titulo">Uma afinidade especial</h2>
+        <div class="especial__corpo">
+          <img class="especial__emblema" src="{{ url_for('static', filename='img/chales_raster/' ~ slug_m ~ '-emblema.png') }}" alt="" onerror="this.style.display='none';">
+          <div>
+            <h3 class="especial__nome">{{ afinidade_especial.nome }}</h3>
+            <p>{{ afinidade_especial.texto }}</p>
+          </div>
+        </div>
+        {% if afinidade_especial.mencao_neutra %}
+        <p>As Caçadoras de Ártemis seguem a deusa pelos caminhos da caça e da lealdade.</p>
+        {% endif %}
+        {% if afinidade_especial.convite %}
+        <div class="cacada" aria-live="polite">
+          <p class="cacada__pergunta">Você deseja se juntar à Caçada?</p>
+          <div class="cacada__botoes">
+            <button type="button" class="reclamacao-btn reclamacao-btn--primario" data-resposta="Ártemis ouviu seu juramento. A Caçada dá as boas-vindas a você.">Sim</button>
+            <button type="button" class="reclamacao-btn reclamacao-btn--contorno" data-resposta="A Caçada respeita seu tempo. As portas continuam abertas.">Ainda não</button>
+          </div>
+        </div>
+        <style>
+          .cacada { display: grid; gap: 14px; }
+          .cacada__pergunta { font-family: var(--fonte-narrativa); font-style: italic; font-size: clamp(1.4rem, 5.5vw, 1.8rem); color: var(--tema-texto); }
+          .cacada__botoes { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+        </style>
+        <script>
+          document.querySelectorAll(".cacada button").forEach((botao) => {
+            botao.addEventListener("click", () => {
+              const caixa = botao.closest(".cacada");
+              caixa.querySelector(".cacada__pergunta").textContent = botao.dataset.resposta;
+              caixa.querySelector(".cacada__botoes").remove();
+            });
+          });
+        </script>
+        {% endif %}
+      </section>
       {% endif %}
 
-      <h2 class="reclamacao-afinidades__titulo">Suas maiores afinidades</h2>
+      <section class="perfil" aria-labelledby="perfil-titulo">
+        <h2 id="perfil-titulo" class="reclamacao-afinidades__titulo">Seu perfil de semideus</h2>
+        <p class="perfil__texto">{{ textos_perfil | join(" ") if textos_perfil else "Suas respostas mostram um equilíbrio entre os traços desta herança." }}</p>
 
-      <ul class="afinidades">
-        {% for item in top_afinidades %}
-          {% set pct = item.percentual if item.percentual is defined else item.porcentagem %}
-          <li class="afinidades__item {% if loop.first %}is-lider{% endif %}">
-            <div class="afinidades__topo">
-              <span>{{ item.nome }}</span>
-              <span>{{ pct }}%</span>
-            </div>
-            <div class="afinidades__trilha">
-              <div class="afinidades__barra" style="--valor: {{ pct }}%;"></div>
-            </div>
-          </li>
-        {% endfor %}
-      </ul>
+        {% if radar %}
+        <h2 class="reclamacao-afinidades__titulo perfil__titulo-2">Traços da sua herança</h2>
+        <figure class="radar">
+          <svg viewBox="0 0 560 450" role="img" aria-label="Gráfico de características: {% for r in radar.rotulos %}{{ r.nome }} {{ r.valor }}%{% if not loop.last %}, {% endif %}{% endfor %}">
+            {% for anel in radar.aneis %}
+              <polygon class="radar__anel" points="{{ anel }}"/>
+            {% endfor %}
+            {% for e in radar.eixos %}
+              <line class="radar__eixo" x1="{{ radar.cx }}" y1="{{ radar.cy }}" x2="{{ e.x }}" y2="{{ e.y }}"/>
+            {% endfor %}
+            <g class="radar__dados">
+              <polygon class="radar__area" points="{{ radar.area }}"/>
+              {% for p in radar.pontos %}
+                <circle class="radar__ponto" cx="{{ p.x }}" cy="{{ p.y }}" r="4"/>
+              {% endfor %}
+            </g>
+            {% for r in radar.rotulos %}
+              <text class="radar__nome" x="{{ r.x }}" y="{{ r.y_nome }}" text-anchor="{{ r.ancora }}">{% for linha in r.linhas %}<tspan x="{{ r.x }}" dy="{{ 0 if loop.first else 23 }}">{{ linha }}</tspan>{% endfor %}</text>
+              <text class="radar__valor" x="{{ r.x }}" y="{{ r.y_valor }}" text-anchor="{{ r.ancora }}">{{ r.valor }}%</text>
+            {% endfor %}
+          </svg>
+        </figure>
+        {% endif %}
+      </section>
 
       <div class="reclamacao-afinidades__acoes">
         <button type="button" class="reclamacao-btn reclamacao-btn--primario" id="btn-compartilhar">

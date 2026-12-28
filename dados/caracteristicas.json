@@ -1,0 +1,272 @@
+{
+    "sensibilidade": {
+        "interpretacao_alta": "Você parece notar mudanças no estado emocional das pessoas mesmo quando elas não dizem o que sentem.",
+        "interpretacao_baixa": "Perceber mudanças emocionais sem que as pessoas falem sobre elas parece ser menos habitual para você.",
+        "orientacao_alta": "Confirme suas impressões antes de tirar conclusões.",
+        "orientacao_baixa": null
+    },
+    "envolvimento_afetivo": {
+        "interpretacao_alta": "Os problemas de pessoas queridas parecem ganhar um peso pessoal para você.",
+        "interpretacao_baixa": "Você parece distinguir com mais facilidade seus problemas dos problemas de pessoas queridas.",
+        "orientacao_alta": "Oferecer apoio não exige assumir toda a responsabilidade.",
+        "orientacao_baixa": null
+    },
+    "ressentimento": {
+        "interpretacao_alta": "Quando surge um ressentimento, ele parece demorar a passar.",
+        "interpretacao_baixa": "O ressentimento parece perder força com relativa facilidade para você.",
+        "orientacao_alta": "Considere se revisitar um conflito ainda lhe é útil.",
+        "orientacao_baixa": null
+    },
+    "afetividade": {
+        "interpretacao_alta": "Seus vínculos afetivos parecem ter influência importante nas escolhas que faz.",
+        "interpretacao_baixa": "As relações afetivas parecem exercer pouca influência sobre suas escolhas.",
+        "orientacao_alta": "Considere também suas próprias necessidades ao decidir.",
+        "orientacao_baixa": null
+    },
+    "competitividade": {
+        "interpretacao_alta": "A possibilidade de superar alguém parece aumentar seu interesse por uma atividade.",
+        "interpretacao_baixa": "Superar outras pessoas parece ter pouca influência sobre seu interesse por uma atividade.",
+        "orientacao_alta": "Valorize também conquistas que não dependem de comparação.",
+        "orientacao_baixa": null
+    },
+    "determinacao": {
+        "interpretacao_alta": "Diante de obstáculos, você parece manter o esforço em direção aos seus objetivos.",
+        "interpretacao_baixa": "Persistir diante de obstáculos não parece ser uma tendência tão marcada em suas respostas.",
+        "orientacao_alta": "Reavaliar um objetivo também pode ser uma escolha válida.",
+        "orientacao_baixa": null
+    },
+    "orgulho": {
+        "interpretacao_alta": "Quando suas capacidades são questionadas, parece surgir a vontade de demonstrar que a dúvida é injustificada.",
+        "interpretacao_baixa": "Você parece sentir pouca necessidade de provar suas capacidades quando alguém duvida delas.",
+        "orientacao_alta": "Escolha quais desafios merecem seu esforço.",
+        "orientacao_baixa": null
+    },
+    "controle": {
+        "interpretacao_alta": "Aceitar que outras pessoas conduzam uma situação de maneira diferente parece ser difícil para você.",
+        "interpretacao_baixa": "Você parece aceitar com relativa facilidade maneiras diferentes de conduzir uma situação.",
+        "orientacao_alta": "Experimente compartilhar decisões quando houver espaço para isso.",
+        "orientacao_baixa": null
+    },
+    "autonomia": {
+        "interpretacao_alta": "A liberdade de fazer suas próprias escolhas parece ter grande importância para você.",
+        "interpretacao_baixa": "A liberdade de escolha não aparece como uma prioridade tão marcada em suas respostas.",
+        "orientacao_alta": "Considere como conciliar liberdade e compromissos.",
+        "orientacao_baixa": null
+    },
+    "lideranca": {
+        "interpretacao_alta": "Em atividades coletivas, você parece ter pouca preferência por deixar a liderança a cargo de outra pessoa.",
+        "interpretacao_baixa": "Em atividades coletivas, você parece preferir que outra pessoa assuma a liderança.",
+        "orientacao_alta": "Se assumir a liderança, abra espaço para outras contribuições.",
+        "orientacao_baixa": null
+    },
+    "curiosidade": {
+        "interpretacao_alta": "Um assunto interessante parece ser motivo suficiente para você pesquisar, mesmo sem obrigação.",
+        "interpretacao_baixa": "Pesquisar assuntos por interesse pessoal, sem necessidade de aprender sobre eles, parece ser menos habitual para você.",
+        "orientacao_alta": null,
+        "orientacao_baixa": null
+    },
+    "engenhosidade": {
+        "interpretacao_alta": "Ao enfrentar problemas, você parece explorar soluções que fogem do convencional.",
+        "interpretacao_baixa": "Soluções pouco convencionais parecem surgir com menor frequência na sua maneira de lidar com problemas.",
+        "orientacao_alta": "Compare ideias originais com alternativas conhecidas.",
+        "orientacao_baixa": null
+    },
+    "planejamento": {
+        "interpretacao_alta": "Antes de começar algo importante, você parece gostar de antecipar como as etapas influenciarão o resultado.",
+        "interpretacao_baixa": "Antecipar a influência de cada etapa no resultado parece ter menos destaque na sua preparação.",
+        "orientacao_alta": "Deixe margem para ajustes durante a execução.",
+        "orientacao_baixa": null
+    },
+    "intuicao": {
+        "interpretacao_alta": "Impressões que você ainda não consegue explicar parecem participar de algumas decisões.",
+        "interpretacao_baixa": "Decidir com base em impressões ainda difíceis de explicar parece ser menos habitual para você.",
+        "orientacao_alta": "Confronte suas impressões com as informações disponíveis.",
+        "orientacao_baixa": null
+    },
+    "ponderacao": {
+        "interpretacao_alta": "Em decisões difíceis, você parece considerar as consequências antes de agir conforme seus sentimentos.",
+        "interpretacao_baixa": "A análise das consequências antes de agir conforme seus sentimentos parece ter menos destaque em decisões difíceis.",
+        "orientacao_alta": null,
+        "orientacao_baixa": null
+    },
+    "autonomia_pratica": {
+        "interpretacao_alta": "Resolver um problema prático por conta própria parece trazer satisfação a você.",
+        "interpretacao_baixa": "Resolver problemas práticos sem ajuda parece trazer menos satisfação a você.",
+        "orientacao_alta": "Aceitar colaboração também pode ser útil.",
+        "orientacao_baixa": null
+    },
+    "acolhimento": {
+        "interpretacao_alta": "Quando alguém chega a um grupo, você parece procurar maneiras de deixar essa pessoa à vontade.",
+        "interpretacao_baixa": "Tomar a iniciativa de deixar uma pessoa recém-chegada à vontade parece ser menos habitual para você.",
+        "orientacao_alta": "Observe como cada pessoa prefere ser recebida.",
+        "orientacao_baixa": null
+    },
+    "conciliacao": {
+        "interpretacao_alta": "Diante de opiniões divergentes, você parece procurar o que elas têm em comum.",
+        "interpretacao_baixa": "Buscar pontos em comum entre opiniões divergentes parece ser menos habitual para você.",
+        "orientacao_alta": "Nem toda diferença precisa ser resolvida.",
+        "orientacao_baixa": null
+    },
+    "generosidade": {
+        "interpretacao_alta": "Você parece ter disposição para compartilhar o que possui mesmo quando dispõe de pouco.",
+        "interpretacao_baixa": "Compartilhar quando seus próprios recursos são escassos parece ser menos habitual para você.",
+        "orientacao_alta": "Considere suas necessidades ao compartilhar.",
+        "orientacao_baixa": null
+    },
+    "persuasao": {
+        "interpretacao_alta": "Ao tentar convencer alguém, você parece ajustar seus argumentos à maneira como essa pessoa pensa.",
+        "interpretacao_baixa": "Adaptar argumentos à maneira de pensar de outra pessoa parece ser menos habitual quando você tenta convencê-la.",
+        "orientacao_alta": "Respeite a liberdade de escolha de quem escuta.",
+        "orientacao_baixa": null
+    },
+    "prestatividade": {
+        "interpretacao_alta": "Você parece tomar a iniciativa de oferecer ajuda quando percebe uma necessidade, antes de receber um pedido.",
+        "interpretacao_baixa": "Oferecer ajuda antes de receber um pedido parece ser menos habitual para você.",
+        "orientacao_alta": "Verifique se a ajuda é desejada.",
+        "orientacao_baixa": null
+    },
+    "sarcasmo": {
+        "interpretacao_alta": "O sarcasmo parece estar presente com frequência nas suas conversas.",
+        "interpretacao_baixa": "O sarcasmo parece ocupar pouco espaço nas suas conversas.",
+        "orientacao_alta": "Considere como seu humor pode ser recebido.",
+        "orientacao_baixa": null
+    },
+    "intensidade": {
+        "interpretacao_alta": "A expectativa de uma experiência intensa parece despertar entusiasmo em você.",
+        "interpretacao_baixa": "O frio na barriga que antecede experiências intensas parece ter pouco apelo para você.",
+        "orientacao_alta": "Escolha experiências compatíveis com seus limites.",
+        "orientacao_baixa": null
+    },
+    "coragem": {
+        "interpretacao_alta": "Mesmo diante do medo, você parece conseguir agir quando considera necessário.",
+        "interpretacao_baixa": "Agir apesar do medo, mesmo quando considera necessário, não aparece como uma facilidade tão marcada em suas respostas.",
+        "orientacao_alta": "Avalie os riscos e procure apoio quando necessário.",
+        "orientacao_baixa": null
+    },
+    "abertura": {
+        "interpretacao_alta": "A possibilidade de experimentar algo novo parece despertar entusiasmo em você.",
+        "interpretacao_baixa": "A ideia de experimentar algo novo parece despertar pouco entusiasmo em você.",
+        "orientacao_alta": null,
+        "orientacao_baixa": null
+    },
+    "impulsividade": {
+        "interpretacao_alta": "Você parece considerar as consequências de algumas decisões somente depois de agir.",
+        "interpretacao_baixa": "Pensar nas consequências somente depois de agir parece ser menos habitual para você.",
+        "orientacao_alta": "Reserve um momento de reflexão antes de decisões importantes.",
+        "orientacao_baixa": null
+    },
+    "reflexao_onirica": {
+        "interpretacao_alta": "Os sonhos de que se lembra parecem despertar sua vontade de refletir.",
+        "interpretacao_baixa": "Refletir sobre os sonhos de que se lembra parece ser menos habitual para você.",
+        "orientacao_alta": null,
+        "orientacao_baixa": null
+    },
+    "sorte": {
+        "interpretacao_alta": "Você parece considerar a sorte presente em sua vida.",
+        "interpretacao_baixa": "Você parece não se considerar uma pessoa sortuda.",
+        "orientacao_alta": "Diferencie o acaso das escolhas que estão sob seu controle.",
+        "orientacao_baixa": null
+    },
+    "biofilia": {
+        "interpretacao_alta": "Passar muito tempo longe da natureza parece fazer você sentir falta desse contato.",
+        "interpretacao_baixa": "Você parece conseguir passar longos períodos longe da natureza sem sentir falta desse contato.",
+        "orientacao_alta": null,
+        "orientacao_baixa": null
+    },
+    "expressividade": {
+        "interpretacao_alta": "A criação artística parece ser uma forma de expressão que você aprecia para sentimentos ou ideias imaginadas.",
+        "interpretacao_baixa": "Expressar sentimentos ou imaginação por meio de criações artísticas parece ter menos apelo para você.",
+        "orientacao_alta": null,
+        "orientacao_baixa": null
+    },
+    "imersao": {
+        "interpretacao_alta": "Mergulhar em histórias e esquecer momentaneamente o mundo ao redor parece ser algo que você aprecia.",
+        "interpretacao_baixa": "Mergulhar em histórias a ponto de esquecer momentaneamente o mundo ao redor parece ter menos apelo para você.",
+        "orientacao_alta": null,
+        "orientacao_baixa": null
+    },
+    "sociabilidade": {
+        "interpretacao_alta": "Mesmo com amizades que considera satisfatórias, você parece manter interesse em conhecer novas pessoas.",
+        "interpretacao_baixa": "Quando está satisfeito com suas amizades, você parece ter pouca vontade de conhecer novas pessoas.",
+        "orientacao_alta": null,
+        "orientacao_baixa": null
+    },
+    "solitude": {
+        "interpretacao_alta": "Passar tempo na própria companhia parece ser algo que você aprecia.",
+        "interpretacao_baixa": "Passar tempo na própria companhia parece ter menos apelo para você.",
+        "orientacao_alta": null,
+        "orientacao_baixa": null
+    },
+    "justica": {
+        "interpretacao_alta": "Injustiças parecem ser difíceis de ignorar para você, mesmo quando não lhe afetam diretamente.",
+        "interpretacao_baixa": "Injustiças que não lhe afetam diretamente parecem ser menos difíceis de ignorar.",
+        "orientacao_alta": "Considere o contexto antes de avaliar uma situação.",
+        "orientacao_baixa": null
+    },
+    "lealdade": {
+        "interpretacao_alta": "Um desentendimento parece raramente ser suficiente para afastar você de alguém importante.",
+        "interpretacao_baixa": "Desentendimentos parecem ter maior influência sobre sua disposição de permanecer ao lado de alguém importante.",
+        "orientacao_alta": "Preserve vínculos sem ignorar seus limites.",
+        "orientacao_baixa": null
+    },
+    "devaneio": {
+        "interpretacao_alta": "Nos momentos sem ocupação, você parece apreciar deixar os pensamentos vagarem.",
+        "interpretacao_baixa": "Nos momentos sem ocupação, você parece preferir encontrar alguma atividade a se perder nos pensamentos.",
+        "orientacao_alta": null,
+        "orientacao_baixa": null
+    },
+    "interesse_pelo_desconhecido": {
+        "interpretacao_alta": "Aquilo que você ainda não consegue explicar parece despertar mais interesse do que aquilo que já compreende.",
+        "interpretacao_baixa": "Aquilo que você já compreende parece despertar mais interesse do que o que ainda não consegue explicar.",
+        "orientacao_alta": "Explore dúvidas sem abrir mão de evidências.",
+        "orientacao_baixa": null
+    },
+    "prospeccao": {
+        "interpretacao_alta": "Diante de escolhas importantes, você parece gostar de imaginar como cada alternativa poderia mudar sua vida.",
+        "interpretacao_baixa": "Imaginar como cada alternativa poderia mudar sua vida parece ter menos destaque nas suas escolhas importantes.",
+        "orientacao_alta": "Compare possibilidades sem exigir certeza sobre o futuro.",
+        "orientacao_baixa": null
+    },
+    "apreco_pelo_imprevisivel": {
+        "interpretacao_alta": "A impossibilidade de prever o resultado parece tornar algumas experiências mais interessantes para você.",
+        "interpretacao_baixa": "A incerteza sobre o resultado parece acrescentar pouco interesse às suas experiências.",
+        "orientacao_alta": "Distinga incertezas interessantes de riscos desnecessários.",
+        "orientacao_baixa": null
+    },
+    "espontaneidade": {
+        "interpretacao_alta": "Oportunidades inesperadas parecem despertar sua vontade de explorá-las, mesmo fora dos planos.",
+        "interpretacao_baixa": "Explorar oportunidades inesperadas fora dos planos parece ter menos apelo para você.",
+        "orientacao_alta": "Considere oportunidades sem abandonar compromissos importantes.",
+        "orientacao_baixa": null
+    },
+    "liberdade_expressiva": {
+        "interpretacao_alta": "Você parece sentir maior conforto em ambientes onde pode se expressar com menos regras sociais.",
+        "interpretacao_baixa": "Ambientes com menos regras sociais de expressão não parecem oferecer uma vantagem tão marcada para você.",
+        "orientacao_alta": "Respeite os limites de convivência ao se expressar.",
+        "orientacao_baixa": null
+    },
+    "proporcionalidade": {
+        "interpretacao_alta": "Quando alguém age injustamente, você parece valorizar consequências proporcionais ao que foi feito.",
+        "interpretacao_baixa": "A proporcionalidade das consequências não parece ter o mesmo destaque na sua avaliação de ações injustas.",
+        "orientacao_alta": "Considere circunstâncias e impactos antes de julgar.",
+        "orientacao_baixa": null
+    },
+    "cuidado": {
+        "interpretacao_alta": "Cuidar de algo cujo desenvolvimento depende da sua atenção parece ser uma atividade que você aprecia.",
+        "interpretacao_baixa": "Cuidar de algo cujo desenvolvimento depende da sua atenção parece ter menos apelo para você.",
+        "orientacao_alta": "Distribua responsabilidades de cuidado de forma sustentável.",
+        "orientacao_baixa": null
+    },
+    "imaginacao": {
+        "interpretacao_alta": "As situações que imagina parecem, por vezes, ganhar detalhes tão vívidos que quase parecem vividas.",
+        "interpretacao_baixa": "Imaginar situações com detalhes a ponto de quase senti-las como vividas parece ser menos habitual para você.",
+        "orientacao_alta": null,
+        "orientacao_baixa": null
+    },
+    "inventividade": {
+        "interpretacao_alta": "Transformar suas próprias ideias em algo concreto parece trazer satisfação a você.",
+        "interpretacao_baixa": "Transformar suas próprias ideias em criações concretas parece trazer menos satisfação a você.",
+        "orientacao_alta": null,
+        "orientacao_baixa": null
+    }
+}

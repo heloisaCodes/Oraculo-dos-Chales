@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <g id="tocha-hecate">
+      <path d="M0,-48 C-11,-38 -14,-25 -5,-14 C-1,-19 -2,-25 1,-28 C6,-22 10,-16 5,-14 C14,-25 11,-38 0,-48 Z" />
+      <path d="M-1,-36 C-3,-28 -2,-20 0,-15" />
+      <path d="M-13,-14 L13,-12 L9,-2 L-9,-2 Z" />
+      <path d="M-10,-8 L10,-7" />
+      <path d="M-4.5,-2 L4.5,-2 L6,38 L-6,38 Z" />
+      <path d="M-5,10 L5,10 M-5.5,24 L5.5,24 M-7,38 L7,44 L-7,44 Z" />
+    </g>
+    <g id="chave-hecate">
+      <path d="M0,-44 C-12,-44 -20,-35 -20,-24 C-20,-14 -13,-8 -5,-6 L-5,6 L5,6 L5,-6 C13,-8 20,-14 20,-24 C20,-35 12,-44 0,-44 Z" />
+      <circle cx="0" cy="-25" r="8" />
+      <path d="M-2.5,6 L2.5,6 L2.5,42 L-2.5,42 Z" />
+      <path d="M-5,14 L5,14 M2.5,24 L15,24 L15,30 L2.5,30 M2.5,35 L12,35 L12,41 L2.5,41" />
+    </g>
+    <g id="lua-esq-trocada">
+      <path d="M-60,-22 A28,28 0 1,1 -60,22 A18,18 0 1,0 -60,-22 Z" />
+    </g>
+    <g id="lua-dir-trocada">
+      <path d="M60,-22 A28,28 0 1,0 60,22 A18,18 0 1,1 60,-22 Z" />
+    </g>
+    <g id="lua-tripla">
+      <circle cx="0" cy="0" r="18" />
+      <use href="#lua-esq-trocada" />
+      <use href="#lua-dir-trocada" />
+    </g>
+  </defs>
+  <g fill="none" stroke="#F0ECE2" stroke-linecap="round" stroke-linejoin="round">
+    <g opacity="0.16" stroke-width="1.5">
+      <use href="#lua-tripla" transform="translate(135,195) scale(0.96) rotate(-6)" />
+      <use href="#tocha-hecate" transform="translate(285,355) scale(1.04) rotate(14)" />
+      <use href="#chave-hecate" transform="translate(155,575) scale(1.04) rotate(-10)" />
+      <use href="#lua-tripla" transform="translate(255,755) scale(0.92) rotate(8)" />
+      <use href="#tocha-hecate" transform="translate(1335,215) scale(1.04) rotate(-14)" />
+      <use href="#lua-tripla" transform="translate(1475,435) scale(0.96) rotate(6)" />
+      <use href="#chave-hecate" transform="translate(1315,675) scale(1.04) rotate(12)" />
+      <use href="#tocha-hecate" transform="translate(1455,785) scale(0.98) rotate(-18)" />
+    </g>
+    <g opacity="0.12" stroke-width="1.2">
+      <use href="#chave-hecate" transform="translate(80,380) scale(0.45) rotate(20)" />
+      <use href="#tocha-hecate" transform="translate(350,155) scale(0.5) rotate(-12)" />
+      <use href="#lua-tripla" transform="translate(1245,495) scale(0.44)" />
+      <use href="#chave-hecate" transform="translate(1520,245) scale(0.45) rotate(-22)" />
+      <use href="#tocha-hecate" transform="translate(690,145) scale(0.48) rotate(16)" />
+      <use href="#lua-tripla" transform="translate(955,795) scale(0.44)" />
+    </g>
+    <g opacity="0.09" stroke-width="1.3">
+      <use href="#tocha-hecate" transform="translate(565,175) scale(0.74) rotate(-10)" />
+      <use href="#lua-tripla" transform="translate(1035,195) scale(0.7) rotate(8)" />
+      <use href="#chave-hecate" transform="translate(520,475) scale(0.76) rotate(-8)" />
+      <use href="#lua-tripla" transform="translate(1095,525) scale(0.72) rotate(-6)" />
+      <use href="#tocha-hecate" transform="translate(615,745) scale(0.74) rotate(12)" />
+      <use href="#chave-hecate" transform="translate(890,720) scale(0.74) rotate(6)" />
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antes do chamado</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  min-height: 100vh; min-height: 100svh; display: grid; place-items: center; padding: 24px 16px;
+  background: radial-gradient(ellipse at 50% 30%, #172238, #070a14 70%);
+  color: #f6efdc; font-family: "Cormorant Garamond", Georgia, serif; text-align: center;
+}
+main { width: min(100%, 420px); }
+h1 { font-size: clamp(2rem, 8vw, 3rem); color: #e8bd62; font-weight: 600; line-height: 1.1; }
+p { font-size: 1.25rem; font-style: italic; margin: 12px 0 28px; }
+form { display: grid; gap: 12px; }
+button {
+  font: inherit; font-size: 1.35rem; padding: 12px; cursor: pointer; border-radius: 999px;
+  color: #e8bd62; background: rgba(7,10,20,.7); border: 1px solid #e8bd62;
+}
+button:hover { background: #e8bd62; color: #070a14; }
+button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Antes do chamado</h1>
+  <p>Como devemos nos referir a você?</p>
+  <form method="post" action="{{ url_for('iniciar_quiz') }}">
+    <button type="submit" name="genero" value="feminino">Feminino</button>
+    <button type="submit" name="genero" value="masculino">Masculino</button>
+    <button type="submit" name="genero" value="nao_binario">Não binário</button>
+    <button type="submit" name="genero" value="outro">Outro</button>
+    <button type="submit" name="genero" value="nao_informado">Prefiro não informar</button>
+  </form>
+</main>
+</body>
+</html>
