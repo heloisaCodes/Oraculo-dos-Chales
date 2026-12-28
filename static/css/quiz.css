@@ -143,3 +143,45 @@
     object-position: 56% 12%;
   }
 }
+
+/* Forja (ambas as versões), Arena de Combate e Casa Grande.
+   Chão amostrado das ilustrações; a Forja usa tons intermediários
+   para permitir a troca do WebP sem alteração de CSS. */
+.quiz.cen-forja {
+  --chao: #1D2C1C;
+}
+.quiz.cen-arena-de-combate {
+  --chao: #242B20;
+}
+.quiz.cen-casa-grande {
+  --chao: #1D2F29;
+}
+/* O horizonte está na própria imagem: manter apenas a transição do chão. */
+.quiz.cen-forja .quiz__base::before,
+.quiz.cen-arena-de-combate .quiz__base::before,
+.quiz.cen-casa-grande .quiz__base::before {
+  background-image: linear-gradient(to bottom,
+    transparent 55%, var(--chao) 90%, var(--chao) 100%);
+}
+.cen-forja .quiz__cenario > img,
+.cen-arena-de-combate .quiz__cenario > img,
+.cen-casa-grande .quiz__cenario > img {
+  object-position: center 16%;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, black 7%, black 89%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, black 7%, black 89%, transparent);
+}
+
+@media (max-width: 767px) {
+  .quiz { --altura-arte: clamp(190px, 24vh, 250px); --altura-arte: clamp(190px, 24dvh, 250px); }
+  .quiz__base { min-height: var(--altura-arte); }
+  .quiz__cenario { height: var(--altura-arte); max-height: none; }
+  .quiz__base::before { height: calc(var(--altura-arte) + 140px); max-height: none; }
+}
+@media (max-width: 767px) and (max-height: 739px) {
+  .quiz { --altura-arte: 205px; }
+}
+@media (max-width: 767px) {
+  .quiz.cen-estabulos-de-pegasos { --chao: #1C3729; }
+  .cen-estabulos-de-pegasos .quiz__cenario { background: var(--chao); }
+  .cen-estabulos-de-pegasos .quiz__cenario > img { transform: translate(-50%, calc(var(--altura-arte) * -0.2)); }
+}

@@ -12,8 +12,8 @@
  'casa-grande': 'Casa Grande', 'arena-de-combate': 'Arena de Combate',
  'pavilhao-de-refeicoes': 'Pavilhão de Refeições'
 } %}
-{% set unicos = nomes.keys()|list %}
-{% set sequencia = [0,0,1,2,2,3,4,5,6,6,7,8,9,9,10,10,11,12,12,13,13,14,14] %}
+{% set unicos = ['estabulos-de-pegasos', 'arco-e-flecha', 'campo-de-morangos', 'quadra-de-volei', 'colina-meio-sangue', 'forja', 'arsenal', 'praia', 'anfiteatro', 'artes-e-artesanato', 'parede-de-escalada', 'arena-de-combate', 'casa-grande', 'lago-de-canoagem', 'pavilhao-de-refeicoes'] %}
+{% set sequencia = [0, 1, 1, 2, 2, 3, 4, 4, 5, 6, 7, 8, 8, 9, 10, 11, 11, 12, 12, 13, 13, 14, 14] %}
 {% macro slug_etapa(etapa, total) -%}
   {{- unicos[sequencia[etapa-1] if total == sequencia|length else ((etapa-1)* (unicos|length)) // total] -}}
 {%- endmacro %}
