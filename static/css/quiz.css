@@ -63,17 +63,83 @@
 @media (max-width: 767px) and (max-height: 739px) {
   /* overflow-x:hidden no body impediria o sticky em alguns navegadores. */
   body.pagina-quiz { overflow-x: clip; }
-  .quiz__cenario-nome { margin-top: 24px; margin-bottom: 4px; }
-  .escala { margin-top: 4px; }
-  .quiz__afirmacoes .divisor-ornamental--central { margin-block: 6px 9px; }
-  .quiz__base { min-height: 205px; margin-top: 16px; }
+  .quiz__cenario-nome { margin-top: 16px; margin-bottom: 4px; }
+  .escala { margin-top: 2px; }
+  .quiz__afirmacoes .divisor-ornamental--central { margin-block: 4px 5px; }
+  .quiz__base { min-height: 205px; margin-top: 12px; }
   .quiz__base .botao { position: sticky; bottom: calc(16px + var(--area-segura-base)); }
 }
 /* Evita que a crista passe atrás dos anéis em notebooks baixos. */
 @media (min-width: 768px) and (max-height: 850px) {
   /* Mantém .80 e reserva o afastamento do botão e a faixa de céu. */
-  .quiz__cenario-nome { margin-top: 24px; margin-bottom: 6px; }
-  .escala { margin-top: 6px; }
-  .quiz__afirmacoes .divisor-ornamental--central { margin-block: 8px 12px; }
-  .quiz__base { margin-top: 16px; min-height: calc(var(--altura-cenario) * .80 + var(--recuo-arte) + 42px); }
+  .quiz__cenario-nome { margin-top: 12px; margin-bottom: 4px; }
+  .escala { margin-top: 2px; }
+  .quiz__afirmacoes .divisor-ornamental--central { margin-block: 4px 8px; }
+  .quiz__base { margin-top: 12px; min-height: calc(var(--altura-cenario) * .80 + var(--recuo-arte) + 42px); }
+}
+
+/* Ilustrações panorâmicas em WebP: sem alterar os SVGs. */
+.quiz__cenario > img {
+  object-fit: cover;
+  object-position: center;
+}
+
+@media (max-width: 767px) {
+  .cen-estabulos-de-pegasos .quiz__cenario > img {
+    object-position: 40% center;
+  }
+
+  /* Mantém o acesso do píer à areia no recorte móvel. */
+  .cen-praia .quiz__cenario > img {
+    object-position: 20% center;
+  }
+}
+
+/* Quadra de vôlei: suaviza as emendas do céu e da areia panorâmica.
+   A máscara pertence à imagem, preservando a máscara lateral do contêiner. */
+.cen-quadra-de-volei .quiz__cenario > img {
+  -webkit-mask-image: linear-gradient(to bottom, transparent, black 18%, black 86%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, black 18%, black 86%, transparent);
+}
+
+/* Artes e artesanato: suaviza somente as emendas da imagem panorâmica. */
+.cen-artes-e-artesanato .quiz__cenario > img {
+  -webkit-mask-image: linear-gradient(to bottom, transparent, black 12%, black 88%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, black 12%, black 88%, transparent);
+}
+
+/* Arco e flecha: a imagem já contém o brilho do amanhecer.
+   Evita duplicar o horizonte do antigo SVG e preserva o chão escuro. */
+.quiz.cen-arco-e-flecha .quiz__base::before {
+  background-image: none;
+}
+.cen-arco-e-flecha .quiz__cenario > img {
+  object-position: center 62%;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, black 12%, black 90%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, black 12%, black 90%, transparent);
+}
+
+/* Colina Meio-Sangue e Arsenal: o horizonte já faz parte dos WebP.
+   Regras locais, sem alterações na geometria compartilhada. */
+.quiz.cen-colina-meio-sangue {
+  --chao: #0B281E; /* Tom aproximado da borda inferior do WebP. */
+}
+.quiz.cen-arsenal {
+  --chao: #1C2F21; /* Tom aproximado da borda inferior do WebP. */
+}
+.quiz.cen-colina-meio-sangue .quiz__base::before,
+.quiz.cen-arsenal .quiz__base::before {
+  background-image: linear-gradient(to bottom,
+    transparent 55%, var(--chao) 90%, var(--chao) 100%);
+}
+.cen-colina-meio-sangue .quiz__cenario > img,
+.cen-arsenal .quiz__cenario > img {
+  -webkit-mask-image: linear-gradient(to bottom, transparent, black 7%, black 88%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, black 7%, black 88%, transparent);
+  object-position: center 12%;
+}
+@media (max-width: 767px) {
+  .cen-colina-meio-sangue .quiz__cenario > img {
+    object-position: 56% 12%;
+  }
 }

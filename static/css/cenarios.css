@@ -7,7 +7,7 @@
 
 .quiz.cen-arco-e-flecha {
   --ceu-topo: var(--verde-noturno);
-  --ceu-base: color-mix(in srgb, var(--verde-noturno) 60%, var(--laranja-fogueira)) /* verde-noturno + 40% laranja-fogueira */;
+  --ceu-base: color-mix(in srgb, var(--verde-noturno) 30%, var(--laranja-fogueira)) /* verde-noturno + 70% laranja-fogueira */;
   --chao: var(--verde-noturno);
 }
 
@@ -18,9 +18,10 @@
 }
 
 .quiz.cen-campo-de-morangos {
-  --ceu-topo: color-mix(in srgb, var(--verde-noturno) 75%, var(--marrom-cartao)) /* verde-noturno + marrom-cartao */;
-  --ceu-base: color-mix(in srgb, var(--verde-noturno) 75%, var(--laranja-fogueira)) /* verde-noturno + laranja-fogueira */;
-  --chao: var(--verde-noturno);
+  --ceu-topo: color-mix(in srgb, var(--verde-noturno) 76%, var(--marrom-cartao) 24%);
+  --ceu-base: #6B4F33; /* amostrado do topo da imagem, para o brilho do CSS combinar com o céu dela */
+  --chao: color-mix(in srgb, var(--verde-noturno) 94%, var(--dourado-celestial) 6%); /* cor da base da imagem */
+  --horizonte: .88;
 }
 
 .quiz.cen-quadra-de-volei {

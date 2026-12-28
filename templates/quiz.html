@@ -65,8 +65,14 @@
     {# 05 e 06 — Arte independente e botão sobre a base. #}
     <div class="quiz__base">
       <div class="quiz__cenario" aria-hidden="true">
-        {% include ['cenarios/' ~ slug ~ '.svg', 'cenarios/_provisorio.svg'] ignore missing %}
-        {# Alternativa futura: substituir o include por img com alt="" e URL estática WebP. #}
+        {# WebP para cenários já ilustrados; SVG para os demais. #}
+        {% if slug in ['arco-e-flecha', 'estabulos-de-pegasos', 'campo-de-morangos', 'praia', 'quadra-de-volei', 'artes-e-artesanato', 'colina-meio-sangue', 'arsenal'] %}
+          <img class="cenario-arte"
+               src="{{ url_for('static', filename='img/cenarios/' ~ slug ~ '.webp') }}"
+               alt="" width="2172" height="724">
+        {% else %}
+          {% include ['cenarios/' ~ slug ~ '.svg', 'cenarios/_provisorio.svg'] ignore missing %}
+        {% endif %}
       </div>
       <p id="ajuda-continuar" class="visualmente-oculto">Responda todas as afirmações desta etapa para continuar.</p>
       <button type="submit" name="acao" value="continuar" class="botao botao--primario" aria-describedby="ajuda-continuar" data-continuar>Continuar</button>
