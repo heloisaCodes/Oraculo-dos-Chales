@@ -9,7 +9,7 @@ from math import ceil
 from questionario import selecionar_ids_etapa, pegar_afirmacoes, valida_respostas
 from classificacao import calcular_ganhador
 from perfil import montar_perfil, RESULTADOS
-from classificacao import escolher_pergunta, resolver_desempate
+from classificacao import escolher_pergunta, resolver_desempate, descobrir_mencao, nao_reclamado
 
 
 load_dotenv()
@@ -115,6 +115,7 @@ def quiz():
 
         respostas.update(respostas_etapa)   #atualiza o dicionario que começa vazio
         session['respostas'] = respostas # atualiza a sessão do flask
+        session.pop('nao_reclamado', None) # mexeu nas respostas, precisa concluir de novo
 
         if acao == 'voltar':
 
@@ -141,6 +142,14 @@ def quiz():
             session['top_5'] = top_5
             session['mencao'] = mencao
             session['empatados'] = empatados
+
+            # limpa um desempate anterior, caso a pessoa reenvie a última etapa
+            session.pop('vencedor_desempate', None)
+            session['nao_reclamado'] = nao_reclamado(respostas)
+
+            if session['nao_reclamado']:
+                session['empatados'] = []
+                return redirect(url_for('revelacao'))
 
             if empatados:
                 return redirect(url_for('desempate'))
@@ -186,7 +195,7 @@ def montar_afinidade(mencao_id):
 
 
 def montar_contexto_resultado(respostas, vencedor_desempate=None, chale_forcado=None):
-    top_5, mencao, empatados = calcular_ganhador(respostas)
+    top_5, _, empatados = calcular_ganhador(respostas)
 
     if vencedor_desempate:
         vencedor_id = str(int(vencedor_desempate))
@@ -206,8 +215,10 @@ def montar_contexto_resultado(respostas, vencedor_desempate=None, chale_forcado=
     chale_id_final = chale_principal["id"]
     dados_deus = RESULTADOS[chale_id_final]
 
+    # calculada em cima do vencedor final, inclusive o do desempate
+    mencao = descobrir_mencao(chale_id_final, respostas)
     afinidade_especial = None
-    if mencao and str(int(mencao[0])) != chale_id_final:
+    if mencao:
         afinidade_especial = montar_afinidade(str(int(mencao[0])))
 
     maior_pct = max((pct for _, _, pct in top_5), default=1) or 1
@@ -236,11 +247,19 @@ def montar_contexto_resultado(respostas, vencedor_desempate=None, chale_forcado=
     }
 
 
+def tentativa_concluida():
+    # todas respondidas E última etapa enviada com "continuar"
+    respostas = session.get("respostas") or {}
+    todas = {p["id"] for p in perguntas}
+    return set(respostas) == todas and "nao_reclamado" in session
+
+
 @app.route("/revelacao")
 def revelacao():
-    respostas = session.get("respostas")
-    if not respostas:
-        return redirect(url_for("index"))
+    if not tentativa_concluida():
+        # quem está no meio do quiz volta para onde parou
+        return redirect(url_for("quiz"))
+    respostas = session["respostas"]
     empatados = session.get("empatados") or []
     if empatados:
         return redirect(url_for("desempate"))
@@ -253,10 +272,13 @@ def revelacao():
     return render_template("resultado.html", **contexto)
 
 
+
 @app.route("/reclamado")
 def pre_revelacao():
-    if not session.get("respostas"):
-        return redirect(url_for("index"))
+    if not tentativa_concluida():
+        return redirect(url_for("quiz"))
+    if session.get("empatados"):
+        return redirect(url_for("desempate"))
     return render_template("pre_revelacao.html")
 
 
@@ -285,107 +307,8 @@ def desempate():
 
     return render_template("desempate.html", **pergunta)
 
-
-# ==================================================================
-#  ROTA TEMPORÁRIA: PREVIEW DOS DEUSES (só para testar o visual)
-#  No site de verdade, o deus só é revelado no fim do quiz.
-#  Para remover: apague este bloco inteiro, até o "FIM DO PREVIEW",
-#  e troque o endereço no final do arquivo.
-# ==================================================================
-
-def _respostas_simuladas_para_slug(slug):
-    rng = random.Random(slug)
-    return {p["id"]: rng.choice([-2, -1, 0, 1, 2]) for p in perguntas}
-
-
-def _montar_preview_deus(slug):
-    chale_principal = CHALES_POR_SLUG[slug]
-    respostas_sim = _respostas_simuladas_para_slug(slug)
-    return montar_contexto_resultado(respostas_sim, chale_forcado=chale_principal)
-
-
-@app.route("/preview-deuses")
-def preview_deuses():
-    chales = sorted(CHALES_POR_SLUG.values(), key=lambda c: str(c["numero"]).zfill(2))
-    cartoes = "".join(
-        f'<a href="/preview/{c["slug"]}"><small>Chalé {c["numero"]}</small>{c["nome"]}</a>'
-        for c in chales
-    )
-    estilo = """
-        body { margin: 0; padding: 32px 16px; background: #172820; color: #F0E4CE;
-               font-family: Georgia, serif; text-align: center; }
-        h1 { color: #D9AD63; margin: 0 0 8px; }
-        .aviso { display: inline-block; border: 1px dashed #D3865A; color: #D3865A;
-                 border-radius: 8px; padding: 6px 12px; font-family: sans-serif; font-size: 13px; }
-        nav { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-              gap: 12px; max-width: 760px; margin: 24px auto 0; }
-        nav a { display: block; padding: 16px 8px; background: #33281F; color: #F0E4CE;
-                border: 1px solid #D9AD6355; border-radius: 12px; text-decoration: none; font-size: 20px; }
-        nav a:hover, nav a:focus-visible { border-color: #D9AD63; }
-        small { display: block; color: #D9AD63; font: 12px sans-serif; margin-bottom: 4px; }
-    """
-    return (
-        '<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">'
-        '<meta name="viewport" content="width=device-width, initial-scale=1">'
-        f"<title>Preview temporário</title><style>{estilo}</style></head><body>"
-        "<h1>Preview dos Chalés</h1>"
-        '<p class="aviso">Página temporária de teste, não faz parte do quiz</p>'
-        f"<nav>{cartoes}</nav>"
-        "<h1 style='margin-top:32px'>Outras telas</h1><nav>"
-        '<a href="/preview-chamado">O chamado</a>'
-        '<a href="/preview-desempate">Desempate</a>'
-        '<a href="/preview-mencao/hera">Menção: Hera</a>'
-        '<a href="/preview-mencao/artemis">Menção: Ártemis</a>'
-        "</nav></body></html>"
-    )
-
-
-@app.route("/preview/<slug>")
-def preview_chale(slug):
-    if slug not in CHALES_POR_SLUG:
-        abort(404)
-    contexto = _montar_preview_deus(slug)
-    return render_template("resultado.html", **contexto)
-
-@app.route("/preview-nao-reclamado")
-def preview_nao_reclamado():
-    return render_template("nao_reclamado.html")
-
-def _sessao_de_teste():
-    session.clear()
-    session["respostas"] = _respostas_simuladas_para_slug("teste")
-
-
-@app.route("/preview-desempate")
-def preview_desempate():
-    _sessao_de_teste()
-    session["empatados"] = ["5", "7", "9"]
-    return redirect(url_for("desempate"))
-
-
-@app.route("/preview-chamado")
-def preview_chamado():
-    _sessao_de_teste()
-    return redirect(url_for("pre_revelacao"))
-
-
-@app.route("/preview-mencao/<nome>")
-def preview_mencao(nome):
-    ids = {"hera": "2", "artemis": "8"}
-    if nome not in ids:
-        abort(404)
-    session["genero"] = "feminino"
-    contexto = _montar_preview_deus("zeus")
-    contexto["afinidade_especial"] = montar_afinidade(ids[nome])
-    return render_template("resultado.html", **contexto)
-
-
-# ======================== FIM DO PREVIEW ==========================
-
-
 if __name__ == "__main__":
-    # TEMPORÁRIO: sem o preview, use "http://127.0.0.1:5000/"
-    url = "http://127.0.0.1:5000/preview-deuses"
+    url = "http://127.0.0.1:5000/"
     if os.environ.get("WERKZEUG_RUN_MAIN") != "true":
         threading.Timer(1.0, lambda: webbrowser.open(url)).start()
     app.run(debug=True)

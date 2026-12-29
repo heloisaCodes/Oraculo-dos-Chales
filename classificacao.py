@@ -54,40 +54,65 @@ def resolver_desempate(empatados_ids, escolha):
         return escolha
     return 0   
 
-def descobrir_mencao(primeiro_chale, primeira_pontuacao, chales_normalizados):
-    ordenacao_pelas_diferencas= sorted(
-        chales_normalizados.items(),
-        key=lambda par: abs(primeira_pontuacao - par[1])#ordeno pela diferenças entre o primeiro lugar e as outras posições pra deixar em ordem ja
-    )
-    ordenacao_pelas_diferencas.remove((primeiro_chale, primeira_pontuacao))#tiro o primeiro lugar pq ele sempre e o primeiro 
+MARGEM_MENCAO = 0.25
+PONTUACAO_MINIMA_MENCAO = 2
+CONTRIBUICOES_MINIMAS_MENCAO = 3
+TOLERANCIA = 1e-9  # evita erro de arredondamento nas comparações
 
-    if math.isclose(primeira_pontuacao, ordenacao_pelas_diferencas[0][1], rel_tol=0, abs_tol=0.25):#vejo se o primeiro das menor diferença se enquadra
-        return ordenacao_pelas_diferencas[0][0]
-    return False
+def normalizar_pontuacoes(respostas):
+    somas = {str(i): 0 for i in range(1, 21)}
+    quadrados = {str(i): 0 for i in range(1, 21)}
+    for id_pergunta, ponto in respostas.items():
+        for chale, peso in pesos[id_pergunta].items():
+            somas[chale] += ponto * peso
+            quadrados[chale] += peso ** 2
+    return {
+        chale: somas[chale] / math.sqrt(quadrados[chale]) if quadrados[chale] else 0
+        for chale in somas
+    }
+
+def descobrir_mencao(vencedor, respostas):
+    """Chamar só com o vencedor já definido (direto ou pelo desempate).
+    Devolve (id, porcentagem) ou False. Hera e Ártemis também concorrem."""
+    pontuacoes = normalizar_pontuacoes(respostas)
+
+    dentro_da_margem = [
+        chale for chale, pontuacao in pontuacoes.items()
+        if chale != vencedor
+        and abs(pontuacoes[vencedor] - pontuacao) <= MARGEM_MENCAO + TOLERANCIA
+    ]
+    if len(dentro_da_margem) != 1:
+        return False
+    candidato = dentro_da_margem[0]
+
+    if pontuacoes[candidato] < PONTUACAO_MINIMA_MENCAO - TOLERANCIA:
+        return False
+
+    contribuicoes = sum(
+        1 for id_pergunta, ponto in respostas.items()
+        if ponto * pesos[id_pergunta].get(candidato, 0) > 0
+    )
+    if contribuicoes < CONTRIBUICOES_MINIMAS_MENCAO:
+        return False
+
+    return candidato, para_porcentagem(pontuacoes[candidato])
 
 def preencher_respostas(respostas,resultado_pergunta): #esse respostas e o dicionario q tbm e o flask que cria um pra cada pessoa
     for id_pergunta,ponto in resultado_pergunta.items():
         respostas[id_pergunta] = int(ponto)
     return respostas
 
+def nao_reclamado(respostas):
+    """True quando nenhum possível progenitor tem pontuação positiva."""
+    pontuacoes = normalizar_pontuacoes(respostas)
+    maior = max(
+        pontuacao for chale, pontuacao in pontuacoes.items()
+        if resultados[chale]["pode_ser_progenitor"]
+    )
+    return maior <= TOLERANCIA
+
 def calcular_ganhador(respostas):
-    chales_pontuacao = {str(i): 0 for i in range(1, 21)}
-    chales_quadrados = {str(i): 0 for i in range(1, 21)}
-
-
-    for id_pergunta,ponto in respostas.items():
-        for chale,peso in pesos[id_pergunta].items():
-            chales_pontuacao[chale] += ponto  * peso
-            chales_quadrados[chale] += peso ** 2
-
-    chales_normalizados = {}
-    for chale in chales_pontuacao:
-        denominador = math.sqrt(chales_quadrados[chale])
-
-        if denominador > 0:
-            chales_normalizados[chale] = chales_pontuacao[chale] / denominador
-        else:
-            chales_normalizados[chale] = 0
+    chales_normalizados = normalizar_pontuacoes(respostas)
 
     chales_permitidos= {
         chale : pontuacao
@@ -114,11 +139,10 @@ def calcular_ganhador(respostas):
         for i, (chale, pontuacao) in enumerate(ranking[:5])
     ]
 
+    # com empate, a menção só é calculada depois do desempate
     mencao = False
-    if len(empatados) < 3:
-        mencao = descobrir_mencao(primeiro_chale, primeira_pontuacao, chales_normalizados)
-        if mencao:
-            mencao = (mencao, para_porcentagem(chales_normalizados[mencao]))
+    if len(empatados) == 1:
+        mencao = descobrir_mencao(primeiro_chale, respostas)
     if len(empatados) == 1:
         empatados = []
     return top_5, mencao, empatados

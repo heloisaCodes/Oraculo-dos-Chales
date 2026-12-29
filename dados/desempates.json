@@ -10,7 +10,6 @@
       "cenario": "Você participa de uma experiência diferente de tudo aquilo a que está acostumado. Ao longo dela, encontra desafios, conhece pessoas e tem liberdade para explorar novas ideias.",
       "pergunta": "Ao recordar essa experiência, o que faria você sentir que ela realmente valeu a pena?",
       "alternativas": {
-        "5": "Ter enfrentado algo que inicialmente me intimidava, sem recuar diante da dificuldade.",
         "7": "Ter encontrado uma maneira de expressar algo que antes eu não conseguia transmitir.",
         "9": "Ter conseguido transformar uma ideia em algo concreto por meio do meu próprio esforço.",
         "14": "Ter vivido conversas em que pude compreender outras pessoas e também me sentir compreendido.",
@@ -24,7 +23,6 @@
       "pergunta": "Qual destes resultados lhe proporcionaria maior satisfação?",
       "alternativas": {
         "3": "Saber que permaneci ao lado das pessoas importantes para mim, mesmo nos momentos mais difíceis.",
-        "4": "Ver como aquilo de que cuidamos se desenvolveu ao longo do tempo.",
         "10": "Perceber que os vínculos entre mim e as outras pessoas se tornaram mais profundos.",
         "16": "Perceber que cada pessoa recebeu o reconhecimento correspondente à sua contribuição.",
         "17": "Ter alcançado um resultado que superou aquilo que eu acreditava ser capaz de conquistar.",
@@ -39,6 +37,17 @@
       "alternativas": {
         "1": "Saber que minhas decisões ajudaram a definir o rumo que levou o grupo ao resultado.",
         "18": "Saber que minha presença ajudou outras pessoas a se sentirem confiantes para contribuir."
+      }
+    },
+    {
+      "id": "D004",
+      "soma_quadrados_pesos": 11,
+      "cenario": "Imagine que você atravessou um período exigente, cheio de responsabilidades e imprevistos. Agora que ele passou, você tem um momento tranquilo para olhar para trás.",
+      "pergunta": "O que faria você sentir que atravessou bem esse período?",
+      "alternativas": {
+        "4": "Ver que aquilo de que cuidei com paciência continuou crescendo, mesmo nos dias difíceis.",
+        "5": "Saber que encarei de frente o que precisava ser enfrentado, mesmo sentindo medo.",
+        "15": "Ter conseguido preservar a calma e um espaço só meu para descansar e imaginar."
       }
     }
   ]

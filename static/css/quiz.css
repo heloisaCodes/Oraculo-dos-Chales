@@ -185,3 +185,112 @@
   .cen-estabulos-de-pegasos .quiz__cenario { background: var(--chao); }
   .cen-estabulos-de-pegasos .quiz__cenario > img { transform: translate(-50%, calc(var(--altura-arte) * -0.2)); }
 }
+
+/* ===== Emenda entre o céu da página e o topo das ilustrações ===== */
+/* Fundo da página = cor do topo visível de cada imagem (medida no arquivo). */
+.quiz.cen-arco-e-flecha { --ceu-topo: #1c3124; --chao: #162f22; }
+.quiz.cen-estabulos-de-pegasos { --ceu-topo: #243a3b; --chao: #11271d; }
+.quiz.cen-quadra-de-volei { --ceu-topo: #0d3f3e; --chao: #725829; }
+.quiz.cen-artes-e-artesanato { --ceu-topo: #192f24; --chao: #15271d; }
+.quiz.cen-praia { --ceu-topo: #102e39; --chao: #30291c; }
+.quiz.cen-colina-meio-sangue { --ceu-topo: #0f2f24; --chao: #0b291e; }
+.quiz.cen-arsenal { --ceu-topo: #17312b; --chao: #1c2f22; }
+.quiz.cen-forja { --ceu-topo: #233322; --chao: #1e2d1a; }
+.quiz.cen-arena-de-combate { --ceu-topo: #172530; --chao: #232b20; }
+.quiz.cen-casa-grande { --ceu-topo: #1c2e3b; --chao: #1c2f29; }
+.quiz.cen-parede-de-escalada { --ceu-topo: #162f24; --chao: #11291f; }
+@media (min-width: 768px) {
+  .quiz.cen-arco-e-flecha { --ceu-topo: #40422e; --chao: #163021; }
+  .quiz.cen-estabulos-de-pegasos { --ceu-topo: #22393a; --chao: #11271d; }
+  .quiz.cen-quadra-de-volei { --ceu-topo: #174f48; --chao: #c89341; }
+  .quiz.cen-artes-e-artesanato { --ceu-topo: #23392b; --chao: #4d3821; }
+  .quiz.cen-praia { --ceu-topo: #163944; --chao: #30291c; }
+  .quiz.cen-colina-meio-sangue { --ceu-topo: #113024; --chao: #173a25; }
+  .quiz.cen-arsenal { --ceu-topo: #18322c; --chao: #4c3d23; }
+  .quiz.cen-forja { --ceu-topo: #243423; --chao: #3e3922; }
+  .quiz.cen-arena-de-combate { --ceu-topo: #172530; --chao: #584931; }
+  .quiz.cen-casa-grande { --ceu-topo: #1c2e3b; --chao: #1c2e2a; }
+  .quiz.cen-parede-de-escalada { --ceu-topo: #1a3326; --chao: #253c2c; }
+}
+/* Uma transição só, no contêiner: as máscaras por imagem saem. */
+.quiz.cen-arco-e-flecha .quiz__cenario > img,
+.quiz.cen-estabulos-de-pegasos .quiz__cenario > img,
+.quiz.cen-quadra-de-volei .quiz__cenario > img,
+.quiz.cen-artes-e-artesanato .quiz__cenario > img,
+.quiz.cen-praia .quiz__cenario > img,
+.quiz.cen-colina-meio-sangue .quiz__cenario > img,
+.quiz.cen-arsenal .quiz__cenario > img,
+.quiz.cen-forja .quiz__cenario > img,
+.quiz.cen-arena-de-combate .quiz__cenario > img,
+.quiz.cen-casa-grande .quiz__cenario > img,
+.quiz.cen-parede-de-escalada .quiz__cenario > img {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+.quiz.cen-arco-e-flecha .quiz__base::before,
+.quiz.cen-estabulos-de-pegasos .quiz__base::before,
+.quiz.cen-quadra-de-volei .quiz__base::before,
+.quiz.cen-artes-e-artesanato .quiz__base::before,
+.quiz.cen-praia .quiz__base::before,
+.quiz.cen-colina-meio-sangue .quiz__base::before,
+.quiz.cen-arsenal .quiz__base::before,
+.quiz.cen-forja .quiz__base::before,
+.quiz.cen-arena-de-combate .quiz__base::before,
+.quiz.cen-casa-grande .quiz__base::before,
+.quiz.cen-parede-de-escalada .quiz__base::before {
+  background-image: linear-gradient(to bottom, transparent 55%, var(--chao) 92%);
+}
+.quiz .quiz__cenario {
+  -webkit-mask-image: linear-gradient(to bottom, transparent, black 36px);
+  mask-image: linear-gradient(to bottom, transparent, black 36px);
+}
+@media (min-width: 768px) and (max-width: 2000px) {
+  .quiz .quiz__cenario {
+    -webkit-mask-image: linear-gradient(to bottom, transparent, black 40px);
+    mask-image: linear-gradient(to bottom, transparent, black 40px);
+  }
+}
+.cen-parede-de-escalada .quiz__cenario > img { object-position: center 30%; }
+@media (max-width: 767px) {
+  .cen-parede-de-escalada .quiz__cenario > img { object-position: 80% center; }
+}
+/* Arco: o topo visível é mais claro; o céu começa escuro e chega nessa cor. */
+@media (min-width: 768px) {
+  .quiz.cen-arco-e-flecha {
+    background: linear-gradient(to bottom, #1c3124 20%, #40422e calc(100% - var(--altura-cenario)));
+  }
+}
+
+/* Topos altos (árvore, telhado, escaladora): menos corte em cima no computador. */
+@media (min-width: 768px) {
+  .quiz.cen-artes-e-artesanato .quiz__cenario > img { object-position: center 18%; }
+  .quiz.cen-colina-meio-sangue .quiz__cenario > img { object-position: center 0%; }
+  .quiz.cen-parede-de-escalada .quiz__cenario > img { object-position: center 18%; }
+}
+/* Os três que eram SVG, agora como imagem. */
+.quiz.cen-anfiteatro .quiz__cenario > img,
+.quiz.cen-lago-de-canoagem .quiz__cenario > img,
+.quiz.cen-pavilhao-de-refeicoes .quiz__cenario > img { object-position: center 35%; }
+/* Artes, Colina e Escalada no computador: caixa mais alta e arte presa no topo,
+   para não cortar a árvore nem a escaladora. */
+@media (min-width: 768px) {
+  .quiz.cen-artes-e-artesanato,
+  .quiz.cen-colina-meio-sangue { --altura-cenario: clamp(360px, 26.5vw, 530px); }
+  .quiz.cen-parede-de-escalada { --altura-cenario: clamp(400px, 30vw, 600px); }
+  .quiz.cen-artes-e-artesanato .quiz__base,
+  .quiz.cen-colina-meio-sangue .quiz__base,
+  .quiz.cen-parede-de-escalada .quiz__base { min-height: calc(var(--altura-cenario) * .85); }
+  .quiz.cen-artes-e-artesanato .quiz__cenario > img,
+  .quiz.cen-colina-meio-sangue .quiz__cenario > img,
+  .quiz.cen-parede-de-escalada .quiz__cenario > img { object-position: center top; }
+}
+
+/* Artes no computador: a arte começa abaixo das respostas. */
+@media (min-width: 768px) {
+  .quiz.cen-artes-e-artesanato .quiz__base { min-height: var(--altura-cenario); }
+}
+
+/* Artes: imagem nova, mais alta (2172x864), com a copa completa. */
+@media (min-width: 768px) {
+  .quiz.cen-artes-e-artesanato { --altura-cenario: clamp(380px, 32.5vw, 650px); }
+}

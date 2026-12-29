@@ -6,92 +6,92 @@
 }
 
 .quiz.cen-arco-e-flecha {
-  --ceu-topo: color-mix(in srgb, var(--azul-meia-noite) 7%, var(--verde-noturno));
+  --ceu-topo: var(--verde-noturno);
   --ceu-base: color-mix(in srgb, var(--verde-noturno) 30%, var(--laranja-fogueira)) /* verde-noturno + 70% laranja-fogueira */;
   --chao: var(--verde-noturno);
 }
 
 .quiz.cen-estabulos-de-pegasos {
-  --ceu-topo: color-mix(in srgb, var(--azul-meia-noite) 0%, var(--verde-noturno));
+  --ceu-topo: color-mix(in srgb, var(--verde-noturno) 97%, var(--dourado-celestial)) /* verde-noturno + dourado-celestial */;
   --ceu-base: color-mix(in srgb, var(--verde-noturno) 79%, var(--dourado-celestial)) /* verde-noturno + dourado-celestial */;
   --chao: color-mix(in srgb, var(--verde-noturno) 70%, var(--marrom-cartao)) /* verde-noturno + marrom-cartao */;
 }
 
 .quiz.cen-campo-de-morangos {
-  --ceu-topo: color-mix(in srgb, var(--azul-meia-noite) 14%, var(--verde-noturno));
+  --ceu-topo: color-mix(in srgb, var(--verde-noturno) 76%, var(--marrom-cartao) 24%);
   --ceu-base: #6B4F33; /* amostrado do topo da imagem, para o brilho do CSS combinar com o céu dela */
   --chao: color-mix(in srgb, var(--verde-noturno) 94%, var(--dourado-celestial) 6%); /* cor da base da imagem */
   --horizonte: .88;
 }
 
 .quiz.cen-quadra-de-volei {
-  --ceu-topo: color-mix(in srgb, var(--azul-meia-noite) 21%, var(--verde-noturno));
+  --ceu-topo: color-mix(in srgb, var(--verde-noturno) 65%, var(--azul-meia-noite)) /* verde-noturno + azul-meia-noite */;
   --ceu-base: color-mix(in srgb, var(--verde-noturno) 81%, var(--marfim)) /* verde-noturno + marfim */;
   --chao: color-mix(in srgb, var(--marrom-cartao) 85%, var(--dourado-celestial)) /* marrom-cartao + dourado-celestial */;
 }
 
 .quiz.cen-artes-e-artesanato {
-  --ceu-topo: color-mix(in srgb, var(--azul-meia-noite) 64%, var(--verde-noturno));
+  --ceu-topo: color-mix(in srgb, var(--verde-noturno) 96%, var(--dourado-celestial)) /* verde-noturno + dourado-celestial */;
   --ceu-base: color-mix(in srgb, var(--verde-noturno) 78%, var(--dourado-celestial)) /* verde-noturno + dourado-celestial */;
   --chao: var(--marrom-cartao);
 }
 
 .quiz.cen-parede-de-escalada {
-  --ceu-topo: color-mix(in srgb, var(--azul-meia-noite) 71%, var(--verde-noturno));
+  --ceu-topo: color-mix(in srgb, var(--verde-noturno) 80%, var(--marrom-cartao)) /* verde-noturno + marrom-cartao */;
   --ceu-base: color-mix(in srgb, var(--marrom-cartao) 83%, var(--dourado-celestial)) /* marrom-cartao + dourado-celestial */;
   --chao: color-mix(in srgb, var(--verde-noturno) 65%, var(--marrom-cartao)) /* verde-noturno + marrom-cartao */;
 }
 
 .quiz.cen-colina-meio-sangue {
-  --ceu-topo: color-mix(in srgb, var(--azul-meia-noite) 29%, var(--verde-noturno));
+  --ceu-topo: color-mix(in srgb, var(--verde-noturno) 65%, var(--marrom-cartao)) /* verde-noturno + marrom-cartao */;
   --ceu-base: color-mix(in srgb, var(--verde-noturno) 76%, var(--dourado-celestial)) /* verde-noturno + dourado-celestial */;
   --chao: var(--verde-noturno);
 }
 
 .quiz.cen-forja {
-  --ceu-topo: color-mix(in srgb, var(--azul-meia-noite) 36%, var(--verde-noturno));
+  --ceu-topo: color-mix(in srgb, var(--marrom-cartao) 65%, var(--verde-noturno)) /* marrom-cartao + verde-noturno */;
   --ceu-base: color-mix(in srgb, var(--marrom-cartao) 75%, var(--laranja-fogueira)) /* marrom-cartao + laranja-fogueira */;
   --chao: var(--marrom-cartao);
 }
 
 .quiz.cen-arsenal {
-  --ceu-topo: color-mix(in srgb, var(--azul-meia-noite) 43%, var(--verde-noturno));
+  --ceu-topo: color-mix(in srgb, var(--azul-meia-noite) 65%, var(--marrom-cartao)) /* azul-meia-noite + marrom-cartao */;
   --ceu-base: color-mix(in srgb, var(--marrom-cartao) 80%, var(--laranja-fogueira)) /* marrom-cartao + laranja-fogueira */;
   --chao: var(--marrom-cartao);
 }
 
 .quiz.cen-anfiteatro {
-  --ceu-topo: color-mix(in srgb, var(--azul-meia-noite) 57%, var(--verde-noturno));
+  --ceu-topo: color-mix(in srgb, var(--azul-meia-noite) 80%, var(--marrom-cartao)) /* azul-meia-noite + marrom-cartao */;
   --ceu-base: color-mix(in srgb, var(--azul-meia-noite) 80%, var(--dourado-celestial)) /* azul-meia-noite + dourado-celestial */;
   --chao: var(--verde-noturno);
 }
 
 .quiz.cen-lago-de-canoagem {
-  --ceu-topo: color-mix(in srgb, var(--azul-meia-noite) 93%, var(--verde-noturno));
+  --ceu-topo: var(--azul-meia-noite);
   --ceu-base: color-mix(in srgb, var(--azul-meia-noite) 77%, var(--laranja-fogueira)) /* azul-meia-noite + laranja-fogueira */;
   --chao: var(--azul-meia-noite);
 }
 
 .quiz.cen-praia {
-  --ceu-topo: color-mix(in srgb, var(--azul-meia-noite) 50%, var(--verde-noturno));
+  --ceu-topo: color-mix(in srgb, var(--azul-meia-noite) 85%, var(--marrom-cartao)) /* azul-meia-noite + marrom-cartao */;
   --ceu-base: color-mix(in srgb, var(--azul-meia-noite) 85%, var(--laranja-fogueira)) /* azul-meia-noite + laranja-fogueira */;
   --chao: color-mix(in srgb, var(--azul-meia-noite) 70%, var(--marrom-cartao)) /* azul-meia-noite + marrom-cartao */;
 }
 
 .quiz.cen-casa-grande {
-  --ceu-topo: color-mix(in srgb, var(--azul-meia-noite) 86%, var(--verde-noturno));
+  --ceu-topo: var(--azul-meia-noite);
   --ceu-base: color-mix(in srgb, var(--azul-meia-noite) 88%, var(--marfim)) /* azul-meia-noite + marfim */;
   --chao: color-mix(in srgb, var(--azul-meia-noite) 60%, var(--verde-noturno)) /* azul-meia-noite + verde-noturno */;
 }
 
 .quiz.cen-arena-de-combate {
-  --ceu-topo: color-mix(in srgb, var(--azul-meia-noite) 79%, var(--verde-noturno));
+  --ceu-topo: var(--azul-meia-noite);
   --ceu-base: color-mix(in srgb, var(--azul-meia-noite) 65%, var(--verde-noturno)) /* azul-meia-noite + verde-noturno */;
   --chao: var(--azul-meia-noite);
 }
 
 .quiz.cen-pavilhao-de-refeicoes {
-  --ceu-topo: color-mix(in srgb, var(--azul-meia-noite) 100%, var(--verde-noturno));
+  --ceu-topo: var(--azul-meia-noite);
   --ceu-base: color-mix(in srgb, var(--azul-meia-noite) 85%, var(--verde-noturno)) /* azul-meia-noite + verde-noturno */;
   --chao: color-mix(in srgb, var(--azul-meia-noite) 75%, var(--verde-noturno)) /* azul-meia-noite + verde-noturno */;
 }
@@ -154,4 +154,29 @@
     color-mix(in srgb, var(--ceu-base) 40%, transparent) calc(var(--crista) - 25px),
     var(--ceu-base) var(--crista),
     var(--chao) var(--plano), var(--chao) 100%);
+}
+
+/* Pavilhão, Lago, Anfiteatro e Escalada: o horizonte já faz parte do SVG.
+   --chao repete a cor da borda inferior de cada arte. */
+.quiz.cen-pavilhao-de-refeicoes { --chao: #17262a; }
+.quiz.cen-lago-de-canoagem { --chao: #15262e; }
+.quiz.cen-anfiteatro { --chao: #17251f; }
+.quiz.cen-parede-de-escalada { --chao: #172e27; }
+.quiz.cen-pavilhao-de-refeicoes .quiz__base::before,
+.quiz.cen-lago-de-canoagem .quiz__base::before,
+.quiz.cen-anfiteatro .quiz__base::before,
+.quiz.cen-parede-de-escalada .quiz__base::before {
+  background-image: linear-gradient(to bottom, transparent 55%, var(--chao) 92%);
+}
+/* Telas largas: desce a arte para o recorte não cortar o topo (o chão liso fica de fora). */
+@media (min-width: 768px) {
+  .cen-pavilhao-de-refeicoes .quiz__cenario > svg,
+  .cen-lago-de-canoagem .quiz__cenario > svg,
+  .cen-anfiteatro .quiz__cenario > svg,
+  .cen-parede-de-escalada .quiz__cenario > svg { height: 135%; bottom: -35%; }
+}
+@media (min-width: 768px) {
+  /* Sobe um pouco a fogueira e o braseiro para não ficarem atrás do botão. */
+  .cen-pavilhao-de-refeicoes .quiz__cenario > svg,
+  .cen-anfiteatro .quiz__cenario > svg { bottom: -23%; }
 }
