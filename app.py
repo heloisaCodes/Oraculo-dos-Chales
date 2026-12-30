@@ -2,7 +2,7 @@ import os
 import random
 import threading
 import webbrowser
-from dados import carregar_json
+from dados import carregar_json, carregar_chales_indexados
 from dotenv import load_dotenv
 from flask import Flask, render_template, session, redirect, url_for, abort, request
 from math import ceil
@@ -15,7 +15,7 @@ from classificacao import escolher_pergunta, resolver_desempate, descobrir_menca
 load_dotenv()
 
 
-app = Flask(__name__) #cria a aplicação flask
+app = Flask(__name__, static_folder="public/static", static_url_path="/static")
 app.config["SECRET_KEY"] = os.environ["SECRET_KEY"]
 
 
@@ -94,6 +94,13 @@ def quiz():
 
 
     if request.method == 'POST':
+        
+        etapa_form = request.form.get('etapa', type=int)
+        if etapa_form and 1 <= etapa_form <= etapa:
+            etapa = etapa_form
+            ids_etapa = selecionar_ids_etapa(ordem_perguntas, etapa)
+
+        acao = request.form.get('acao')
 
         acao = request.form.get('acao') 
         acoes = ['voltar', 'continuar']
@@ -165,10 +172,6 @@ def quiz():
     respostas=respostas
 )
 
-
-
-from classificacao import calcular_ganhador
-from dados import carregar_chales_indexados
 
 _, CHALES_POR_ID, CHALES_POR_SLUG = carregar_chales_indexados()
 
@@ -284,6 +287,10 @@ def pre_revelacao():
 
 @app.route("/desempate", methods=["GET", "POST"])
 def desempate():
+    
+    if not tentativa_concluida():
+        return redirect(url_for("quiz"))
+    
     empatados = session.get("empatados") or []
     if not empatados:
         return redirect(url_for("revelacao"))

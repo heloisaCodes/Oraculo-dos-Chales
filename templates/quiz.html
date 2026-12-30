@@ -30,6 +30,7 @@
     </defs>
   </svg>
   <form class="quiz__form" method="post" action="{{ url_for('quiz') }}" data-quiz-form>
+    <input type="hidden" name="etapa" value="{{ etapa }}">
     {% if csrf_token is defined %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endif %}
     <input type="hidden" name="etapa" value="{{ etapa }}">
     {# 01 — Navegação e progresso. #}

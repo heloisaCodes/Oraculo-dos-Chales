@@ -1,15 +1,9 @@
 import math
-import json
-from pathlib import Path
+from dados import carregar_json
 
-#importações do json
-pasta_dados = Path(__file__).parent / "dados"
-with (pasta_dados / "resultados.json").open("r", encoding="utf-8") as arquivo:
-    resultados = json.load(arquivo)
-with (pasta_dados / "perguntas.json").open("r", encoding="utf-8") as arquivo:
-    perguntas = json.load(arquivo)
-with (pasta_dados / "desempates.json").open("r", encoding="utf-8") as arquivo:
-    desempates = json.load(arquivo)
+resultados = carregar_json("resultados.json")
+perguntas = carregar_json("perguntas.json")
+desempates = carregar_json("desempates.json")
 
 #estrutura utilizada para todas as pessoas
 pesos = {}
