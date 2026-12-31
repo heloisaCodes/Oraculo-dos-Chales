@@ -69,28 +69,28 @@ def descobrir_mencao(vencedor, respostas):
     """Chamar só com o vencedor já definido (direto ou pelo desempate).
     Devolve (id, porcentagem) ou False. Hera e Ártemis também concorrem."""
     pontuacoes = normalizar_pontuacoes(respostas)
+    validos = []
+    for chale, pontuacao in pontuacoes.items():
+        distancia = abs(pontuacoes[vencedor] - pontuacao)
+        contribuicoes = sum(
+            1 for id_pergunta, ponto in respostas.items()
+            if ponto * pesos[id_pergunta].get(chale, 0) > 0
+        )
+        if (chale != vencedor
+                and distancia <= MARGEM_MENCAO + TOLERANCIA
+                and pontuacao >= PONTUACAO_MINIMA_MENCAO - TOLERANCIA
+                and contribuicoes >= CONTRIBUICOES_MINIMAS_MENCAO):
+            validos.append((distancia, chale))
 
-    dentro_da_margem = [
-        chale for chale, pontuacao in pontuacoes.items()
-        if chale != vencedor
-        and abs(pontuacoes[vencedor] - pontuacao) <= MARGEM_MENCAO + TOLERANCIA
-    ]
-    if len(dentro_da_margem) != 1:
+    if not validos:
         return False
-    candidato = dentro_da_margem[0]
-
-    if pontuacoes[candidato] < PONTUACAO_MINIMA_MENCAO - TOLERANCIA:
+    
+    validos.sort()
+    if len(validos) > 1 and validos[1][0] - validos[0][0] <= TOLERANCIA:
         return False
-
-    contribuicoes = sum(
-        1 for id_pergunta, ponto in respostas.items()
-        if ponto * pesos[id_pergunta].get(candidato, 0) > 0
-    )
-    if contribuicoes < CONTRIBUICOES_MINIMAS_MENCAO:
-        return False
+    candidato = validos[0][1]
 
     return candidato, para_porcentagem(pontuacoes[candidato])
-
 
 def nao_reclamado(respostas):
     """True quando nenhum possível progenitor tem pontuação positiva."""
@@ -129,11 +129,15 @@ def calcular_ganhador(respostas):
     pct_lider = max(
         50 + 50 * primeira_pontuacao / maximo_possivel(chale) for chale in empatados
     )
-    top_5 = [
-        (f"{i + 1}º posição", chale,
-         round(pct_lider * (ESCALA + pontuacao) / (ESCALA + primeira_pontuacao)))
-        for i, (chale, pontuacao) in enumerate(ranking[:5])
-    ]
+    teto = math.floor(pct_lider + 1e-9)
+    top_5 = []
+    for i, (chale, pontuacao) in enumerate(ranking[:5]):
+        pct = math.floor(
+            pct_lider * (ESCALA + pontuacao) / (ESCALA + primeira_pontuacao) + 1e-9
+        )
+        if chale not in empatados:
+            pct = min(pct, teto - 1)
+        top_5.append((f"{i + 1}º posição", chale, pct))
 
     # com empate, a menção só é calculada depois do desempate
     mencao = False

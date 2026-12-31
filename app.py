@@ -200,6 +200,8 @@ def montar_contexto_resultado(respostas, vencedor_desempate=None,):
             top_5,
             key=lambda item: (0 if str(int(item[1])) == vencedor_id else 1, -item[2]),
         )
+        teto = top_5[0][2] - 1
+        top_5 = top_5[:1] + [(pos, chale, min(pct, teto)) for pos, chale, pct in top_5[1:]]
     else:
         vencedor_id = str(int(top_5[0][1]))
 
