@@ -277,8 +277,8 @@
                     "Q099"
                 ]
             },
-            "ponderacao": {
-                "nome": "Ponderacao",
+            "Poderação": {
+                "nome": "Poderação",
                 "perguntas": [
                     "Q107"
                 ]
@@ -295,7 +295,7 @@
             "engenhosidade",
             "curiosidade",
             "controle",
-            "ponderacao",
+            "Poderação",
             "inventividade"
         ],
         "combinacoes_narrativas": [
@@ -464,8 +464,8 @@
                     "Q023"
                 ]
             },
-            "persuasao": {
-                "nome": "Persuasao",
+            "Persuasão": {
+                "nome": "Persuasão",
                 "perguntas": [
                     "Q139"
                 ]
@@ -479,7 +479,7 @@
         },
         "prioridade_narrativa": [
             "afetividade",
-            "persuasao",
+            "Persuasão",
             "sensibilidade",
             "envolvimento_afetivo",
             "lealdade"
@@ -513,8 +513,8 @@
                     "Q098"
                 ]
             },
-            "persuasao": {
-                "nome": "Persuasao",
+            "Persuasão": {
+                "nome": "Persuasão",
                 "perguntas": [
                     "Q139"
                 ]
@@ -541,7 +541,7 @@
         "prioridade_narrativa": [
             "engenhosidade",
             "espontaneidade",
-            "persuasao",
+            "Persuasão",
             "autonomia",
             "abertura",
             "sociabilidade"
@@ -755,8 +755,8 @@
                     "Q181"
                 ]
             },
-            "imersao": {
-                "nome": "Imersao",
+            "Imersão": {
+                "nome": "Imersão",
                 "perguntas": [
                     "Q222"
                 ]
@@ -784,7 +784,7 @@
             "reflexao_onirica",
             "devaneio",
             "imaginacao",
-            "imersao",
+            "Imersão",
             "solitude"
         ],
         "combinacoes_narrativas": [
@@ -816,8 +816,8 @@
                     "Q030"
                 ]
             },
-            "ponderacao": {
-                "nome": "Ponderacao",
+            "Poderação": {
+                "nome": "Poderação",
                 "perguntas": [
                     "Q107"
                 ]
@@ -839,7 +839,7 @@
             "proporcionalidade",
             "ressentimento",
             "justica",
-            "ponderacao",
+            "Poderação",
             "determinacao"
         ],
         "combinacoes_narrativas": [
@@ -1049,8 +1049,8 @@
                     "Q103"
                 ]
             },
-            "ponderacao": {
-                "nome": "Ponderacao",
+            "Poderação": {
+                "nome": "Poderação",
                 "perguntas": [
                     "Q107"
                 ]
@@ -1074,7 +1074,7 @@
             "intuicao",
             "curiosidade",
             "engenhosidade",
-            "ponderacao"
+            "Poderação"
         ],
         "combinacoes_narrativas": [
             {

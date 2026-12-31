@@ -32,7 +32,6 @@
   <form class="quiz__form" method="post" action="{{ url_for('quiz') }}" data-quiz-form>
     <input type="hidden" name="etapa" value="{{ etapa }}">
     {% if csrf_token is defined %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endif %}
-    <input type="hidden" name="etapa" value="{{ etapa }}">
     {# 01 — Navegação e progresso. #}
     <header class="quiz__topo">
       <button type="submit" name="acao" value="voltar" formnovalidate class="quiz__voltar" aria-label="Voltar à etapa anterior" {% if etapa == 1 %}disabled{% endif %}><svg width="24" height="24" aria-hidden="true"><use href="#seta-voltar"/></svg></button>

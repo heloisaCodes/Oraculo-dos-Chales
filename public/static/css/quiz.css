@@ -294,3 +294,60 @@
 @media (min-width: 768px) {
   .quiz.cen-artes-e-artesanato { --altura-cenario: clamp(380px, 32.5vw, 650px); }
 }
+
+/* ===== Anfiteatro: céu em degradê e arquibancada sem corte reto ===== */
+/* Céu: o brilho quente começa bem acima da arte e ela surge aos poucos. */
+.quiz.cen-anfiteatro .quiz__base::before {
+  background-image: linear-gradient(to bottom,
+    transparent 0%,
+    rgb(58 52 46 / .18) 16%,
+    rgb(58 52 46 / .55) 30%,
+    #39352f 41%,
+    var(--chao) 62%);
+}
+.quiz.cen-anfiteatro .quiz__cenario {
+  -webkit-mask-image: linear-gradient(to bottom, transparent, rgb(0 0 0 / .35) 12%, black 36%);
+  mask-image: linear-gradient(to bottom, transparent, rgb(0 0 0 / .35) 12%, black 36%);
+}
+/* Chão: os degraus se dissolvem antes da borda reta da ilustração. */
+.cen-anfiteatro .quiz__cenario::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 47%,
+    color-mix(in srgb, var(--chao) 65%, transparent) 54%,
+    var(--chao) 59%);
+  /* Abre um espaço no meio para o véu não cobrir a fogueira. */
+  -webkit-mask-image: radial-gradient(ellipse 70px 62px at 50% 50%, transparent 55%, black 100%);
+  mask-image: radial-gradient(ellipse 70px 62px at 50% 50%, transparent 55%, black 100%);
+}
+/* Celular: sobe a arte para a fogueira não ficar atrás do botão. */
+@media (max-width: 767px) {
+  .quiz.cen-anfiteatro .quiz__cenario { bottom: 36px; }
+}
+/* Telas largas: a arte é maior, então o véu e o espaço da fogueira mudam. */
+@media (min-width: 768px) {
+  .cen-anfiteatro .quiz__cenario::after {
+    background: linear-gradient(to bottom, transparent 58%,
+      color-mix(in srgb, var(--chao) 65%, transparent) 65%,
+      var(--chao) 71%);
+    -webkit-mask-image: radial-gradient(ellipse 130px 105px at 50% 61%, transparent 60%, black 100%);
+    mask-image: radial-gradient(ellipse 130px 105px at 50% 61%, transparent 60%, black 100%);
+  }
+}
+
+
+/* ===== Campo de Morangos: céu verde que esquenta até o horizonte, sem marrom ===== */
+.quiz.cen-campo-de-morangos { --ceu-topo: #233322; }
+.quiz.cen-campo-de-morangos .quiz__base::before {
+  background-image: linear-gradient(to bottom,
+    transparent 0%,
+    rgb(138 90 54 / .2) 20%,
+    rgb(138 90 54 / .7) 38%,
+    #8a5a36 47%,
+    var(--chao) 75%);
+}
+.quiz.cen-campo-de-morangos .quiz__cenario {
+  -webkit-mask-image: linear-gradient(to bottom, transparent, black 30%);
+  mask-image: linear-gradient(to bottom, transparent, black 30%);
+}

@@ -7,9 +7,9 @@ from dotenv import load_dotenv
 from flask import Flask, render_template, session, redirect, url_for, abort, request
 from math import ceil
 from questionario import selecionar_ids_etapa, pegar_afirmacoes, valida_respostas
-from classificacao import calcular_ganhador
+from classificacao import calcular_ganhador, escolher_pergunta, resolver_desempate, descobrir_mencao, nao_reclamado
 from perfil import montar_perfil, RESULTADOS
-from classificacao import escolher_pergunta, resolver_desempate, descobrir_mencao, nao_reclamado
+
 
 
 load_dotenv()
@@ -99,9 +99,6 @@ def quiz():
         if etapa_form and 1 <= etapa_form <= etapa:
             etapa = etapa_form
             ids_etapa = selecionar_ids_etapa(ordem_perguntas, etapa)
-
-        acao = request.form.get('acao')
-
         acao = request.form.get('acao') 
         acoes = ['voltar', 'continuar']
 
@@ -143,11 +140,8 @@ def quiz():
         else:
             if set(respostas) != set(ordem_perguntas):
                 abort(400)
+            _, _, empatados = calcular_ganhador(respostas)
 
-            top_5, mencao, empatados = calcular_ganhador(respostas)
-
-            session['top_5'] = top_5
-            session['mencao'] = mencao
             session['empatados'] = empatados
 
             # limpa um desempate anterior, caso a pessoa reenvie a última etapa
@@ -197,7 +191,7 @@ def montar_afinidade(mencao_id):
             "convite": convite, "mencao_neutra": mencao_neutra}
 
 
-def montar_contexto_resultado(respostas, vencedor_desempate=None, chale_forcado=None):
+def montar_contexto_resultado(respostas, vencedor_desempate=None,):
     top_5, _, empatados = calcular_ganhador(respostas)
 
     if vencedor_desempate:
@@ -213,8 +207,6 @@ def montar_contexto_resultado(respostas, vencedor_desempate=None, chale_forcado=
     if not chale_principal:
         chale_principal = next(iter(CHALES_POR_SLUG.values()))
 
-    if chale_forcado:
-        chale_principal = chale_forcado
     chale_id_final = chale_principal["id"]
     dados_deus = RESULTADOS[chale_id_final]
 

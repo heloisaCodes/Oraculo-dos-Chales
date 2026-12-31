@@ -1013,3 +1013,10 @@ body.pagina-resultado {
 }
 
 .especial__corpo p, .especial > p { color: var(--tema-texto); font-family: var(--fonte-narrativa); font-size: clamp(1.2rem, 4.5vw, 1.45rem); line-height: 1.4; }
+html[data-chale] { background-color: var(--tema-fundo); }
+
+/* Mantém o desenho de fundo à frente da cor da página */
+.resultado {
+  position: relative;
+  isolation: isolate;
+}

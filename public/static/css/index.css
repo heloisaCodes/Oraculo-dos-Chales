@@ -13,6 +13,11 @@
 }
 
 .inicio {
+  /* cores do degradê do céu e do chão */
+  --ceu-topo: #172727;
+  --ceu-horizonte: #3e3427;
+  --chao: #152920;
+
   display: flex;
   flex-direction: column;
   isolation: isolate;
@@ -328,4 +333,12 @@
     padding-bottom: 28px;
   }
   .abertura-narrativa { margin-top: 16px; }
+}
+
+/* botão laranja vivo da tela inicial */
+.formulario-inicio .botao--primario { background-color: var(--laranja-fogueira); }
+
+/* no celular, deixa as colinas aparecerem entre o botão e a assinatura */
+@media (max-width: 767px) {
+  .inicio__base > .cartao-assinatura { margin-top: 90px; }
 }

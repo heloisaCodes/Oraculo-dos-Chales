@@ -46,7 +46,7 @@ def escolher_pergunta(empatados_ids):
 def resolver_desempate(empatados_ids, escolha):
     if escolha in empatados_ids:
         return escolha
-    return 0   
+    return None
 
 MARGEM_MENCAO = 0.25
 PONTUACAO_MINIMA_MENCAO = 2
@@ -91,10 +91,6 @@ def descobrir_mencao(vencedor, respostas):
 
     return candidato, para_porcentagem(pontuacoes[candidato])
 
-def preencher_respostas(respostas,resultado_pergunta): #esse respostas e o dicionario q tbm e o flask que cria um pra cada pessoa
-    for id_pergunta,ponto in resultado_pergunta.items():
-        respostas[id_pergunta] = int(ponto)
-    return respostas
 
 def nao_reclamado(respostas):
     """True quando nenhum possível progenitor tem pontuação positiva."""
@@ -128,8 +124,14 @@ def calcular_ganhador(respostas):
         ]
 
     ranking = sorted(chales_permitidos.items(), key=lambda par: par[1], reverse=True)
+
+    # o 1º lugar é medido pelo máximo do próprio chalé
+    pct_lider = max(
+        50 + 50 * primeira_pontuacao / maximo_possivel(chale) for chale in empatados
+    )
     top_5 = [
-        (f"{i + 1}º posição", chale, para_porcentagem(pontuacao))
+        (f"{i + 1}º posição", chale,
+         round(pct_lider * (ESCALA + pontuacao) / (ESCALA + primeira_pontuacao)))
         for i, (chale, pontuacao) in enumerate(ranking[:5])
     ]
 
@@ -137,27 +139,5 @@ def calcular_ganhador(respostas):
     mencao = False
     if len(empatados) == 1:
         mencao = descobrir_mencao(primeiro_chale, respostas)
-    if len(empatados) == 1:
         empatados = []
     return top_5, mencao, empatados
-
-def reordenar_top3(top_3, vencedor):
-    if not vencedor:
-        return top_3
-
-    top_3_temp = []
-
-    for item in top_3:
-        if item[1] == vencedor:
-            top_3_temp.append(item)
-
-
-    for item in top_3:
-        if item[1] != vencedor:
-            top_3_temp.append(item)
-
-    top_3_final = []
-    for i in range(len(top_3_temp)):
-        top_3_final.append((f"{i + 1}º posição", top_3_temp[i][1], top_3_temp[i][2]))
-
-    return top_3_final

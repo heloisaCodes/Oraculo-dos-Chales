@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% block html_attrs %}data-chale="{{ chale.slug }}"{% endblock %}
 
 {% block title %}{{ chale.nome }} — Oráculo dos Chalés{% endblock %}
 

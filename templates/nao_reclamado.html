@@ -109,10 +109,7 @@
     </section>
     <p class="nr__narrativa nr__encerramento">Sua história não termina onde o mistério começa.</p>
     <div class="nr__acoes">
-      <form action="{{ url_for('iniciar_quiz') }}" method="post">
-        {% if csrf_token is defined %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endif %}
-        <button class="botao botao--primario" type="submit">Refazer o oráculo</button>
-      </form>
+      <a class="botao botao--primario" href="{{ url_for('index') }}">Refazer o oráculo</a>
     </div>
   </div>
   <div class="nr__paisagem" aria-hidden="true">

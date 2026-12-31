@@ -2,7 +2,9 @@
 (() => {
   const form = document.querySelector('[data-quiz-form]');
   if (!form) return;
-
+  const chao = getComputedStyle(document.querySelector('.quiz')).getPropertyValue('--chao').trim();
+  document.documentElement.style.backgroundColor = chao;
+  document.body.style.backgroundColor = chao;
   const grupos = [...form.querySelectorAll('[data-grupo]')];
   const continuar = form.querySelector('[data-continuar]');
 
