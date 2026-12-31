@@ -291,8 +291,10 @@ def desempate():
 
     pergunta = escolher_pergunta(empatados)
     if not pergunta:
+        # sem pergunta que cubra o empate: não escolhe um chalé arbitrariamente
         session["empatados"] = []
-        return redirect(url_for("pre_revelacao"))
+        session["nao_reclamado"] = True
+        return redirect(url_for("revelacao"))
 
     if request.method == "POST":
         escolha = request.form.get("escolha")

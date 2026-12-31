@@ -92,8 +92,14 @@ def descobrir_mencao(vencedor, respostas):
 
     return candidato, para_porcentagem(pontuacoes[candidato])
 
+# valor provisório: revisar com os dados do piloto
+MINIMO_RESPOSTAS_NAO_NEUTRAS = 10
+
 def nao_reclamado(respostas):
-    """True quando nenhum possível progenitor tem pontuação positiva."""
+    """True quando há poucas respostas não neutras ou nenhum possível
+    progenitor tem pontuação positiva."""
+    if sum(1 for ponto in respostas.values() if ponto != 0) < MINIMO_RESPOSTAS_NAO_NEUTRAS:
+        return True
     pontuacoes = normalizar_pontuacoes(respostas)
     maior = max(
         pontuacao for chale, pontuacao in pontuacoes.items()
