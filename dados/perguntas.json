@@ -51,14 +51,14 @@
     },
     {
         "id": "Q028",
-        "afirmacao": "A possibilidade de superar alguém pouco influencia meu interesse por uma atividade.",
+        "afirmacao": "A possibilidade de superar alguém aumenta meu interesse por uma atividade.",
         "pesos": {
-            "1": -1,
-            "5": -1,
-            "17": -2
+            "1": 1,
+            "5": 1,
+            "17": 2
         },
         "caracteristicas": {
-            "competitividade": -1
+            "competitividade": 1
         }
     },
     {
@@ -265,14 +265,14 @@
     },
     {
         "id": "Q142",
-        "afirmacao": "Raramente uso sarcasmo nas minhas conversas.",
+        "afirmacao": "Costumo usar sarcasmo nas minhas conversas.",
         "pesos": {
-            "9": -1,
-            "12": -1,
-            "13": -1
+            "9": 1,
+            "12": 1,
+            "13": 1
         },
         "caracteristicas": {
-            "sarcasmo": -1
+            "sarcasmo": 1
         }
     },
     {
@@ -302,16 +302,16 @@
     },
     {
         "id": "Q156",
-        "afirmacao": "A ideia de experimentar algo novo costuma despertar pouco entusiasmo em mim.",
+        "afirmacao": "A ideia de experimentar algo novo costuma me despertar entusiasmo.",
         "pesos": {
-            "11": -1,
-            "12": -1,
-            "14": -1,
-            "18": -1,
-            "19": -1
+            "11": 1,
+            "12": 1,
+            "14": 1,
+            "18": 1,
+            "19": 1
         },
         "caracteristicas": {
-            "abertura": -1
+            "abertura": 1
         }
     },
     {
@@ -340,12 +340,12 @@
     },
     {
         "id": "Q184",
-        "afirmacao": "Não me considero uma pessoa sortuda.",
+        "afirmacao": "Costumo me considerar uma pessoa sortuda.",
         "pesos": {
-            "19": -2
+            "19": 2
         },
         "caracteristicas": {
-            "sorte": -1
+            "sorte": 1
         }
     },
     {
@@ -385,15 +385,15 @@
     },
     {
         "id": "Q254",
-        "afirmacao": "Quando estou satisfeito com meu círculo de amizades, sinto pouca vontade de conhecer novas pessoas.",
+        "afirmacao": "Mesmo quando estou satisfeito com meu círculo de amizades, sinto vontade de conhecer novas pessoas.",
         "pesos": {
-            "7": -1,
-            "11": -1,
-            "14": -1,
-            "18": -1
+            "7": 1,
+            "11": 1,
+            "14": 1,
+            "18": 1
         },
         "caracteristicas": {
-            "sociabilidade": -1
+            "sociabilidade": 1
         }
     },
     {
@@ -420,7 +420,7 @@
     },
     {
         "id": "Q273",
-        "afirmacao": "Um desentendimento com alguém importante para mim raramente é suficiente para que eu deixe de estar ao lado dessa pessoa.",
+        "afirmacao": "Mesmo depois de um desentendimento, costumo continuar ao lado de quem é importante para mim.",
         "pesos": {
             "3": 2,
             "10": 1,
