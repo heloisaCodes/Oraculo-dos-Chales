@@ -2,6 +2,7 @@ import os
 import random
 import threading
 import webbrowser
+import piloto
 from dados import carregar_json, carregar_chales_indexados
 from dotenv import load_dotenv
 from flask import Flask, render_template, session, redirect, url_for, abort, request
@@ -45,6 +46,7 @@ def iniciar_quiz():
 
     # usado só para personalizar os textos, não entra na classificação
     session['genero'] = genero
+    session['participa_piloto'] = request.form.get('piloto') == 'sim'
 
     #armazena em uma lista cada id da pergunta
     ids_perguntas = [pergunta["id"] for pergunta in perguntas] 
@@ -262,11 +264,28 @@ def revelacao():
         return redirect(url_for("desempate"))
 
     if session.get("nao_reclamado"):
+        registrar_piloto(respostas, None)
         return render_template("nao_reclamado.html")
 
     vencedor_desempate = session.get("vencedor_desempate")
     contexto = montar_contexto_resultado(respostas, vencedor_desempate=vencedor_desempate)
+    registrar_piloto(respostas, contexto["chale"]["id"])
     return render_template("resultado.html", **contexto)
+
+
+def registrar_piloto(respostas, resultado):
+    # só com consentimento, e uma única vez por tentativa
+    if not session.get("participa_piloto") or session.get("piloto_enviado"):
+        return
+    mencao = descobrir_mencao(resultado, respostas) if resultado else None
+    piloto.registrar(
+        respostas,
+        resultado,
+        empate=bool(calcular_ganhador(respostas)[2]),
+        desempate=session.get("vencedor_desempate"),
+        mencao=str(int(mencao[0])) if mencao else None,
+    )
+    session["piloto_enviado"] = True
 
 
 

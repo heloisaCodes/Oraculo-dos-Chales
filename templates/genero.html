@@ -43,6 +43,9 @@
       border-color: var(--dourado-celestial);
       background: radial-gradient(var(--dourado-celestial) 45%, transparent 52%);
     }
+    .gen input[type="checkbox"] { border-radius: 5px; }
+    .gen input[type="checkbox"] + * { flex: 1; }
+    .gen form > label { font-size: 14px; line-height: 1.45; text-align: left; padding-block: 12px; margin-bottom: 20px; }
     .gen__aviso { font-size: 13px; line-height: 1.55; margin: 20px 0 28px; }
     .gen .botao {
       max-width: none; min-height: 54px; font-size: 17px; font-weight: 600;
@@ -75,6 +78,7 @@
         <label><input type="radio" name="genero" value="nao_informado" checked> Prefiro não informar</label>
       </fieldset>
       <p class="gen__aviso">Essa informação não influencia sua classificação. É utilizada exclusivamente para personalizar os textos da revelação.</p>
+      <label><input type="checkbox" name="piloto" value="sim"> Quero ajudar no teste: guardar minhas respostas e o resultado, sem nome nem gênero.</label>
       <button type="submit" class="botao botao--primario">Consultar o oráculo</button>
     </form>
   </div>
