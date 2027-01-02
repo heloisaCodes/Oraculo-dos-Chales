@@ -10,10 +10,18 @@ ARQUIVO = os.path.join("piloto", "respostas.jsonl")
 
 
 def registrar(respostas, resultado, empate, desempate, mencao):
-    registro = {
-        "versao": VERSAO, "data": date.today().isoformat(), "resultado": resultado,
+    _enviar({
+        "resultado": resultado,
         "empate": empate, "desempate": desempate, "mencao": mencao, "respostas": respostas,
-    }
+    })
+
+
+def registrar_feedback(resultado, nota, comentario):
+    _enviar({"tipo": "feedback", "resultado": resultado, "nota": nota, "comentario": comentario})
+
+
+def _enviar(registro):
+    registro = {"versao": VERSAO, "data": date.today().isoformat(), **registro}
     linha = json.dumps(registro, ensure_ascii=False)
     url = os.environ.get("PILOTO_WEBHOOK_URL")
     try:

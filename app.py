@@ -265,12 +265,28 @@ def revelacao():
 
     if session.get("nao_reclamado"):
         registrar_piloto(respostas, None)
+        session["resultado_final"] = None
         return render_template("nao_reclamado.html")
 
     vencedor_desempate = session.get("vencedor_desempate")
     contexto = montar_contexto_resultado(respostas, vencedor_desempate=vencedor_desempate)
     registrar_piloto(respostas, contexto["chale"]["id"])
+    session["resultado_final"] = contexto["chale"]["id"]
     return render_template("resultado.html", **contexto)
+
+
+@app.route("/feedback", methods=["POST"])
+def feedback():
+    if not tentativa_concluida():
+        return redirect(url_for("quiz"))
+    nota = request.form.get("nota")
+    if nota not in ("sim", "mais_ou_menos", "nao"):
+        abort(400)
+    if not session.get("feedback_enviado"):
+        comentario = request.form.get("comentario", "").strip()[:500]
+        piloto.registrar_feedback(session.get("resultado_final"), nota, comentario)
+        session["feedback_enviado"] = True
+    return redirect(url_for("revelacao") + "#feedback")
 
 
 def registrar_piloto(respostas, resultado):

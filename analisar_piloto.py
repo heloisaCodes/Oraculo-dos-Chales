@@ -10,6 +10,12 @@ from perfil import RESULTADOS
 caminho = sys.argv[1] if len(sys.argv) > 1 else piloto.ARQUIVO
 with open(caminho, encoding="utf-8-sig") as arquivo:
     dados = [json.loads(linha.strip()) for linha in arquivo if linha.strip().startswith("{")]
+feedbacks = [d for d in dados if d.get("tipo") == "feedback"]
+dados = [d for d in dados if d.get("tipo") != "feedback"]
+print("Feedbacks:", len(feedbacks), dict(Counter(f["nota"] for f in feedbacks)))
+for f in feedbacks:
+    if f["comentario"]:
+        print(f"  [{f['nota']}] {f['comentario']}")
 total = len(dados)
 if not total:
     sys.exit("Nenhuma resposta encontrada.")
